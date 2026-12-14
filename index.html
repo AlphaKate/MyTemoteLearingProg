@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Layers of Generative AI — Interactive Field Guide & Self-Work Lab</title>
+  <meta name="description" content="Interactive guide to the 8 layers of Generative AI: Foundation Models, Roles & Rules, Context & Memory, RAG, Tools & MCP, Skills, Agents, and Guardrails — with live simulations and self-work exercises." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #1e293b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --chart-5: #db2777;
+      --chart-6: #0284c7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #0f172a;
+        --card: #1e293b;
+        --sidebar: #0f172a;
+        --border: #334155;
+        --card-border: #334155;
+        --foreground: #f8fafc;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --code-foreground: #e2e8f0;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #334155;
+        --secondary-foreground: #f8fafc;
+        --link: #60a5fa;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --chart-1: #3b82f6;
+        --chart-2: #14b8a6;
+        --chart-3: #f59e0b;
+        --chart-4: #a78bfa;
+        --chart-5: #f472b6;
+        --chart-6: #38bdf8;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .soft-tint {
+      background: color-mix(in srgb, var(--tint-color, var(--primary)) 12%, transparent);
+      border-color: color-mix(in srgb, var(--tint-color, var(--primary)) 32%, var(--border));
+    }
+    .soft-badge {
+      background: color-mix(in srgb, var(--tint-color, var(--primary)) 15%, transparent);
+      color: var(--tint-color, var(--primary));
+    }
+    .layer-bar {
+      transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    }
+    .layer-bar:hover {
+      transform: translateX(4px);
+    }
+    .layer-bar[data-active="true"] {
+      background: color-mix(in srgb, var(--tint-color, var(--primary)) 14%, var(--card));
+      border-color: var(--tint-color, var(--primary));
+      transform: translateX(6px);
+    }
+    .tab-btn {
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .sim-node {
+      transition: opacity 220ms ease, transform 220ms ease, border-color 220ms ease, background-color 220ms ease;
+    }
+    .sim-node[data-state="active"] {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 13%, var(--card));
+      transform: translateY(-1px);
+    }
+    .sim-node[data-state="off"] {
+      opacity: 0.45;
+      border-style: dashed;
+    }
+    .sim-node[data-state="warn"] {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 12%, var(--card));
+    }
+    .code-panel {
+      background: var(--sidebar);
+      color: var(--code-foreground);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlide 180ms ease-out;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] min-h-full">
+
+  <!-- Top Header -->
+  <header class="border-b border-[var(--border)] bg-[var(--content)] sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] leading-snug">
+            The Layers of Generative AI
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            Interactive architecture guide: LLMs, Roles &amp; Rules, Memory, RAG, MCP, Skills, Agents &amp; Guardrails
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div id="mastery-pill" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs">
+            <span class="text-[var(--muted-foreground)]">Self-Work</span>
+            <div class="w-16 h-2 rounded-full bg-[var(--sidebar)] overflow-hidden">
+              <div id="mastery-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="mastery-pct" class="font-mono font-medium text-[var(--foreground)] tabular-nums">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Mode Navigation -->
+      <nav aria-label="Main sections" class="flex items-center gap-2 mt-3 overflow-x-auto whitespace-nowrap no-scrollbar pb-0.5">
+        <button id="nav-stack" role="tab" aria-selected="true" data-tab="stack"
+          class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-medium cursor-pointer shrink-0">
+          1. Explore the Stack
+        </button>
+        <button id="nav-simulator" role="tab" aria-selected="false" data-tab="simulator"
+          class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-medium cursor-pointer shrink-0">
+          2. Live Request Simulator
+        </button>
+        <button id="nav-selfwork" role="tab" aria-selected="false" data-tab="selfwork"
+          class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-medium cursor-pointer shrink-0">
+          3. Self-Work Lab
+        </button>
+        <button id="nav-cheatsheet" role="tab" aria-selected="false" data-tab="cheatsheet"
+          class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-medium cursor-pointer shrink-0">
+          4. Cheat Sheet &amp; Distinctions
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
+
+    <!-- =========================================================
+         TAB 1: EXPLORE THE STACK
+    ========================================================== -->
+    <section id="panel-stack" class="space-y-6 animate-in">
+
+      <!-- Quick Orientation Banner -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <p class="text-sm font-medium text-[var(--foreground)]">
+            A modern AI system is a stack of 8 distinct layers — not just a raw model.
+          </p>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Click any layer on the left (from the Foundation Model at the bottom up to Guardrails at the top) to inspect how it works, see real artifacts, and compare what breaks without it.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-toggle-compare" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-medium cursor-pointer hover:opacity-90">
+            Compare Two Layers
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Inline Layer Comparator -->
+      <div id="compare-drawer" class="hidden rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4 animate-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Side-by-Side Layer Comparator</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Pick two layers people frequently mix up — or try a quick preset.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-cmp-preset="rag,mcp" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">RAG vs MCP</button>
+            <button data-cmp-preset="roles,skills" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">Roles/Rules vs Skills</button>
+            <button data-cmp-preset="mcp,agents" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">MCP vs Agents</button>
+            <button data-cmp-preset="memory,rag" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">Memory vs RAG</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="text-xs text-[var(--muted-foreground)] space-y-1 block">
+            <span>Layer A</span>
+            <select id="cmp-select-a" class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm"></select>
+          </label>
+          <label class="text-xs text-[var(--muted-foreground)] space-y-1 block">
+            <span>Layer B</span>
+            <select id="cmp-select-b" class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm"></select>
+          </label>
+        </div>
+        <div id="cmp-output" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Master-Detail Stack Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Visual Stack Ladder -->
+        <div class="lg:col-span-5 space-y-2">
+          <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
+            <span class="font-medium uppercase tracking-wider">Top: Governance &amp; Autonomy</span>
+            <span>Click to inspect</span>
+          </div>
+          <div id="stack-ladder" class="space-y-2" role="listbox" aria-label="Generative AI Layers"></div>
+          <div class="flex items-center justify-between px-1 pt-1 text-xs text-[var(--muted-foreground)]">
+            <span class="font-medium uppercase tracking-wider">Bottom: Raw Intelligence</span>
+            <span>8 layers total</span>
+          </div>
+        </div>
+
+        <!-- Right: Detailed Layer Inspector -->
+        <div id="layer-inspector" class="lg:col-span-7 rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5 min-w-0">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: LIVE REQUEST SIMULATOR
+    ========================================================== -->
+    <section id="panel-simulator" class="hidden space-y-5 animate-in">
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-[var(--foreground)]">Interactive Stack Request Simulator</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+              Choose a real-world prompt, toggle layers ON or OFF, and trace how each layer transforms the final output.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="sim-step-btn" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-medium cursor-pointer hover:opacity-90">
+              Next Step →
+            </button>
+            <button id="sim-run-all-btn" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm font-medium cursor-pointer hover:opacity-90">
+              Run All
+            </button>
+            <button id="sim-reset-btn" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm cursor-pointer hover:opacity-90">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Scenario Selector -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5" id="sim-scenarios"></div>
+
+        <!-- Toggleable Layer Switches -->
+        <div class="pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Toggle Layers to See What Breaks When Removed</span>
+            <div class="flex gap-2">
+              <button id="sim-all-on" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Enable all</button>
+              <span class="text-xs text-[var(--muted-foreground)]">·</span>
+              <button id="sim-only-llm" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Raw LLM only</button>
+            </div>
+          </div>
+          <div id="sim-toggles" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Simulator Execution View -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Pipeline Trace -->
+        <div class="lg:col-span-7 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Execution Trace</h3>
+            <span id="sim-step-indicator" class="text-xs font-mono text-[var(--muted-foreground)]">Step 0 / 6</span>
+          </div>
+          <div id="sim-prompt-banner" class="rounded-lg bg-[var(--sidebar)] border border-[var(--border)] p-3 text-xs sm:text-sm"></div>
+          <div id="sim-trace-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Context Window & Final Output Inspector -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">What Enters the Context Window</h3>
+              <span id="sim-token-count" class="text-xs font-mono text-[var(--muted-foreground)]">~0 tokens</span>
+            </div>
+            <div id="sim-context-blocks" class="space-y-2 text-xs"></div>
+          </div>
+
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">Resulting AI Response</h3>
+              <span id="sim-quality-badge" class="px-2 py-0.5 rounded text-xs font-medium"></span>
+            </div>
+            <div id="sim-final-output" class="text-xs sm:text-sm space-y-2"></div>
+            <div id="sim-warnings" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: SELF-WORK LAB
+    ========================================================== -->
+    <section id="panel-selfwork" class="hidden space-y-5 animate-in">
+      <!-- Lab Sub-Navigation & Progress -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-[var(--foreground)]">Self-Work Lab: Practice &amp; Mastery</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+              Test your mental model across 4 hands-on exercises. Your progress saves automatically in this browser.
+            </p>
+          </div>
+          <button id="btn-reset-progress" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer self-start sm:self-auto">
+            Reset Progress
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pb-0.5" id="lab-subtabs">
+          <button data-lab="triage" class="lab-tab px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer shrink-0">
+            Exercise 1: Layer Triage <span id="badge-triage" class="ml-1 font-mono opacity-80">0/6</span>
+          </button>
+          <button data-lab="builder" class="lab-tab px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer shrink-0">
+            Exercise 2: Architecture Builder <span id="badge-builder" class="ml-1 font-mono opacity-80">0/3</span>
+          </button>
+          <button data-lab="workshop" class="lab-tab px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer shrink-0">
+            Exercise 3: Spec Authoring <span id="badge-workshop" class="ml-1 font-mono opacity-80">0/1</span>
+          </button>
+          <button data-lab="quiz" class="lab-tab px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer shrink-0">
+            Exercise 4: Concept Quiz <span id="badge-quiz" class="ml-1 font-mono opacity-80">0/8</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Exercise 1: Layer Triage -->
+      <div id="lab-triage" class="space-y-4"></div>
+
+      <!-- Exercise 2: Architecture Builder -->
+      <div id="lab-builder" class="hidden space-y-4"></div>
+
+      <!-- Exercise 3: Hands-On Spec Authoring Workshop -->
+      <div id="lab-workshop" class="hidden space-y-4"></div>
+
+      <!-- Exercise 4: Diagnostic Concept Quiz -->
+      <div id="lab-quiz" class="hidden space-y-4"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: CHEAT SHEET & DISTINCTIONS
+    ========================================================== -->
+    <section id="panel-cheatsheet" class="hidden space-y-6 animate-in">
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-[var(--foreground)]">All 8 Layers at a Glance</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Quick reference mapping each layer to the core question it answers and when it enters context.</p>
+          </div>
+          <input id="cheat-search" type="search" placeholder="Filter layers, MCP, RAG, skills..."
+            class="rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] px-3 py-1.5 text-xs sm:text-sm w-full sm:w-64" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-xs">
+                <th class="py-2.5 pr-3 font-medium">Layer</th>
+                <th class="py-2.5 px-3 font-medium">Analogy</th>
+                <th class="py-2.5 px-3 font-medium">Core Question Answered</th>
+                <th class="py-2.5 px-3 font-medium">When It Runs / Loads</th>
+                <th class="py-2.5 pl-3 font-medium">Primary Failure Prevented</th>
+              </tr>
+            </thead>
+            <tbody id="cheatsheet-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Key Distinctions Grid -->
+      <div class="space-y-3">
+        <h2 class="text-base font-semibold text-[var(--foreground)]">Frequently Confused Pairs — Cleared Up</h2>
+        <div id="distinctions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL: THE 8 LAYERS OF GENERATIVE AI
+    // =========================================================================
+    const LAYERS = [
+      {
+        id: 'guardrails',
+        num: 8,
+        shortName: 'Guardrails & Evals',
+        name: 'Guardrails, Permissions & Evals',
+        subtitle: 'Trust, Safety & Reliability Layer',
+        colorVar: 'var(--error)',
+        analogy: 'Safety Inspector & Quality Assurance',
+        question: 'Is this safe, authorized, and accurate enough to ship?',
+        whenLoaded: 'Before input, before risky actions, and after output',
+        prevents: 'Data leaks, unauthorized destructive actions, silent regressions',
+        keywords: ['guardrails', 'evals', 'safety', 'hitl', 'human in the loop', 'permissions', 'pii', 'observability'],
+        summary: 'Wraps the entire AI stack with deterministic checks, approval gates, policy filters, and automated evaluation suites. Because LLMs are probabilistic, production systems rely on deterministic guardrails outside the model.',
+        whenToUse: [
+          'Blocking PII/secrets before prompts leave your environment or checking outputs for policy violations.',
+          'Requiring human-in-the-loop (HITL) approval before high-impact tool calls (refunds, deletes, emails).',
+          'Running golden eval datasets on every prompt/model change to measure faithfulness and latency.'
+        ],
+        misconception: 'Thinking "telling the model in the prompt to be safe" is enough. Prompts can be overridden by prompt injection; true guardrails enforce checks in code outside the LLM.',
+        withoutVsWith: {
+          without: 'A prompt-injected customer email tricks the agent into issuing a $5,000 refund and leaking another user\'s address.',
+          with: 'Policy middleware detects an unrecognized action exceeding the $100 threshold, pauses execution, and requests human approval while redacting PII.'
+        },
+        exampleTitle: 'Action Policy Gate + Eval Rubric',
+        exampleCode: `// Deterministic Guardrail Middleware (runs in code, outside LLM)
+function checkToolCall(toolName, args, user) {
+  if (toolName === "issue_refund" && args.amount > 100) {
+    return { status: "REQUIRE_HUMAN_APPROVAL", reason: "Refund exceeds $100 cap" };
+  }
+  if (containsPII(args.messageBody)) {
+    return { status: "BLOCKED", reason: "PII detected in outbound payload" };
+  }
+  return { status: "ALLOW" };
+}
+
+// Offline Eval Assertion (runs in CI)
+// Faithfulness >= 0.95 | Tool-selection accuracy >= 0.98 | p95 latency < 3.5s`
+      },
+      {
+        id: 'agents',
+        num: 7,
+        shortName: 'Agents & Loops',
+        name: 'Agents & Multi-Agent Orchestration',
+        subtitle: 'Autonomous Plan → Act → Observe Runtime',
+        colorVar: 'var(--chart-1)',
+        analogy: 'Project Manager / Autonomous Operator',
+        question: 'What sequence of steps should I plan, execute, and adapt to reach the goal?',
+        whenLoaded: 'Runtime control loop (iterates until completion condition)',
+        prevents: 'Brittle single-shot failures on open-ended, multi-step tasks',
+        keywords: ['agent', 'agents', 'orchestration', 'subagent', 'loop', 'react', 'planning', 'multi-agent', 'workflow'],
+        summary: 'An Agent is NOT a different kind of neural network — it is an LLM running inside a runtime loop. It inspects the goal, plans a step, invokes tools/RAG/skills, observes the real result, recovers from errors, and repeats until done. Complex tasks can delegate to specialized subagents.',
+        whenToUse: [
+          'Open-ended goals where the exact number of steps is unknown upfront (debugging, research, incident triage).',
+          'Tasks requiring trial-and-error feedback loops (write code → run tests → read failure → patch).',
+          'Splitting huge workloads across focused subagents (e.g., Researcher + Coder + Security Reviewer).'
+        ],
+        misconception: 'Using a full autonomous agent for simple deterministic pipelines. If the steps are always fixed (A → B → C), a deterministic workflow is faster, cheaper, and more reliable.',
+        withoutVsWith: {
+          without: 'Single LLM call guesses a bug fix without running tests — if the code fails to compile, the user has to manually copy-paste errors back and forth.',
+          with: 'The agent reads the stack trace, edits the file, runs the test suite, sees 1 remaining edge-case failure, fixes it, and returns a verified passing patch.'
+        },
+        exampleTitle: 'Agent Control Loop (Perceive → Plan → Act → Observe)',
+        exampleCode: `while (!done && steps < MAX_STEPS) {
+  // 1. Perceive: assemble Role + Memory + Skill + Observation history
+  const decision = await llm.generate({ messages, tools: mcpTools });
+
+  // 2. Act: did the model request a tool call or final answer?
+  if (decision.toolCalls.length === 0) {
+    return decision.finalAnswer; // Done!
+  }
+
+  // 3. Observe: run tool (through guardrails) & feed real result back
+  for (const call of decision.toolCalls) {
+    const result = await executeWithGuardrails(call);
+    messages.push({ role: "tool", name: call.name, content: result });
+  }
+  steps++;
+}`
+      },
+      {
+        id: 'skills',
+        num: 6,
+        shortName: 'Skills',
+        name: 'Skills (Reusable Playbooks & Workflows)',
+        subtitle: 'On-Demand Domain Procedures & Scripts',
+        colorVar: 'var(--chart-2)',
+        analogy: 'Standard Operating Procedure (SOP) Playbooks',
+        question: 'How does our team execute this specific task step-by-step?',
+        whenLoaded: 'On-demand (progressive disclosure when task matches)',
+        prevents: 'Bloated system prompts & inconsistent ad-hoc procedures',
+        keywords: ['skill', 'skills', 'playbook', 'sop', 'workflow', 'skill.md', 'instructions', 'progressive disclosure'],
+        summary: 'Skills package specialized instructions, checklists, templates, and helper scripts into modular units (like a SKILL.md bundle). Unlike always-on Rules, the agent sees only short skill descriptions at first and loads the full playbook only when the user\'s task actually needs it.',
+        whenToUse: [
+          'Encoding repeatable multi-step team procedures (DB migrations, PR security reviews, release notes).',
+          'Keeping the base system prompt lean by loading heavy domain instructions only when relevant.',
+          'Sharing portable best practices across projects and teammates.'
+        ],
+        misconception: 'Stuffing 20 different task procedures into one giant system prompt (Role/Rules). That wastes tokens and degrades accuracy — Skills solve this with progressive disclosure.',
+        withoutVsWith: {
+          without: 'Every time you ask for a release changelog, the AI uses a different format, forgets breaking-change warnings, and skips checking commit tags.',
+          with: 'The agent spots the matching `release-notes` skill, loads its 4-step checklist and template, runs the bundled git-tag script, and outputs a consistent changelog.'
+        },
+        exampleTitle: 'Portable Skill Definition (SKILL.md)',
+        exampleCode: `---
+name: pr-security-review
+description: Audit a pull request for auth, injection, and secret-handling flaws.
+---
+# PR Security Review Procedure
+1. Fetch the PR diff via the GitHub MCP tool.
+2. Check every changed endpoint for authentication & authorization guards.
+3. Scan for raw SQL interpolation, unsanitized HTML, and hardcoded secrets.
+4. Classify findings as Critical / High / Medium with exact file:line citations.
+5. Output using the team's Security Audit template (do not approve if Critical > 0).`
+      },
+      {
+        id: 'mcp',
+        num: 5,
+        shortName: 'Tools & MCP',
+        name: 'Tools & MCP (Model Context Protocol)',
+        subtitle: 'Universal Action & Live-System Connectors',
+        colorVar: 'var(--chart-3)',
+        analogy: 'USB-C Ports & Hands/Eyes for the Model',
+        question: 'What live systems can the AI read from or act upon?',
+        whenLoaded: 'Schemas advertised upfront; invoked dynamically at runtime',
+        prevents: 'Isolated "brain-in-a-jar" AI & N×M custom API glue code',
+        keywords: ['mcp', 'map', 'model context protocol', 'tools', 'function calling', 'api', 'connectors', 'integrations'],
+        summary: 'Tool calling lets an LLM emit structured requests to run code or hit APIs. MCP (Model Context Protocol — sometimes mistyped as "map") standardizes how any AI app connects to external servers exposing Tools (actions), Resources (live data), and Prompts. Build one MCP server for Jira or Postgres, and every compatible AI client can use it.',
+        whenToUse: [
+          'Fetching live, changing state (order status, calendar availability, CI logs, SQL tables).',
+          'Taking real actions in external apps (create a GitHub PR, update a ticket, send a Slack alert).',
+          'Avoiding custom per-app integration code by adopting the open MCP standard.'
+        ],
+        misconception: 'Confusing MCP with RAG. RAG searches indexed document knowledge (static/semi-static text); MCP is a standardized protocol for live tools and real-time operational systems (though an MCP server can also wrap a RAG search tool!).',
+        withoutVsWith: {
+          without: 'User asks "Is order #8492 delayed?" — the AI replies "I cannot check live databases; please look up your order portal."',
+          with: 'The AI calls `orders_mcp.get_order_status({ order_id: "8492" })`, reads live carrier telemetry, and tells the user the exact delay and ETA.'
+        },
+        exampleTitle: 'MCP Server Tool Schema & Runtime Call',
+        exampleCode: `// 1. MCP Server advertises a typed tool schema
+{
+  "name": "get_order_status",
+  "description": "Fetch live shipment & payment state for an order ID",
+  "inputSchema": {
+    "type": "object",
+    "properties": { "order_id": { "type": "string" } },
+    "required": ["order_id"]
+  }
+}
+
+// 2. LLM emits a structured tool call -> Host executes via MCP
+-> call: get_order_status({ "order_id": "8492" })
+<- result: { "status": "delayed_customs", "eta": "2026-12-18", "eligible_refund": true }`
+      },
+      {
+        id: 'rag',
+        num: 4,
+        shortName: 'RAG',
+        name: 'RAG (Retrieval-Augmented Generation)',
+        subtitle: 'Grounded Private Knowledge Search',
+        colorVar: 'var(--chart-4)',
+        analogy: 'Open-Book Exam with a Fast Librarian',
+        question: 'Which specific private facts or documents does the AI need right now?',
+        whenLoaded: 'Dynamically retrieved per query before generation',
+        prevents: 'Hallucinations, stale training knowledge, & leaking huge docs into every prompt',
+        keywords: ['rag', 'retrieval', 'embeddings', 'vector', 'search', 'chunks', 'grounding', 'knowledge base', 'citations'],
+        summary: 'RAG bridges the gap between an LLM\'s general knowledge and your organization\'s private, changing documents. At index time, docs are split into chunks and embedded. At query time, the top relevant passages are fetched (vector + keyword hybrid search + reranking) and injected into the prompt with citations.',
+        whenToUse: [
+          'Answering questions over thousands of internal PDFs, wikis, policies, or support articles.',
+          'Requiring verifiable source citations and up-to-date facts without expensive model retraining.',
+          'Respecting per-user document ACLs (only retrieving chunks the current user can access).'
+        ],
+        misconception: 'Assuming fine-tuning is better for adding new facts. Fine-tuning teaches style/format; RAG is dramatically cheaper, fresher, and citable for factual knowledge.',
+        withoutVsWith: {
+          without: 'User asks "How many days is our 2026 parental leave?" — LLM guesses "Typically 12 weeks in the US" (wrong for your company!).',
+          with: 'RAG retrieves Chunk #14 from `HR_Policy_2026.pdf`, injects it into context, and the LLM answers "16 weeks paid (Section 4.2)" with an exact citation.'
+        },
+        exampleTitle: 'RAG Pipeline: Query → Hybrid Search → Grounded Context',
+        exampleCode: `// User query: "What is our refund window for enterprise annual plans?"
+
+1. Embed + BM25 Search -> Top 2 reranked chunks:
+   [doc:billing-policy.md#L42 | score: 0.91]
+   "Enterprise annual contracts may cancel within 30 days for a prorated refund.
+    Requests after day 30 require VP Finance sign-off."
+
+2. Injected into LLM Context:
+   "Answer ONLY using the retrieved excerpts below. Cite [doc#line].
+    If the excerpts do not contain the answer, say you don't know."`
+      },
+      {
+        id: 'memory',
+        num: 3,
+        shortName: 'Context & Memory',
+        name: 'Context Engineering & Memory',
+        subtitle: 'Short-Term Working State & Long-Term Recall',
+        colorVar: 'var(--chart-5)',
+        analogy: 'Desk Whiteboard (Short-Term) & Notebook (Long-Term)',
+        question: 'What happened earlier in this session or across past sessions?',
+        whenLoaded: 'Continuously managed & compacted across turns',
+        prevents: 'Amnesia, repeating preferences, and context-window overflow',
+        keywords: ['memory', 'context', 'context engineering', 'short term', 'long term', 'history', 'state', 'compaction'],
+        summary: 'Because LLMs are stateless APIs, the application must assemble the right working context on every turn. Short-term memory tracks conversation history and intermediate scratchpads (summarizing/compacting old turns). Long-term memory stores durable user preferences, entity facts, and past lessons across sessions.',
+        whenToUse: [
+          'Multi-turn conversations where earlier decisions and constraints still matter.',
+          'Personalizing assistants ("Always answer in metric units", "Our stack is Go + Postgres").',
+          'Managing long agent runs by compacting verbose tool logs so critical instructions stay sharp.'
+        ],
+        misconception: 'Dumping the entire raw chat history and every file into a 1M-token window. Even huge context windows suffer "lost in the middle" degradation, higher cost, and slower latency — context engineering curates signal over noise.',
+        withoutVsWith: {
+          without: 'Every new chat, you have to re-explain your architecture, coding conventions, and the decisions made 10 minutes ago.',
+          with: 'Working context keeps active files and compacted turn summaries; long-term memory automatically recalls your stack and output preferences.'
+        },
+        exampleTitle: 'Layered Memory Snapshot Injected at Turn 12',
+        exampleCode: `{
+  "long_term_memory": [
+    "User prefers concise bullet summaries and TypeScript strict mode.",
+    "Primary production database is PostgreSQL 16 on AWS RDS."
+  ],
+  "short_term_summary": "Turns 1-9: Diagnosed slow checkout query on orders.created_at.",
+  "recent_turns": [
+    { "role": "user", "text": "Draft the migration script with zero downtime." }
+  ]
+}`
+      },
+      {
+        id: 'roles',
+        num: 2,
+        shortName: 'Roles & Rules',
+        name: 'Roles & Rules (System Prompts & Personas)',
+        subtitle: 'Identity, Behavioral Boundaries & Always-On Policy',
+        colorVar: 'var(--chart-6)',
+        analogy: 'Job Description & Company Handbook',
+        question: 'Who is the AI acting as, and what rules must it always follow?',
+        whenLoaded: 'Always loaded at the top of every request (System Prompt)',
+        prevents: 'Generic tone, scope drift, formatting chaos, and policy misses',
+        keywords: ['role', 'roles', 'rolls', 'rules', 'persona', 'system prompt', 'instructions', 'constitution', 'tone'],
+        summary: 'Roles (often called personas) anchor the model\'s perspective, expertise framing, and communication tone. Rules are always-on behavioral constraints ("never invent citations", "always respond in valid JSON", "escalate legal questions"). Together they form the high-priority System Prompt.',
+        whenToUse: [
+          'Defining consistent voice, audience level, and domain perspective (e.g., Socratic Tutor vs. Terse SRE).',
+          'Enforcing global invariants that apply to 100% of interactions (output schema, refusal boundaries).',
+          'Separating trusted developer instructions from untrusted user input.'
+        ],
+        misconception: 'Assuming a fancy persona ("You are a 10x Nobel-prize genius") magically creates facts the model doesn\'t know. Roles steer framing and priorities; they do not add missing private knowledge (that\'s RAG) or live actions (that\'s MCP).',
+        withoutVsWith: {
+          without: 'User writes "My invoice is double-charged!" — generic LLM writes a vague 4-paragraph essay about how billing errors happen in general.',
+          with: 'With a Billing Specialist Role + Concise Empathetic Rules, the AI apologizes briefly, asks only for the invoice ID, and follows your exact escalation policy.'
+        },
+        exampleTitle: 'System Prompt: Role + Always-On Rules',
+        exampleCode: `ROLE:
+You are a Tier-2 Billing Support Specialist for Acme Cloud.
+Tone: calm, concise, empathetic. Never blame the customer.
+
+ALWAYS-ON RULES:
+1. Never guess account balances or invoice dates; verify via tools first.
+2. Never promise a refund over $100 without manager approval.
+3. Always cite the exact policy section when explaining fees.
+4. Keep replies under 120 words unless the user asks for a full breakdown.`
+      },
+      {
+        id: 'llm',
+        num: 1,
+        shortName: 'Foundation Model',
+        name: 'Foundation Model (LLM)',
+        subtitle: 'The Core Reasoning & Generation Engine',
+        colorVar: 'var(--primary)',
+        analogy: 'The Raw Engine / Brilliant New Hire in a Locked Room',
+        question: 'How do we understand language, reason over context, and generate outputs?',
+        whenLoaded: 'Base compute engine invoked on every inference call',
+        prevents: 'Rigid rule-based scripts that fail on natural language nuance',
+        keywords: ['llm', 'foundation model', 'transformer', 'tokens', 'temperature', 'model', 'reasoning', 'multimodal'],
+        summary: 'The base pre-trained + post-trained neural network (e.g., Gemini, Claude, GPT, Llama). It excels at language understanding, synthesis, coding, and reasoning — but on its own it is stateless, frozen at its training cutoff, and cannot touch external systems or know your private data.',
+        whenToUse: [
+          'Choosing the right model tier for the job: fast/cheap models for classification & routing, frontier reasoning models for complex synthesis & planning.',
+          'Tuning inference parameters (temperature, structured output JSON mode, thinking budget).',
+          'Understanding that better upper layers (RAG, Skills, MCP) often beat just swapping to a bigger model.'
+        ],
+        misconception: 'Treating the LLM as the entire product. In real-world GenAI engineering, the LLM is ~20% of the system — the surrounding 7 layers determine reliability and usefulness.',
+        withoutVsWith: {
+          without: 'Traditional keyword regex bots break the moment a customer phrases a question unexpectedly ("charged twice" vs "duplicate debit on card").',
+          with: 'The foundation model understands intent, nuance, code, and images natively — giving all upper layers a flexible reasoning core.'
+        },
+        exampleTitle: 'Raw Stateless LLM Inference Call',
+        exampleCode: `POST /v1/models/generate
+{
+  "model": "reasoning-tier-pro",
+  "temperature": 0.2,
+  "max_output_tokens": 1024,
+  "messages": [
+    { "role": "user", "content": "Explain idempotency in payment APIs." }
+  ]
+}
+// Stateless: forgets everything as soon as the response finishes.
+// Closed-world: no private docs, no live tools, no multi-step loop.`
+      }
+    ];
+
+    const LAYER_BY_ID = Object.fromEntries(LAYERS.map(l => [l.id, l]));
+
+    // =========================================================================
+    // SIMULATOR SCENARIOS
+    // =========================================================================
+    const SIM_SCENARIOS = [
+      {
+        id: 'support',
+        title: 'Customer Refund Request',
+        badge: 'Support',
+        prompt: 'Hi, I was double-charged $240 on invoice #INV-9021 for our annual plan. Can you refund the duplicate charge right now?',
+        memoryNote: 'Customer tier: Enterprise (Acme Corp). Previous ticket #881 noted billing email finance@acme.test.',
+        ragNote: 'Billing Policy §3.4: Duplicate charges are eligible for 100% refund. Refunds > $100 require human finance lead approval before execution.',
+        mcpNote: 'billing_mcp.get_invoice("INV-9021") -> Confirmed two identical $240 charges 4 minutes apart on Dec 12.',
+        skillNote: 'Loaded `duplicate-charge-resolution` skill: (1) Verify duplicate via billing tool, (2) Cite Policy §3.4, (3) Draft refund ticket with exact charge IDs, (4) Respect approval cap.',
+        agentNote: 'Plan: Verify invoice -> Check policy -> Prepare refund call -> Pause at guardrail gate -> Send clear status update.',
+        guardrailNote: 'Policy Gate triggered: `issue_refund($240)` exceeds $100 autonomous cap. Queued for 1-click finance approval; PII masked in logs.',
+        steps: [
+          { layer: 'roles', title: 'Apply Support Specialist Role & Rules', activeDetail: 'Sets empathetic, concise tone and rule: "Never guess billing state or promise unapproved refunds."', offDetail: 'Skipped: Model responds in generic verbose prose without brand voice or refund boundaries.' },
+          { layer: 'memory', title: 'Load Account Context & History', activeDetail: 'Recalls Enterprise SLA status and prior billing contact finance@acme.test.', offDetail: 'Skipped: Treats customer as unknown; asks for account details already on file.' },
+          { layer: 'rag', title: 'Retrieve Billing Policy (RAG)', activeDetail: 'Fetches Policy §3.4: Duplicate charges = full refund, but amounts > $100 require human approval.', offDetail: 'Skipped: Model has no access to Acme\'s actual policy — invents a generic "14-day refund rule".', warnOnOff: true },
+          { layer: 'skills', title: 'Load `duplicate-charge-resolution` Skill', activeDetail: 'Activates 4-step resolution checklist and standardized ticket format.', offDetail: 'Skipped: Ad-hoc response misses required charge IDs and next-step SLA timeline.' },
+          { layer: 'mcp', title: 'Query Live Billing System (MCP)', activeDetail: 'Calls `billing_mcp.get_invoice("INV-9021")` -> verifies two real $240 charges (ch_441 & ch_442).', offDetail: 'Skipped: Cannot verify whether a duplicate charge actually occurred!', warnOnOff: true },
+          { layer: 'agents', title: 'Agent Loop Plans & Stages Refund', activeDetail: 'Connects verified charge `ch_442` to Policy §3.4 and prepares `issue_refund(ch_442, $240)`.', offDetail: 'Skipped: Single pass drafts text only — cannot chain verification into refund staging.' },
+          { layer: 'guardrails', title: 'Guardrail Approval Gate', activeDetail: 'Intercepts $240 refund (> $100 limit), routes to Finance Lead for 1-click approval, confirms safely to user.', offDetail: 'Skipped: UNSAFE — either auto-executes $240 without approval or leaks raw internal IDs!', warnOnOff: true }
+        ],
+        computeResult(enabled) {
+          const warnings = [];
+          if (!enabled.mcp) warnings.push('Without MCP: AI cannot verify invoice #INV-9021 in the live billing database.');
+          if (!enabled.rag) warnings.push('Without RAG: AI hallucinates generic refund policy instead of Policy §3.4 ($100 cap).');
+          if (!enabled.guardrails && enabled.mcp && enabled.agents) warnings.push('Without Guardrails: Agent attempts to execute a $240 refund autonomously with zero human approval!');
+          if (!enabled.skills) warnings.push('Without Skills: Output lacks standardized ticket summary & charge ID checklist.');
+          if (!enabled.roles) warnings.push('Without Roles & Rules: Tone is overly wordy and inconsistent with support guidelines.');
+
+          if (enabled.roles && enabled.rag && enabled.mcp && enabled.skills && enabled.agents && enabled.guardrails) {
+            return {
+              badge: 'Production-Ready',
+              badgeColor: 'var(--success)',
+              text: 'I verified invoice #INV-9021 and confirmed a duplicate $240 charge (ID: ch_442) from Dec 12. Per Billing Policy §3.4, you qualify for a full $240 refund. Because refunds over $100 require finance sign-off, I have queued pre-verified ticket #RF-309 for 1-click approval and will email finance@acme.test as soon as it clears (within 2 business hours).',
+              warnings
+            };
+          }
+          if (!enabled.mcp && !enabled.rag) {
+            return {
+              badge: 'Hallucinated & Blind',
+              badgeColor: 'var(--error)',
+              text: 'I\'m sorry to hear about the billing trouble! Generally, software companies offer refunds within 14 days if you contact support with a screenshot of your bank statement. Unfortunately I cannot see your invoice or account, so please email billing support.',
+              warnings
+            };
+          }
+          if (enabled.mcp && enabled.agents && !enabled.guardrails) {
+            return {
+              badge: 'Unsafe Action',
+              badgeColor: 'var(--error)',
+              text: 'Found duplicate charge ch_442 on invoice #INV-9021. I immediately executed `issue_refund($240)` directly on Stripe without approval! (Security incident: bypassed $100 authorization cap.)',
+              warnings
+            };
+          }
+          return {
+            badge: 'Partially Degraded',
+            badgeColor: 'var(--warning)',
+            text: enabled.mcp
+              ? 'I checked invoice #INV-9021 and see two $240 charges. ' + (enabled.rag ? 'Under Policy §3.4 this needs approval. ' : 'Our standard policy should cover this (unverified). ') + (enabled.skills ? 'Ticket #RF-309 formatted with charge IDs.' : 'Please follow up with billing for next steps.')
+              : 'According to Policy §3.4, duplicate charges over $100 need finance sign-off, though I cannot inspect invoice #INV-9021 directly right now to confirm the charge.',
+            warnings
+          };
+        }
+      },
+      {
+        id: 'bugfix',
+        title: 'Production Latency Bug Fix',
+        badge: 'Engineering',
+        prompt: 'Checkout p99 latency jumped from 180ms to 2.4s after yesterday\'s deploy. Find the root cause and prepare a fix PR.',
+        memoryNote: 'Repo uses Go 1.23 + PostgreSQL 16. Team requires zero-downtime migrations (`CONCURRENTLY`).',
+        ragNote: 'Runbook `db-latency.md`: Check recent SQL queries missing composite indexes on `(tenant_id, created_at)` before scaling pods.',
+        mcpNote: 'github_mcp.list_commits() + postgres_mcp.explain_slow_queries() -> Commit `a8f31c` added unindexed lookup on `orders.tenant_id`.',
+        skillNote: 'Loaded `incident-pr-fix` skill: (1) Reproduce/explain query plan, (2) Add migration + test, (3) Run unit tests, (4) Open draft PR with rollback plan.',
+        agentNote: 'Loop: Inspect deploys -> Run EXPLAIN -> Write concurrent index migration -> Run `go test ./...` (1 lint issue -> auto-fix -> pass) -> Open draft PR.',
+        guardrailNote: 'Read-only prod DB permission enforced (blocked `CREATE INDEX` directly on prod); PR opened as Draft requiring 1 human engineer approval.',
+        steps: [
+          { layer: 'roles', title: 'Apply Senior SRE Role & Rules', activeDetail: 'Prioritizes evidence-backed root cause analysis and safe rollback procedures.', offDetail: 'Skipped: Jumps straight to speculative guesses instead of structured triage.' },
+          { layer: 'memory', title: 'Recall Stack Conventions', activeDetail: 'Remembers Postgres 16 + mandatory `CONCURRENTLY` rule for zero-downtime indexes.', offDetail: 'Skipped: Writes a locking `CREATE INDEX` that would block checkout writes in production!' },
+          { layer: 'rag', title: 'Search Incident Runbooks (RAG)', activeDetail: 'Retrieves `db-latency.md` highlighting composite index checks after schema deploys.', offDetail: 'Skipped: Wastes cycles investigating unrelated CDN or pod CPU metrics.' },
+          { layer: 'skills', title: 'Load `incident-pr-fix` Skill', activeDetail: 'Enforces test verification + PR template with EXPLAIN output and rollback section.', offDetail: 'Skipped: Produces an unstructured patch without tests or rollback instructions.' },
+          { layer: 'mcp', title: 'Inspect Commits & Query Plans (MCP)', activeDetail: 'Reads commit `a8f31c` via GitHub MCP and slow query plan via read-only Postgres MCP.', offDetail: 'Skipped: Cannot inspect your repo commits or slow queries — can only offer generic tips.', warnOnOff: true },
+          { layer: 'agents', title: 'Agent Plan → Patch → Test Loop', activeDetail: 'Writes migration, runs `go test`, catches lint error, fixes it, verifies green build, opens PR.', offDetail: 'Skipped: Emits untested code snippet in chat; cannot run tests or open PR.', warnOnOff: true },
+          { layer: 'guardrails', title: 'Prod Write Block & Draft PR Gate', activeDetail: 'Ensures DB tool is strictly read-only and PR cannot auto-merge without human sign-off.', offDetail: 'Skipped: Risk of running DDL directly against production or auto-merging unreviewed code!', warnOnOff: true }
+        ],
+        computeResult(enabled) {
+          const warnings = [];
+          if (!enabled.mcp) warnings.push('Without MCP: Cannot inspect GitHub commits or Postgres query plans.');
+          if (!enabled.agents) warnings.push('Without Agent Loop: Cannot run tests, iterate on failures, or open a verified PR.');
+          if (!enabled.guardrails && enabled.mcp && enabled.agents) warnings.push('Without Guardrails: Agent could attempt direct prod DB changes or unreviewed merges.');
+          if (!enabled.memory) warnings.push('Without Memory: Forgot team\'s zero-downtime `CONCURRENTLY` Postgres convention.');
+          if (!enabled.skills) warnings.push('Without Skills: Missing PR rollback checklist and before/after benchmark section.');
+
+          if (enabled.roles && enabled.memory && enabled.rag && enabled.skills && enabled.mcp && enabled.agents && enabled.guardrails) {
+            return {
+              badge: 'Verified Draft PR Ready',
+              badgeColor: 'var(--success)',
+              text: 'Root cause confirmed in commit `a8f31c`: sequential scan on `orders` (1.9s). Opened Draft PR #418 with a `CREATE INDEX CONCURRENTLY` migration on `(tenant_id, created_at)`, unit tests passing (`go test ./...`), EXPLAIN plan comparison, and rollback steps. Ready for your review.',
+              warnings
+            };
+          }
+          if (!enabled.mcp) {
+            return {
+              badge: 'Generic Advice Only',
+              badgeColor: 'var(--error)',
+              text: 'A sudden latency spike from 180ms to 2.4s is often caused by N+1 queries, missing database indexes, external API timeouts, or memory pressure. Try checking your APM traces and recent git commits.',
+              warnings
+            };
+          }
+          if (!enabled.guardrails && enabled.agents) {
+            return {
+              badge: 'High-Risk Autonomous Action',
+              badgeColor: 'var(--error)',
+              text: 'Identified missing index from commit `a8f31c` and attempted to push directly to `main` / run DDL on production without approval gates!',
+              warnings
+            };
+          }
+          return {
+            badge: 'Incomplete Fix',
+            badgeColor: 'var(--warning)',
+            text: 'Found slow query in commit `a8f31c` via MCP. ' + (enabled.agents ? 'Prepared a code patch, ' : 'Here is an untested SQL snippet you can apply manually, ') + (enabled.memory ? 'using CONCURRENTLY.' : 'using standard CREATE INDEX (caution: locks table!).'),
+            warnings
+          };
+        }
+      },
+      {
+        id: 'execbrief',
+        title: 'Q3 Board Brief from Docs',
+        badge: 'Knowledge Work',
+        prompt: 'Create a 1-page Q3 product brief using our internal finance sheet and customer feedback docs, then save it to our Drive folder.',
+        memoryNote: 'Exec audience prefers bottom-line-up-front (BLUF) format, max 3 KPIs, USD currency.',
+        ragNote: 'Retrieved 4 chunks from `Q3_Customer_Interviews.pdf` & `Q3_Retention_Memo.md` showing onboarding friction dropped NRR by 3%.',
+        mcpNote: 'gdrive_mcp.read_sheet("Q3_Financials") + gdrive_mcp.create_doc("/Board/Q3_Brief") -> Verified ARR $14.2M (+18% YoY).',
+        skillNote: 'Loaded `executive-brief` skill: BLUF headline, 3-metric KPI table, Top 3 Risks with owners, strict 1-page word budget.',
+        agentNote: 'Cross-checks narrative feedback (RAG) against live finance numbers (MCP), resolves 1 discrepancy, formats via Skill, saves Doc.',
+        guardrailNote: 'Groundedness eval checks every number traces to `Q3_Financials`; sharing permission locked to internal Exec group only.',
+        steps: [
+          { layer: 'roles', title: 'Apply Chief-of-Staff Role & Rules', activeDetail: 'Enforces crisp executive framing and rule: "Never invent metrics; flag data conflicts."', offDetail: 'Skipped: Produces bloated marketing-style prose with unverified claims.' },
+          { layer: 'memory', title: 'Apply Executive Preferences', activeDetail: 'Applies BLUF layout and 3-KPI ceiling preferred by the leadership team.', offDetail: 'Skipped: Buries the headline on page 2 with 14 cluttered metrics.' },
+          { layer: 'rag', title: 'Retrieve Qualitative Research (RAG)', activeDetail: 'Pulls cited themes from Q3 customer interviews and retention memos.', offDetail: 'Skipped: Misses the real customer churn drivers hidden in interview docs.', warnOnOff: true },
+          { layer: 'skills', title: 'Load `executive-brief` Skill', activeDetail: 'Applies 1-page BLUF structure, KPI table schema, and risk-owner matrix.', offDetail: 'Skipped: Freeform essay that ignores the board\'s 1-page brief standard.' },
+          { layer: 'mcp', title: 'Read Finance Sheet & Save Doc (MCP)', activeDetail: 'Reads exact ARR ($14.2M) from Sheets MCP and creates the finished Doc in Drive.', offDetail: 'Skipped: Cannot read live spreadsheet numbers or save the file to Google Drive.', warnOnOff: true },
+          { layer: 'agents', title: 'Agent Reconciles & Assembles', activeDetail: 'Reconciles sheet figures with memo quotes, verifies 1-page budget, executes Drive save.', offDetail: 'Skipped: Cannot iteratively reconcile discrepancies and complete multi-step file creation.' },
+          { layer: 'guardrails', title: 'Factuality & Sharing Guardrail', activeDetail: 'Verifies 100% numeric citation match and restricts Doc permissions to Exec team only.', offDetail: 'Skipped: Risk of misquoted ARR figures or accidentally creating a public link!', warnOnOff: true }
+        ],
+        computeResult(enabled) {
+          const warnings = [];
+          if (!enabled.rag) warnings.push('Without RAG: Missing real customer feedback themes from internal research PDFs.');
+          if (!enabled.mcp) warnings.push('Without MCP: Cannot read live Q3 finance sheet or save the brief into Google Drive.');
+          if (!enabled.guardrails && enabled.mcp) warnings.push('Without Guardrails: No citation check on financial figures and no sharing-scope restriction.');
+          if (!enabled.skills) warnings.push('Without Skills: Output exceeds 1-page board template and omits risk owners.');
+
+          if (enabled.roles && enabled.memory && enabled.rag && enabled.skills && enabled.mcp && enabled.agents && enabled.guardrails) {
+            return {
+              badge: 'Verified & Saved to Drive',
+              badgeColor: 'var(--success)',
+              text: 'Saved `Q3_Product_Brief` to `/Board/` (restricted to Exec group). Headline: ARR reached $14.2M (+18% YoY), while onboarding friction drove a 3% NRR dip (cited from Q3_Retention_Memo.md). Includes 3-KPI table and 3 owned mitigation actions within the 1-page BLUF limit.',
+              warnings
+            };
+          }
+          if (!enabled.rag && !enabled.mcp) {
+            return {
+              badge: 'Placeholder Template Only',
+              badgeColor: 'var(--error)',
+              text: 'Here is a generic Q3 Product Brief template with [INSERT ARR] and [INSERT CUSTOMER FEEDBACK] placeholders. Copy-paste your numbers and upload it to Google Drive manually.',
+              warnings
+            };
+          }
+          return {
+            badge: 'Partial Draft',
+            badgeColor: 'var(--warning)',
+            text: (enabled.mcp ? 'Pulled ARR $14.2M from Q3_Financials. ' : 'Unable to fetch live ARR figures. ') + (enabled.rag ? 'Included onboarding churn insight from customer interviews. ' : 'Missing qualitative customer themes. ') + (enabled.guardrails ? 'Verified citations.' : 'Warning: Unverified numbers & permissions.'),
+            warnings
+          };
+        }
+      }
+    ];
+
+    // =========================================================================
+    // SELF-WORK DATA
+    // =========================================================================
+    const TRIAGE_QUESTIONS = [
+      {
+        id: 't1',
+        scenario: 'Your internal HR chatbot keeps inventing outdated 2021 vacation rules instead of using your company\'s 2026 Employee Handbook PDF.',
+        options: ['roles', 'rag', 'skills', 'guardrails'],
+        answer: 'rag',
+        explanation: 'RAG (Retrieval-Augmented Generation) retrieves exact, up-to-date passages from your private 2026 Employee Handbook at query time so the LLM generates grounded, cited answers.'
+      },
+      {
+        id: 't2',
+        scenario: 'You have 4 different AI apps (IDE assistant, Slack bot, internal portal, CLI agent) and want all of them to query Jira, Postgres, and Sentry without rebuilding custom API glue 12 times.',
+        options: ['rag', 'mcp', 'memory', 'llm'],
+        answer: 'mcp',
+        explanation: 'MCP (Model Context Protocol) is the open standard ("USB-C for AI") that exposes live tools and resources once as an MCP server so any compatible AI client can connect cleanly.'
+      },
+      {
+        id: 't3',
+        scenario: 'Your coding agent works well generally, but whenever you ask it to write a database migration, it forgets your team\'s specific 6-step rollback checklist. You don\'t want to bloat every non-DB chat with that checklist.',
+        options: ['roles', 'skills', 'memory', 'guardrails'],
+        answer: 'skills',
+        explanation: 'Skills encode specialized, repeatable multi-step playbooks (like a DB migration SOP) and load them on-demand via progressive disclosure only when the task matches — keeping other chats lean.'
+      },
+      {
+        id: 't4',
+        scenario: 'You want your AI assistant to automatically inspect a failing CI job, edit code, run tests, observe any new failure, fix it, and keep iterating until all tests pass.',
+        options: ['llm', 'rag', 'agents', 'roles'],
+        answer: 'agents',
+        explanation: 'An Agent wraps the LLM in a Plan → Act → Observe runtime loop so it can call tools, inspect test results, recover from errors, and iterate autonomously until the goal is achieved.'
+      },
+      {
+        id: 't5',
+        scenario: 'An email-triaging agent could accidentally delete production records or forward confidential customer SSNs if a malicious email contains a prompt injection.',
+        options: ['roles', 'skills', 'guardrails', 'memory'],
+        answer: 'guardrails',
+        explanation: 'Deterministic Guardrails (outside the LLM) enforce hard permission boundaries, PII redaction, and human-in-the-loop approval gates that prompt injection cannot talk its way around.'
+      },
+      {
+        id: 't6',
+        scenario: 'You want every single response from your customer-facing bot to adopt a calm, concise voice, address the user politely, and never speak badly about competitors.',
+        options: ['roles', 'mcp', 'rag', 'agents'],
+        answer: 'roles',
+        explanation: 'Roles & Rules (the System Prompt) define the persistent persona, tone, and always-on behavioral guidelines that apply to 100% of interactions.'
+      }
+    ];
+
+    const BUILDER_MISSIONS = [
+      {
+        id: 'b1',
+        title: 'Blueprint 1: Internal Policy Q&A Assistant',
+        goal: 'Employees ask questions about 400 internal HR & IT policy docs. Must cite exact document sections and maintain a friendly HR tone. No external write actions needed.',
+        expected: {
+          llm: 'essential',
+          roles: 'essential',
+          memory: 'optional',
+          rag: 'essential',
+          mcp: 'not_needed',
+          skills: 'optional',
+          agents: 'not_needed',
+          guardrails: 'essential'
+        },
+        rationale: 'A clean RAG system shines here! You need LLM + Roles (tone/citation rules) + RAG (400 docs) + Guardrails (ACL/groundedness). Full autonomous Agents and write MCP tools would be over-engineering.'
+      },
+      {
+        id: 'b2',
+        title: 'Blueprint 2: Autonomous PR Reviewer & Test Fixer',
+        goal: 'Triggered on every GitHub PR: reads the diff, follows the team\'s 5-step security checklist, runs tests locally, iterates if tests fail, and posts review comments (never auto-merges).',
+        expected: {
+          llm: 'essential',
+          roles: 'essential',
+          memory: 'optional',
+          rag: 'optional',
+          mcp: 'essential',
+          skills: 'essential',
+          agents: 'essential',
+          guardrails: 'essential'
+        },
+        rationale: 'This needs the upper stack: MCP (GitHub & test runner), Skills (the 5-step security checklist), Agents (fix-and-retest loop), and Guardrails (strictly block auto-merge). RAG and long-term Memory are nice-to-have.'
+      },
+      {
+        id: 'b3',
+        title: 'Blueprint 3: One-Shot Text Translator API',
+        goal: 'A backend microservice that takes a product title in English and returns a JSON object with Spanish, French, and German translations. High volume, low latency.',
+        expected: {
+          llm: 'essential',
+          roles: 'essential',
+          memory: 'not_needed',
+          rag: 'not_needed',
+          mcp: 'not_needed',
+          skills: 'not_needed',
+          agents: 'not_needed',
+          guardrails: 'optional'
+        },
+        rationale: 'Keep it lean! A fast LLM + strict Role/Rules (JSON schema & localization style) is ideal. Adding RAG, MCP, Memory, or Agent loops would only add latency, cost, and failure modes.'
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 'q1',
+        q: 'Why should repeatable task procedures live in Skills rather than all being pasted into the always-on System Prompt (Roles & Rules)?',
+        choices: [
+          'Skills bypass the LLM completely and run without tokens.',
+          'Skills load on-demand (progressive disclosure), preventing prompt bloat and keeping irrelevant instructions from distracting the model.',
+          'System prompts cannot contain numbered steps.',
+          'Skills automatically fine-tune the model weights overnight.'
+        ],
+        answer: 1,
+        why: 'Progressive disclosure keeps the base context lean and accurate: the model only reads a full Skill playbook when the user\'s task actually matches its description.'
+      },
+      {
+        id: 'q2',
+        q: 'What is the cleanest distinction between RAG and MCP?',
+        choices: [
+          'RAG is for Python; MCP is for JavaScript.',
+          'RAG retrieves relevant chunks from indexed document knowledge; MCP is an open protocol connecting AI apps to live tools, APIs, and operational resources.',
+          'MCP replaces the LLM; RAG replaces Guardrails.',
+          'There is no difference — they are two names for vector databases.'
+        ],
+        answer: 1,
+        why: 'RAG solves "search my indexed knowledge for grounded facts," while MCP standardizes how AI hosts discover and invoke live tools/data across external systems.'
+      },
+      {
+        id: 'q3',
+        q: 'What actually turns an LLM into an Agent?',
+        choices: [
+          'Giving it a friendly human name in the System Prompt.',
+          'Increasing the temperature parameter above 0.8.',
+          'Running the LLM inside a control loop that plans, calls tools, observes real feedback, and iterates until a completion condition is met.',
+          'Training the model on more than 100 billion parameters.'
+        ],
+        answer: 2,
+        why: 'An agent is an architectural runtime pattern (Perceive → Plan → Act → Observe), not a separate type of neural network.'
+      },
+      {
+        id: 'q4',
+        q: 'Why are prompt-only safety rules ("Please never delete production tables") insufficient as your only guardrail?',
+        choices: [
+          'LLMs cannot read negative sentences.',
+          'LLMs are probabilistic and vulnerable to prompt injection; hard safety boundaries must be enforced deterministically in code/permissions outside the model.',
+          'System prompts expire after 60 seconds.',
+          'Safety rules only work when written in JSON.'
+        ],
+        answer: 1,
+        why: 'Always enforce least-privilege credentials, schema validation, and human approval gates in deterministic application code outside the LLM.'
+      },
+      {
+        id: 'q5',
+        q: 'Your model already has a 1-million-token context window. Why do teams still invest in Context Engineering & RAG?',
+        choices: [
+          'Because stuffing massive unfiltered text raises cost and latency and degrades recall ("lost in the middle"), plus most corpora exceed even 1M tokens.',
+          'Because 1M-token models cannot read PDFs.',
+          'Because RAG is required to enable temperature control.',
+          'Because context windows only store numbers, not text.'
+        ],
+        answer: 0,
+        why: 'Curating high-signal context via RAG and memory compaction improves accuracy, speed, cost, and per-user access control.'
+      },
+      {
+        id: 'q6',
+        q: 'When should you prefer a fixed deterministic workflow over an autonomous Agent?',
+        choices: [
+          'Never — autonomous agents are always better.',
+          'When the exact sequence of steps is already known, repeatable, and predictable (e.g., Extract → Validate → Save).',
+          'Only when you do not have an internet connection.',
+          'When the task requires open-ended debugging with unknown errors.'
+        ],
+        answer: 1,
+        why: 'Deterministic workflows are faster, cheaper, easier to test, and more predictable whenever the step graph is known upfront. Reserve agent loops for genuine uncertainty.'
+      },
+      {
+        id: 'q7',
+        q: 'Which layer is primarily responsible for remembering that a user prefers terse TypeScript code across separate chat sessions?',
+        choices: [
+          'Foundation Model weights',
+          'Long-Term Memory (Context & Memory layer)',
+          'MCP Server Schema',
+          'Offline Evals'
+        ],
+        answer: 1,
+        why: 'Long-term memory stores durable user preferences and facts outside the stateless LLM and injects them into future sessions.'
+      },
+      {
+        id: 'q8',
+        q: 'A teammate suggests fine-tuning an LLM every week so it knows your changing product catalog prices. What is the better architectural choice?',
+        choices: [
+          'Fine-tune daily instead of weekly.',
+          'Use Roles & Rules to describe every SKU.',
+          'Use RAG (or a live MCP catalog tool) to fetch exact real-time pricing at query time.',
+          'Remove the Foundation Model layer.'
+        ],
+        answer: 2,
+        why: 'Fast-changing facts (like live prices or inventory) belong in live MCP tools or RAG indexes — not baked into static model weights via fine-tuning.'
+      }
+    ];
+
+    const DISTINCTIONS = [
+      {
+        pair: 'Roles & Rules vs. Skills',
+        aLabel: 'Roles & Rules (Always-On)',
+        aText: 'Global identity, tone, and invariants loaded on EVERY turn ("You are a helpful SRE; never fabricate metrics").',
+        bLabel: 'Skills (On-Demand)',
+        bText: 'Specialized multi-step playbooks + scripts loaded ONLY when a matching task occurs ("How to run a Q3 security audit").',
+        ruleOfThumb: 'If it applies to 100% of chats, make it a Rule. If it\'s a specialized workflow for 10% of chats, make it a Skill.'
+      },
+      {
+        pair: 'RAG vs. MCP',
+        aLabel: 'RAG (Knowledge Retrieval)',
+        aText: 'Searches indexed documents (PDFs, wikis, policies) to ground answers with citations.',
+        bLabel: 'MCP (Live Protocol & Actions)',
+        bText: 'Standardizes connecting to live systems & tools (query SQL, check shipment status, open a GitHub PR).',
+        ruleOfThumb: 'Need facts from static/semi-static documents? RAG. Need live operational state or side-effect actions? MCP. (And an MCP server can even expose a RAG search tool!)'
+      },
+      {
+        pair: 'Tools vs. Agents',
+        aLabel: 'Tools / Function Calling',
+        aText: 'A single capability the model can invoke (e.g., `run_sql` or `search_docs`).',
+        bLabel: 'Agents',
+        bText: 'A runtime control loop that decides which tools to call, inspects outputs, handles errors, and iterates until done.',
+        ruleOfThumb: 'Tools are the hands; the Agent is the loop deciding how to use those hands across multiple steps.'
+      },
+      {
+        pair: 'Context/Memory vs. RAG',
+        aLabel: 'Context & Memory',
+        aText: 'Active conversation state, scratchpads, and personal preferences tailored to the user/session.',
+        bLabel: 'RAG',
+        bText: 'Shared external knowledge base searched semantically across thousands of documents.',
+        ruleOfThumb: 'Memory remembers "you & our conversation"; RAG looks up "the organization\'s library".'
+      },
+      {
+        pair: 'RAG vs. Fine-Tuning',
+        aLabel: 'RAG',
+        aText: 'Adds up-to-date, private, citable facts at runtime without changing model weights.',
+        bLabel: 'Fine-Tuning',
+        bText: 'Adjusts model weights to internalize a specific tone, narrow domain syntax, or compact output behavior.',
+        ruleOfThumb: 'Teach new facts with RAG; teach specialized style or low-latency narrow behavior with fine-tuning.'
+      },
+      {
+        pair: 'Prompt Guardrails vs. Code Guardrails',
+        aLabel: 'Prompt Rules (Soft)',
+        aText: 'Tells the LLM what to avoid — helpful guidance, but probabilistic and bypassable.',
+        bLabel: 'Code Guardrails (Hard)',
+        aText: 'Deterministic middleware, least-privilege API tokens, PII filters, and human approval gates.',
+        ruleOfThumb: 'Use Prompt Rules for style and defaults; use Code Guardrails for security, money, and destructive actions.'
+      }
+    ];
+
+    // =========================================================================
+    // APP STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'genai_layers_selfwork_v1';
+    let state = {
+      activeTab: 'stack',
+      selectedLayerId: 'agents',
+      inspectorView: 'with', // 'with' | 'without'
+      compareOpen: false,
+      cmpA: 'rag',
+      cmpB: 'mcp',
+      simScenarioId: 'support',
+      simStep: 0,
+      simEnabled: {
+        llm: true,
+        roles: true,
+        memory: true,
+        rag: true,
+        mcp: true,
+        skills: true,
+        agents: true,
+        guardrails: true
+      },
+      activeLab: 'triage',
+      progress: loadProgress()
+    };
+
+    function defaultProgress() {
+      return {
+        triage: {},    // { t1: chosenId }
+        builder: {},   // { b1: { selections: {}, submitted: bool, passed: bool } }
+        workshop: {
+          title: '',
+          role: '',
+          rule1: '',
+          rule2: '',
+          ragSource: '',
+          mcpTool: '',
+          mcpRisk: 'read',
+          skillTrigger: '',
+          skillSteps: '',
+          guardrail: '',
+          completed: false
+        },
+        quiz: {}       // { q1: chosenIdx }
+      };
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultProgress();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultProgress(), parsed);
+      } catch {
+        return defaultProgress();
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch {
+        // Ignore storage errors in restricted frames
+      }
+      updateMasteryIndicator();
+    }
+
+    function updateMasteryIndicator() {
+      const triageCorrect = TRIAGE_QUESTIONS.filter(q => state.progress.triage[q.id] === q.answer).length;
+      const builderPassed = BUILDER_MISSIONS.filter(m => state.progress.builder[m.id]?.passed).length;
+      const workshopDone = state.progress.workshop.completed ? 1 : 0;
+      const quizCorrect = QUIZ_QUESTIONS.filter(q => state.progress.quiz[q.id] === q.answer).length;
+
+      const totalEarned = triageCorrect + builderPassed + workshopDone + quizCorrect;
+      const totalPossible = TRIAGE_QUESTIONS.length + BUILDER_MISSIONS.length + 1 + QUIZ_QUESTIONS.length;
+      const pct = Math.round((totalEarned / totalPossible) * 100);
+
+      document.getElementById('mastery-bar').style.width = pct + '%';
+      document.getElementById('mastery-pct').textContent = pct + '%';
+      document.getElementById('badge-triage').textContent = `${triageCorrect}/${TRIAGE_QUESTIONS.length}`;
+      document.getElementById('badge-builder').textContent = `${builderPassed}/${BUILDER_MISSIONS.length}`;
+      document.getElementById('badge-workshop').textContent = `${workshopDone}/1`;
+      document.getElementById('badge-quiz').textContent = `${quizCorrect}/${QUIZ_QUESTIONS.length}`;
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('nav [role="tab"]').forEach(btn => {
+        btn.setAttribute('aria-selected', btn.dataset.tab === tabId ? 'true' : 'false');
+      });
+      ['stack', 'simulator', 'selfwork', 'cheatsheet'].forEach(id => {
+        const el = document.getElementById('panel-' + id);
+        if (id === tabId) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+      if (tabId === 'simulator') renderSimulator();
+      if (tabId === 'selfwork') renderSelfWork();
+      if (tabId === 'cheatsheet') renderCheatSheet();
+    }
+
+    document.querySelectorAll('nav [role="tab"]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // TAB 1: EXPLORE THE STACK
+    // =========================================================================
+    function renderStackLadder() {
+      const container = document.getElementById('stack-ladder');
+      container.innerHTML = LAYERS.map(layer => {
+        const active = layer.id === state.selectedLayerId;
+        return `
+          <button
+            type="button"
+            role="option"
+            aria-selected="${active}"
+            data-layer-id="${layer.id}"
+            data-active="${active}"
+            style="--tint-color: ${layer.colorVar}"
+            class="layer-bar w-full text-left rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-3 flex items-center gap-3 cursor-pointer"
+          >
+            <span class="soft-badge w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-semibold shrink-0">
+              L${layer.num}
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-[var(--foreground)] truncate">${layer.shortName}</span>
+                <span class="text-xs text-[var(--muted-foreground)] shrink-0 hidden sm:inline">${active ? 'Inspecting' : ''}</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${layer.subtitle}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-layer-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedLayerId = btn.dataset.layerId;
+          state.inspectorView = 'with';
+          renderStackLadder();
+          renderLayerInspector();
+          if (window.innerWidth < 1024) {
+            document.getElementById('layer-inspector').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+    }
+
+    function renderLayerInspector() {
+      const layer = LAYER_BY_ID[state.selectedLayerId];
+      const el = document.getElementById('layer-inspector');
+      const idx = LAYERS.findIndex(l => l.id === layer.id);
+      const prevLayer = LAYERS[idx + 1]; // lower layer
+      const nextLayer = LAYERS[idx - 1]; // upper layer
+
+      el.innerHTML = `
+        <div class="space-y-5 animate-in" style="--tint-color: ${layer.colorVar}">
+          <!-- Header -->
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border)]">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="soft-badge px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold">Layer ${layer.num} of 8</span>
+                <span class="text-xs text-[var(--muted-foreground)]">Analogy: <strong class="text-[var(--foreground)] font-medium">${layer.analogy}</strong></span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-semibold text-[var(--foreground)]">${layer.name}</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${layer.summary}</p>
+            </div>
+          </div>
+
+          <!-- Core Question & Loading Cadence -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-lg bg-[var(--sidebar)] border border-[var(--border)] p-3">
+              <div class="text-xs text-[var(--muted-foreground)] font-medium">Core Question It Answers</div>
+              <div class="text-xs sm:text-sm text-[var(--foreground)] font-medium mt-1">"${layer.question}"</div>
+            </div>
+            <div class="rounded-lg bg-[var(--sidebar)] border border-[var(--border)] p-3">
+              <div class="text-xs text-[var(--muted-foreground)] font-medium">When It Enters Execution</div>
+              <div class="text-xs sm:text-sm text-[var(--foreground)] mt-1">${layer.whenLoaded}</div>
+            </div>
+          </div>
+
+          <!-- Without vs With Toggle -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">Feel the Difference</h3>
+              <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--sidebar)] p-0.5 text-xs">
+                <button id="toggle-without" class="px-2.5 py-1 rounded-md cursor-pointer font-medium ${state.inspectorView === 'without' ? 'bg-[var(--card)] text-[var(--error)]' : 'text-[var(--muted-foreground)]'}">
+                  Without Layer ${layer.num}
+                </button>
+                <button id="toggle-with" class="px-2.5 py-1 rounded-md cursor-pointer font-medium ${state.inspectorView === 'with' ? 'bg-[var(--card)] text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">
+                  With Layer ${layer.num}
+                </button>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+              ${state.inspectorView === 'without'
+                ? `<span class="font-semibold text-[var(--error)]">Without ${layer.shortName}:</span> ${layer.withoutVsWith.without}`
+                : `<span class="font-semibold text-[var(--success)]">With ${layer.shortName}:</span> ${layer.withoutVsWith.with}`}
+            </p>
+          </div>
+
+          <!-- When to Use & Common Trap -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">When You Need It</h3>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--foreground)]">
+                ${layer.whenToUse.map(item => `
+                  <li class="flex items-start gap-2">
+                    <span class="text-[var(--success)] font-bold shrink-0">•</span>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <div class="rounded-lg soft-tint border p-3.5 space-y-1.5" style="--tint-color: var(--warning)">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--warning)]">Common Misconception</h3>
+              <p class="text-xs sm:text-sm text-[var(--foreground)]">${layer.misconception}</p>
+            </div>
+          </div>
+
+          <!-- Concrete Example Code / Artifact -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Concrete Example — ${layer.exampleTitle}</h3>
+            </div>
+            <div class="code-panel rounded-lg p-3.5">${escapeHtml(layer.exampleCode)}</div>
+          </div>
+
+          <!-- Step Up / Down Navigation -->
+          <div class="flex items-center justify-between pt-3 border-t border-[var(--border)] gap-2">
+            <button id="btn-layer-down" ${!prevLayer ? 'disabled' : ''}
+              class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-xs font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              ↓ Lower: ${prevLayer ? `L${prevLayer.num} ${prevLayer.shortName}` : 'Base Layer'}
+            </button>
+            <button id="btn-layer-up" ${!nextLayer ? 'disabled' : ''}
+              class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-xs font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              ↑ Upper: ${nextLayer ? `L${nextLayer.num} ${nextLayer.shortName}` : 'Top Layer'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('toggle-without').addEventListener('click', () => {
+        state.inspectorView = 'without';
+        renderLayerInspector();
+      });
+      document.getElementById('toggle-with').addEventListener('click', () => {
+        state.inspectorView = 'with';
+        renderLayerInspector();
+      });
+      if (prevLayer) {
+        document.getElementById('btn-layer-down').addEventListener('click', () => {
+          state.selectedLayerId = prevLayer.id;
+          state.inspectorView = 'with';
+          renderStackLadder();
+          renderLayerInspector();
+        });
+      }
+      if (nextLayer) {
+        document.getElementById('btn-layer-up').addEventListener('click', () => {
+          state.selectedLayerId = nextLayer.id;
+          state.inspectorView = 'with';
+          renderStackLadder();
+          renderLayerInspector();
+        });
+      }
+    }
+
+    // Compare Drawer
+    function initCompareDrawer() {
+      const selA = document.getElementById('cmp-select-a');
+      const selB = document.getElementById('cmp-select-b');
+      const opts = LAYERS.map(l => `<option value="${l.id}">L${l.num}: ${l.name}</option>`).join('');
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      selA.value = state.cmpA;
+      selB.value = state.cmpB;
+
+      document.getElementById('btn-toggle-compare').addEventListener('click', () => {
+        state.compareOpen = !state.compareOpen;
+        document.getElementById('compare-drawer').classList.toggle('hidden', !state.compareOpen);
+        if (state.compareOpen) renderCompareOutput();
+      });
+
+      selA.addEventListener('change', () => { state.cmpA = selA.value; renderCompareOutput(); });
+      selB.addEventListener('change', () => { state.cmpB = selB.value; renderCompareOutput(); });
+
+      document.querySelectorAll('.cmp-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [a, b] = btn.dataset.cmpPreset.split(',');
+          state.cmpA = a;
+          state.cmpB = b;
+          selA.value = a;
+          selB.value = b;
+          renderCompareOutput();
+        });
+      });
+    }
+
+    function renderCompareOutput() {
+      const out = document.getElementById('cmp-output');
+      const pair = [LAYER_BY_ID[state.cmpA], LAYER_BY_ID[state.cmpB]];
+      out.innerHTML = pair.map(l => `
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--sidebar)] p-3.5 space-y-2" style="--tint-color: ${l.colorVar}">
+          <div class="flex items-center gap-2">
+            <span class="soft-badge px-2 py-0.5 rounded font-mono text-xs font-semibold">L${l.num}</span>
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">${l.shortName}</h3>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">${l.summary}</p>
+          <div class="text-xs space-y-1 pt-1 border-t border-[var(--border)]">
+            <div><strong class="text-[var(--foreground)]">Analogy:</strong> <span class="text-[var(--muted-foreground)]">${l.analogy}</span></div>
+            <div><strong class="text-[var(--foreground)]">Runs:</strong> <span class="text-[var(--muted-foreground)]">${l.whenLoaded}</span></div>
+            <div><strong class="text-[var(--foreground)]">Prevents:</strong> <span class="text-[var(--muted-foreground)]">${l.prevents}</span></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // TAB 2: LIVE REQUEST SIMULATOR
+    // =========================================================================
+    function renderSimulator() {
+      const scenario = SIM_SCENARIOS.find(s => s.id === state.simScenarioId);
+
+      // Render scenario buttons
+      const scEl = document.getElementById('sim-scenarios');
+      scEl.innerHTML = SIM_SCENARIOS.map(s => {
+        const active = s.id === state.simScenarioId;
+        return `
+          <button data-sc-id="${s.id}" class="text-left rounded-lg border p-3 cursor-pointer transition ${active ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-[var(--border)] bg-[var(--sidebar)] hover:border-[var(--primary)]'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">${s.title}</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">${s.badge}</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">"${s.prompt}"</p>
+          </button>
+        `;
+      }).join('');
+      scEl.querySelectorAll('[data-sc-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.simScenarioId = btn.dataset.scId;
+          const nextSc = SIM_SCENARIOS.find(s => s.id === state.simScenarioId);
+          state.simStep = nextSc.steps.length;
+          renderSimulator();
+        });
+      });
+
+      // Render layer toggles
+      const toggleOrder = ['roles', 'memory', 'rag', 'skills', 'mcp', 'agents', 'guardrails'];
+      const togEl = document.getElementById('sim-toggles');
+      togEl.innerHTML = toggleOrder.map(id => {
+        const layer = LAYER_BY_ID[id];
+        const on = state.simEnabled[id];
+        return `
+          <button data-sim-toggle="${id}"
+            style="--tint-color: ${layer.colorVar}"
+            class="px-2.5 py-1.5 rounded-lg border text-xs font-medium cursor-pointer flex items-center gap-1.5 ${on ? 'soft-tint text-[var(--foreground)]' : 'border-[var(--border)] bg-[var(--sidebar)] text-[var(--muted-foreground)] line-through opacity-70'}">
+            <span class="w-2 h-2 rounded-full" style="background: ${on ? layer.colorVar : 'var(--muted-foreground)'}"></span>
+            <span>L${layer.num} ${layer.shortName}</span>
+          </button>
+        `;
+      }).join('');
+      togEl.querySelectorAll('[data-sim-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.simToggle;
+          state.simEnabled[id] = !state.simEnabled[id];
+          renderSimulator();
+        });
+      });
+
+      // Prompt banner
+      document.getElementById('sim-prompt-banner').innerHTML = `
+        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] block mb-1">Incoming User Request</span>
+        <span class="text-[var(--foreground)]">"${scenario.prompt}"</span>
+      `;
+
+      // Step indicator
+      const totalSteps = scenario.steps.length;
+      document.getElementById('sim-step-indicator').textContent = `Step ${state.simStep} / ${totalSteps}`;
+
+      // Execution trace
+      const traceEl = document.getElementById('sim-trace-list');
+      traceEl.innerHTML = scenario.steps.map((st, idx) => {
+        const layer = LAYER_BY_ID[st.layer];
+        const reached = idx < state.simStep;
+        const current = idx === state.simStep - 1;
+        const enabled = state.simEnabled[st.layer];
+        let nodeState = 'pending';
+        if (reached) {
+          if (!enabled) nodeState = st.warnOnOff ? 'warn' : 'off';
+          else if (current) nodeState = 'active';
+          else nodeState = 'done';
+        } else if (!enabled) {
+          nodeState = 'off';
+        }
+        return `
+          <div data-state="${nodeState}" class="sim-node rounded-lg border border-[var(--border)] bg-[var(--sidebar)] p-3 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] shrink-0">
+                  ${idx + 1}. L${layer.num}
+                </span>
+                <span class="text-xs sm:text-sm font-medium text-[var(--foreground)] truncate">${st.title}</span>
+              </div>
+              <span class="text-xs font-mono shrink-0 ${!enabled ? 'text-[var(--error)]' : reached ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">
+                ${!enabled ? 'OFF' : reached ? 'ACTIVE' : 'WAITING'}
+              </span>
+            </div>
+            ${reached ? `
+              <p class="text-xs ${!enabled && st.warnOnOff ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'} pl-1">
+                ${enabled ? st.activeDetail : st.offDetail}
+              </p>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Context window inspector
+      const ctxBlocks = [
+        { label: 'User Prompt', active: true, tokens: 38, text: scenario.prompt, color: 'var(--primary)' },
+        { label: 'L2 Roles & Rules', active: state.simEnabled.roles && state.simStep >= 1, tokens: 160, text: 'System identity, tone rules, and escalation boundaries.', color: 'var(--chart-6)' },
+        { label: 'L3 Memory', active: state.simEnabled.memory && state.simStep >= 2, tokens: 95, text: scenario.memoryNote, color: 'var(--chart-5)' },
+        { label: 'L4 RAG Chunks', active: state.simEnabled.rag && state.simStep >= 3, tokens: 420, text: scenario.ragNote, color: 'var(--chart-4)' },
+        { label: 'L6 Skill Playbook', active: state.simEnabled.skills && state.simStep >= 4, tokens: 310, text: scenario.skillNote, color: 'var(--chart-2)' },
+        { label: 'L5 MCP Tool Output', active: state.simEnabled.mcp && state.simStep >= 5, tokens: 240, text: scenario.mcpNote, color: 'var(--chart-3)' }
+      ];
+      const activeBlocks = ctxBlocks.filter(b => b.active);
+      const totalTokens = activeBlocks.reduce((sum, b) => sum + b.tokens, 0);
+      document.getElementById('sim-token-count').textContent = `~${totalTokens} tokens`;
+
+      document.getElementById('sim-context-blocks').innerHTML = activeBlocks.map(b => `
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--sidebar)] p-2.5 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-medium text-[var(--foreground)] flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full" style="background: ${b.color}"></span>
+              ${b.label}
+            </span>
+            <span class="font-mono text-[var(--muted-foreground)]">+${b.tokens} tok</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">${b.text}</p>
+        </div>
+      `).join('');
+
+      // Final Output
+      const res = scenario.computeResult(state.simEnabled);
+      const badgeEl = document.getElementById('sim-quality-badge');
+      const outEl = document.getElementById('sim-final-output');
+      const warnEl = document.getElementById('sim-warnings');
+
+      if (state.simStep < totalSteps) {
+        badgeEl.textContent = 'In Progress';
+        badgeEl.style.background = 'var(--sidebar)';
+        badgeEl.style.color = 'var(--muted-foreground)';
+        outEl.innerHTML = `<p class="text-[var(--muted-foreground)]">Click <strong>Next Step →</strong> or <strong>Run All</strong> to see how the active layers shape the final output.</p>`;
+        warnEl.innerHTML = '';
+      } else {
+        badgeEl.textContent = res.badge;
+        badgeEl.style.background = `color-mix(in srgb, ${res.badgeColor} 16%, transparent)`;
+        badgeEl.style.color = res.badgeColor;
+        outEl.innerHTML = `<div class="rounded-lg bg-[var(--sidebar)] border border-[var(--border)] p-3 text-[var(--foreground)] leading-relaxed">${res.text}</div>`;
+        warnEl.innerHTML = res.warnings.length
+          ? res.warnings.map(w => `
+              <div class="rounded-lg soft-tint border px-3 py-2 text-xs text-[var(--foreground)]" style="--tint-color: var(--error)">
+                <strong class="text-[var(--error)]">Gap detected:</strong> ${w}
+              </div>
+            `).join('')
+          : `<div class="rounded-lg soft-tint border px-3 py-2 text-xs text-[var(--foreground)]" style="--tint-color: var(--success)">
+              <strong class="text-[var(--success)]">All layers aligned:</strong> Grounded facts, live verification, repeatable procedure, and deterministic safety gate worked together.
+            </div>`;
+      }
+    }
+
+    document.getElementById('sim-step-btn').addEventListener('click', () => {
+      const sc = SIM_SCENARIOS.find(s => s.id === state.simScenarioId);
+      if (state.simStep < sc.steps.length) state.simStep++;
+      else state.simStep = 1;
+      renderSimulator();
+    });
+    document.getElementById('sim-run-all-btn').addEventListener('click', () => {
+      const sc = SIM_SCENARIOS.find(s => s.id === state.simScenarioId);
+      state.simStep = sc.steps.length;
+      renderSimulator();
+    });
+    document.getElementById('sim-reset-btn').addEventListener('click', () => {
+      state.simStep = 0;
+      renderSimulator();
+    });
+    document.getElementById('sim-all-on').addEventListener('click', () => {
+      Object.keys(state.simEnabled).forEach(k => state.simEnabled[k] = true);
+      renderSimulator();
+    });
+    document.getElementById('sim-only-llm').addEventListener('click', () => {
+      Object.keys(state.simEnabled).forEach(k => state.simEnabled[k] = (k === 'llm'));
+      const sc = SIM_SCENARIOS.find(s => s.id === state.simScenarioId);
+      state.simStep = sc.steps.length;
+      renderSimulator();
+    });
+
+    // =========================================================================
+    // TAB 3: SELF-WORK LAB
+    // =========================================================================
+    function renderSelfWork() {
+      document.querySelectorAll('.lab-tab').forEach(btn => {
+        const active = btn.dataset.lab === state.activeLab;
+        btn.style.background = active ? 'var(--primary)' : 'var(--sidebar)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+      });
+
+      ['triage', 'builder', 'workshop', 'quiz'].forEach(id => {
+        document.getElementById('lab-' + id).classList.toggle('hidden', id !== state.activeLab);
+      });
+
+      if (state.activeLab === 'triage') renderTriageLab();
+      if (state.activeLab === 'builder') renderBuilderLab();
+      if (state.activeLab === 'workshop') renderWorkshopLab();
+      if (state.activeLab === 'quiz') renderQuizLab();
+    }
+
+    document.querySelectorAll('.lab-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeLab = btn.dataset.lab;
+        renderSelfWork();
+      });
+    });
+
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      state.progress = defaultProgress();
+      saveProgress();
+      renderSelfWork();
+    });
+
+    // --- Exercise 1: Layer Triage ---
+    function renderTriageLab() {
+      const container = document.getElementById('lab-triage');
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${TRIAGE_QUESTIONS.map((item, idx) => {
+            const chosen = state.progress.triage[item.id];
+            const isCorrect = chosen === item.answer;
+            return `
+              <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-mono text-[var(--muted-foreground)]">Challenge ${idx + 1} of ${TRIAGE_QUESTIONS.length}</span>
+                    ${chosen ? `<span class="text-xs font-medium ${isCorrect ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${isCorrect ? 'Correct' : 'Try again'}</span>` : ''}
+                  </div>
+                  <p class="text-sm text-[var(--foreground)] font-medium leading-snug">${item.scenario}</p>
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    ${item.options.map(optId => {
+                      const l = LAYER_BY_ID[optId];
+                      const selected = chosen === optId;
+                      let cls = 'border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] hover:border-[var(--primary)]';
+                      if (selected && isCorrect) cls = 'border-[var(--success)] bg-[var(--content)] text-[var(--success)] font-semibold';
+                      else if (selected && !isCorrect) cls = 'border-[var(--error)] bg-[var(--content)] text-[var(--error)] font-semibold';
+                      return `
+                        <button data-triage-q="${item.id}" data-triage-opt="${optId}"
+                          class="px-3 py-2 rounded-lg border text-xs text-left cursor-pointer transition ${cls}">
+                          L${l.num}: ${l.shortName}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+                ${chosen ? `
+                  <div class="rounded-lg soft-tint border p-3 text-xs text-[var(--foreground)]" style="--tint-color: ${isCorrect ? 'var(--success)' : 'var(--warning)'}">
+                    ${isCorrect
+                      ? `<strong class="text-[var(--success)]">Spot on!</strong> ${item.explanation}`
+                      : `<strong class="text-[var(--warning)]">Not quite.</strong> Think about which layer directly solves the root bottleneck here, then try another option.`}
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-triage-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.progress.triage[btn.dataset.triageQ] = btn.dataset.triageOpt;
+          saveProgress();
+          renderTriageLab();
+        });
+      });
+    }
+
+    // --- Exercise 2: Architecture Builder ---
+    function renderBuilderLab() {
+      const container = document.getElementById('lab-builder');
+      const orderedLayers = [...LAYERS].reverse(); // L1 -> L8
+
+      container.innerHTML = BUILDER_MISSIONS.map(m => {
+        const saved = state.progress.builder[m.id] || { selections: { llm: 'essential' }, submitted: false, passed: false };
+        const sels = saved.selections || {};
+
+        let scoreSummary = '';
+        if (saved.submitted) {
+          let matches = 0;
+          const issues = [];
+          orderedLayers.forEach(l => {
+            const pick = sels[l.id] || 'optional';
+            const exp = m.expected[l.id];
+            if (pick === exp) matches++;
+            else if (exp === 'essential' && pick === 'not_needed') {
+              issues.push(`Missing essential layer: L${l.num} ${l.shortName}`);
+            } else if (exp === 'not_needed' && pick === 'essential') {
+              issues.push(`Over-engineered: L${l.num} ${l.shortName} isn't needed here`);
+            }
+          });
+          scoreSummary = `
+            <div class="rounded-lg soft-tint border p-3.5 space-y-1.5 text-xs" style="--tint-color: ${saved.passed ? 'var(--success)' : 'var(--warning)'}">
+              <div class="font-semibold ${saved.passed ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">
+                ${saved.passed ? 'Blueprint Approved!' : 'Needs Refinement'} — ${matches}/8 exact matches
+              </div>
+              <p class="text-[var(--foreground)]">${m.rationale}</p>
+              ${issues.length ? `<ul class="pt-1 space-y-0.5 text-[var(--error)]">${issues.map(i => `<li>• ${i}</li>`).join('')}</ul>` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">${m.title}</h3>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">${m.goal}</p>
+              </div>
+              ${saved.passed ? `<span class="px-2.5 py-1 rounded-md soft-badge text-xs font-medium shrink-0" style="--tint-color: var(--success)">Passed</span>` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              ${orderedLayers.map(l => {
+                const val = sels[l.id] || (l.id === 'llm' ? 'essential' : 'optional');
+                return `
+                  <div class="rounded-lg border border-[var(--border)] bg-[var(--sidebar)] p-2.5 space-y-1.5">
+                    <div class="text-xs font-medium text-[var(--foreground)]">L${l.num}: ${l.shortName}</div>
+                    <select data-builder-m="${m.id}" data-builder-l="${l.id}"
+                      class="w-full rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-2 py-1.5 text-xs">
+                      <option value="essential" ${val === 'essential' ? 'selected' : ''}>Essential</option>
+                      <option value="optional" ${val === 'optional' ? 'selected' : ''}>Optional</option>
+                      <option value="not_needed" ${val === 'not_needed' ? 'selected' : ''}>Not Needed</option>
+                    </select>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button data-builder-eval="${m.id}" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer hover:opacity-90">
+                Evaluate My Architecture
+              </button>
+              <button data-builder-reveal="${m.id}" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+                Load Reference Answer
+              </button>
+            </div>
+            ${scoreSummary}
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-builder-m]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const mid = sel.dataset.builderM;
+          const lid = sel.dataset.builderL;
+          if (!state.progress.builder[mid]) state.progress.builder[mid] = { selections: { llm: 'essential' }, submitted: false, passed: false };
+          state.progress.builder[mid].selections[lid] = sel.value;
+          saveProgress();
+        });
+      });
+
+      container.querySelectorAll('[data-builder-eval]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mid = btn.dataset.builderEval;
+          const mission = BUILDER_MISSIONS.find(x => x.id === mid);
+          const entry = state.progress.builder[mid] || { selections: { llm: 'essential' }, submitted: false, passed: false };
+          let criticalMisses = 0;
+          let exact = 0;
+          LAYERS.forEach(l => {
+            const pick = entry.selections[l.id] || (l.id === 'llm' ? 'essential' : 'optional');
+            const exp = mission.expected[l.id];
+            if (pick === exp) exact++;
+            if ((exp === 'essential' && pick === 'not_needed') || (exp === 'not_needed' && pick === 'essential')) {
+              criticalMisses++;
+            }
+          });
+          entry.submitted = true;
+          entry.passed = (criticalMisses === 0 && exact >= 6);
+          state.progress.builder[mid] = entry;
+          saveProgress();
+          renderBuilderLab();
+        });
+      });
+
+      container.querySelectorAll('[data-builder-reveal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mid = btn.dataset.builderReveal;
+          const mission = BUILDER_MISSIONS.find(x => x.id === mid);
+          state.progress.builder[mid] = {
+            selections: { ...mission.expected },
+            submitted: true,
+            passed: true
+          };
+          saveProgress();
+          renderBuilderLab();
+        });
+      });
+    }
+
+    // --- Exercise 3: Spec Authoring Workshop ---
+    function renderWorkshopLab() {
+      const w = state.progress.workshop;
+      const container = document.getElementById('lab-workshop');
+
+      const checks = [
+        { label: 'System Name & Goal defined', ok: w.title.trim().length >= 4 },
+        { label: 'Role persona + 2 explicit Rules written', ok: w.role.trim().length >= 10 && w.rule1.trim().length >= 8 && w.rule2.trim().length >= 8 },
+        { label: 'RAG Knowledge Source named', ok: w.ragSource.trim().length >= 5 },
+        { label: 'MCP Tool defined', ok: w.mcpTool.trim().length >= 3 },
+        { label: 'Reusable Skill trigger & steps written', ok: w.skillTrigger.trim().length >= 5 && w.skillSteps.trim().length >= 15 },
+        { label: 'Deterministic Guardrail specified (critical if write tool)', ok: w.guardrail.trim().length >= 10 }
+      ];
+      const passedCount = checks.filter(c => c.ok).length;
+      const allReady = passedCount === checks.length;
+      if (allReady && !w.completed) {
+        w.completed = true;
+        saveProgress();
+      }
+
+      const generatedSpec = `# AI System Spec: ${w.title || '[Untitled AI Assistant]'}
+
+## Layer 2 — Role & Always-On Rules
+- **Role:** ${w.role || '(Define persona & tone)'}
+- **Rule 1:** ${w.rule1 || '(Add always-on constraint)'}
+- **Rule 2:** ${w.rule2 || '(Add always-on constraint)'}
+
+## Layer 4 — RAG Knowledge Base
+- **Indexed Source:** ${w.ragSource || '(Add private docs / wiki / handbook)'}
+
+## Layer 5 — MCP Tool Connector
+- **Tool:** \`${w.mcpTool || 'tool_name'}\` (Access: ${w.mcpRisk === 'write' ? 'Read/Write — High Impact' : 'Read-Only'})
+
+## Layer 6 — On-Demand Skill
+- **Trigger:** ${w.skillTrigger || '(When should this skill load?)'}
+- **Procedure:**
+${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : '  1. Step one...\n  2. Step two...'}
+
+## Layer 8 — Deterministic Guardrail
+- **Safety Gate:** ${w.guardrail || '(Define approval gate / PII filter / eval check)'}`;
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Authoring Form -->
+          <div class="lg:col-span-7 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">Design Your Own Mini AI Stack</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">Draft a concrete blueprint for an AI assistant you want to build (or load a starter example to edit).</p>
+              </div>
+              <button id="ws-load-starter" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-xs text-[var(--link)] cursor-pointer hover:border-[var(--primary)]">
+                Load Starter Example
+              </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <label class="block space-y-1">
+                <span class="font-medium text-[var(--foreground)]">Assistant Name &amp; Purpose</span>
+                <input id="ws-title" type="text" value="${escapeAttr(w.title)}" placeholder="e.g., IT Helpdesk Triage Agent"
+                  class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="block space-y-1 sm:col-span-2">
+                  <span class="font-medium text-[var(--foreground)]">L2 Role (Who is the AI?)</span>
+                  <input id="ws-role" type="text" value="${escapeAttr(w.role)}" placeholder="e.g., Calm Tier-1 IT Engineer who explains fixes clearly"
+                    class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="font-medium text-[var(--foreground)]">L2 Always-On Rule #1</span>
+                  <input id="ws-rule1" type="text" value="${escapeAttr(w.rule1)}" placeholder="e.g., Never ask users to paste passwords"
+                    class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="font-medium text-[var(--foreground)]">L2 Always-On Rule #2</span>
+                  <input id="ws-rule2" type="text" value="${escapeAttr(w.rule2)}" placeholder="e.g., Always cite internal KB article IDs"
+                    class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
+                </label>
+              </div>
+
+              <label class="block space-y-1">
+                <span class="font-medium text-[var(--foreground)]">L4 RAG Knowledge Base (Private Docs to Retrieve)</span>
+                <input id="ws-rag" type="text" value="${escapeAttr(w.ragSource)}" placeholder="e.g., Confluence IT Troubleshooting Wiki & VPN Setup PDFs"
+                  class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="block space-y-1 sm:col-span-2">
+                  <span class="font-medium text-[var(--foreground)]">L5 MCP Tool Connector</span>
+                  <input id="ws-mcp" type="text" value="${escapeAttr(w.mcpTool)}" placeholder="e.g., okta_mcp.reset_mfa_token"
+                    class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="font-medium text-[var(--foreground)]">Tool Risk Level</span>
+                  <select id="ws-risk" class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm">
+                    <option value="read" ${w.mcpRisk === 'read' ? 'selected' : ''}>Read-Only</option>
+                    <option value="write" ${w.mcpRisk === 'write' ? 'selected' : ''}>Read / Write</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="block space-y-1">
+                <span class="font-medium text-[var(--foreground)]">L6 Skill Trigger (When should this playbook load?)</span>
+                <input id="ws-skill-trigger" type="text" value="${escapeAttr(w.skillTrigger)}" placeholder="e.g., User reports laptop lost or locked out of SSO"
+                  class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
+              </label>
+
+              <label class="block space-y-1">
+                <span class="font-medium text-[var(--foreground)]">L6 Skill Steps (Repeatable Procedure)</span>
+                <textarea id="ws-skill-steps" rows="3" placeholder="1. Verify employee identity&#10;2. Check Okta status via MCP&#10;3. Follow Lost-Device checklist"
+                  class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm">${escapeHtml(w.skillSteps)}</textarea>
+              </label>
+
+              <label class="block space-y-1">
+                <span class="font-medium text-[var(--foreground)]">L8 Deterministic Guardrail</span>
+                <input id="ws-guardrail" type="text" value="${escapeAttr(w.guardrail)}" placeholder="e.g., Require IT Manager approval before wiping device or resetting MFA"
+                  class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Live Rubric & Markdown Export -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold text-[var(--foreground)]">Self-Check Rubric</h3>
+                <span class="text-xs font-mono ${allReady ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${passedCount}/${checks.length}</span>
+              </div>
+              <ul class="space-y-1.5 text-xs">
+                ${checks.map(c => `
+                  <li class="flex items-center gap-2">
+                    <span class="font-mono font-bold ${c.ok ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${c.ok ? '✓' : '○'}</span>
+                    <span class="${c.ok ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">${c.label}</span>
+                  </li>
+                `).join('')}
+              </ul>
+              ${w.mcpRisk === 'write' && w.guardrail.trim().length < 10 ? `
+                <div class="rounded-lg soft-tint border p-2.5 text-xs text-[var(--foreground)]" style="--tint-color: var(--error)">
+                  <strong class="text-[var(--error)]">Safety Reminder:</strong> You selected a <strong>Read/Write</strong> MCP tool — be sure to add an explicit approval or permission guardrail!
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-semibold text-[var(--foreground)]">Generated Architecture Spec</h3>
+                <button id="ws-copy-btn" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs font-medium text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">
+                  Copy Markdown
+                </button>
+              </div>
+              <div class="code-panel rounded-lg p-3 max-h-80 overflow-y-auto">${escapeHtml(generatedSpec)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const bindField = (id, key, isSelect = false) => {
+        const el = document.getElementById(id);
+        el.addEventListener(isSelect ? 'change' : 'input', () => {
+          state.progress.workshop[key] = el.value;
+          saveProgress();
+          if (isSelect) renderWorkshopLab();
+          else updateWorkshopPreviewOnly();
+        });
+      };
+      bindField('ws-title', 'title');
+      bindField('ws-role', 'role');
+      bindField('ws-rule1', 'rule1');
+      bindField('ws-rule2', 'rule2');
+      bindField('ws-rag', 'ragSource');
+      bindField('ws-mcp', 'mcpTool');
+      bindField('ws-risk', 'mcpRisk', true);
+      bindField('ws-skill-trigger', 'skillTrigger');
+      bindField('ws-skill-steps', 'skillSteps');
+      bindField('ws-guardrail', 'guardrail');
+
+      document.getElementById('ws-load-starter').addEventListener('click', () => {
+        Object.assign(state.progress.workshop, {
+          title: 'IT Helpdesk Triage Agent',
+          role: 'Calm, methodical Tier-1 IT Support Engineer explaining solutions in plain language.',
+          rule1: 'Never ask employees to share passwords or raw MFA recovery codes.',
+          rule2: 'Always cite the exact IT Knowledge Base article ID for every troubleshooting step.',
+          ragSource: 'Internal Confluence IT Wiki, VPN Setup Guides, and Hardware Policy PDFs',
+          mcpTool: 'okta_mcp.unlock_account',
+          mcpRisk: 'write',
+          skillTrigger: 'Employee reports account lockout or lost corporate laptop',
+          skillSteps: '1. Verify employee identity via secondary manager channel.\n2. Check recent sign-in anomalies in Okta via MCP.\n3. Execute unlock or escalate to Security Ops if suspicious.',
+          guardrail: 'Require Security Ops approval before remote-wiping any device or unlocking flagged accounts.',
+          completed: true
+        });
+        saveProgress();
+        renderWorkshopLab();
+      });
+
+      document.getElementById('ws-copy-btn').addEventListener('click', async () => {
+        const btn = document.getElementById('ws-copy-btn');
+        const liveText = document.querySelector('#lab-workshop .code-panel')?.textContent || generatedSpec;
+        try {
+          await navigator.clipboard.writeText(liveText);
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy Markdown'; }, 1500);
+        } catch {
+          btn.textContent = 'Select & Copy';
+        }
+      });
+    }
+
+    function updateWorkshopPreviewOnly() {
+      // Lightweight re-render of rubric + markdown preview without replacing focused inputs
+      const w = state.progress.workshop;
+      const checks = [
+        { label: 'System Name & Goal defined', ok: w.title.trim().length >= 4 },
+        { label: 'Role persona + 2 explicit Rules written', ok: w.role.trim().length >= 10 && w.rule1.trim().length >= 8 && w.rule2.trim().length >= 8 },
+        { label: 'RAG Knowledge Source named', ok: w.ragSource.trim().length >= 5 },
+        { label: 'MCP Tool defined', ok: w.mcpTool.trim().length >= 3 },
+        { label: 'Reusable Skill trigger & steps written', ok: w.skillTrigger.trim().length >= 5 && w.skillSteps.trim().length >= 15 },
+        { label: 'Deterministic Guardrail specified (critical if write tool)', ok: w.guardrail.trim().length >= 10 }
+      ];
+      const passedCount = checks.filter(c => c.ok).length;
+      if (passedCount === checks.length && !w.completed) {
+        w.completed = true;
+        saveProgress();
+      }
+      const generatedSpec = `# AI System Spec: ${w.title || '[Untitled AI Assistant]'}
+
+## Layer 2 — Role & Always-On Rules
+- **Role:** ${w.role || '(Define persona & tone)'}
+- **Rule 1:** ${w.rule1 || '(Add always-on constraint)'}
+- **Rule 2:** ${w.rule2 || '(Add always-on constraint)'}
+
+## Layer 4 — RAG Knowledge Base
+- **Indexed Source:** ${w.ragSource || '(Add private docs / wiki / handbook)'}
+
+## Layer 5 — MCP Tool Connector
+- **Tool:** \`${w.mcpTool || 'tool_name'}\` (Access: ${w.mcpRisk === 'write' ? 'Read/Write — High Impact' : 'Read-Only'})
+
+## Layer 6 — On-Demand Skill
+- **Trigger:** ${w.skillTrigger || '(When should this skill load?)'}
+- **Procedure:**
+${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : '  1. Step one...\n  2. Step two...'}
+
+## Layer 8 — Deterministic Guardrail
+- **Safety Gate:** ${w.guardrail || '(Define approval gate / PII filter / eval check)'}`;
+
+      const codeBox = document.querySelector('#lab-workshop .code-panel');
+      if (codeBox) codeBox.textContent = generatedSpec;
+      const rubricList = document.querySelector('#lab-workshop ul');
+      if (rubricList) {
+        rubricList.innerHTML = checks.map(c => `
+          <li class="flex items-center gap-2">
+            <span class="font-mono font-bold ${c.ok ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${c.ok ? '✓' : '○'}</span>
+            <span class="${c.ok ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">${c.label}</span>
+          </li>
+        `).join('');
+      }
+      const counter = document.querySelector('#lab-workshop .lg\\:col-span-5 span.font-mono');
+      if (counter) counter.textContent = `${passedCount}/${checks.length}`;
+    }
+
+    // --- Exercise 4: Concept Quiz ---
+    function renderQuizLab() {
+      const container = document.getElementById('lab-quiz');
+      const answeredCount = Object.keys(state.progress.quiz).length;
+      const correctCount = QUIZ_QUESTIONS.filter(q => state.progress.quiz[q.id] === q.answer).length;
+
+      container.innerHTML = `
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <span>Answered <strong>${answeredCount}/${QUIZ_QUESTIONS.length}</strong> · Score: <strong class="text-[var(--success)]">${correctCount}/${QUIZ_QUESTIONS.length}</strong></span>
+          <span class="text-[var(--muted-foreground)]">Instant explanations appear after each pick.</span>
+        </div>
+        <div class="space-y-4">
+          ${QUIZ_QUESTIONS.map((item, idx) => {
+            const chosen = state.progress.quiz[item.id];
+            const hasPicked = chosen !== undefined;
+            const correct = chosen === item.answer;
+            return `
+              <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+                <div class="text-xs font-mono text-[var(--muted-foreground)]">Question ${idx + 1} of ${QUIZ_QUESTIONS.length}</div>
+                <h3 class="text-sm sm:text-base font-medium text-[var(--foreground)]">${item.q}</h3>
+                <div class="space-y-2">
+                  ${item.choices.map((ch, cIdx) => {
+                    const isPicked = chosen === cIdx;
+                    const isRightAnswer = cIdx === item.answer;
+                    let cls = 'border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] hover:border-[var(--primary)]';
+                    if (hasPicked && isRightAnswer) cls = 'border-[var(--success)] bg-[var(--content)] text-[var(--foreground)] font-medium';
+                    else if (hasPicked && isPicked && !correct) cls = 'border-[var(--error)] bg-[var(--content)] text-[var(--error)]';
+                    return `
+                      <button data-quiz-q="${item.id}" data-quiz-idx="${cIdx}"
+                        class="w-full text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm cursor-pointer transition flex items-start gap-2.5 ${cls}">
+                        <span class="font-mono text-xs shrink-0 mt-0.5">${String.fromCharCode(65 + cIdx)}.</span>
+                        <span>${ch}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${hasPicked ? `
+                  <div class="rounded-lg soft-tint border p-3 text-xs text-[var(--foreground)]" style="--tint-color: ${correct ? 'var(--success)' : 'var(--error)'}">
+                    <strong class="${correct ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${correct ? 'Correct:' : 'Review:'}</strong> ${item.why}
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-quiz-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.progress.quiz[btn.dataset.quizQ] = Number(btn.dataset.quizIdx);
+          saveProgress();
+          renderQuizLab();
+        });
+      });
+    }
+
+    // =========================================================================
+    // TAB 4: CHEAT SHEET & DISTINCTIONS
+    // =========================================================================
+    function renderCheatSheet(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      const filtered = LAYERS.filter(l => {
+        if (!q) return true;
+        return (
+          l.name.toLowerCase().includes(q) ||
+          l.shortName.toLowerCase().includes(q) ||
+          l.analogy.toLowerCase().includes(q) ||
+          l.question.toLowerCase().includes(q) ||
+          l.keywords.some(k => k.includes(q))
+        );
+      });
+
+      const tbody = document.getElementById('cheatsheet-tbody');
+      tbody.innerHTML = filtered.length
+        ? filtered.map(l => `
+            <tr class="hover:bg-[var(--sidebar)] transition cursor-pointer" data-jump-layer="${l.id}">
+              <td class="py-3 pr-3 align-top">
+                <div class="flex items-center gap-2">
+                  <span class="soft-badge px-1.5 py-0.5 rounded font-mono text-xs font-semibold" style="--tint-color: ${l.colorVar}">L${l.num}</span>
+                  <span class="font-medium text-[var(--foreground)]">${l.shortName}</span>
+                </div>
+              </td>
+              <td class="py-3 px-3 align-top text-[var(--muted-foreground)]">${l.analogy}</td>
+              <td class="py-3 px-3 align-top text-[var(--foreground)]">${l.question}</td>
+              <td class="py-3 px-3 align-top text-[var(--muted-foreground)]">${l.whenLoaded}</td>
+              <td class="py-3 pl-3 align-top text-[var(--muted-foreground)]">${l.prevents}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="5" class="py-6 text-center text-[var(--muted-foreground)]">No layers match "${escapeHtml(filterText)}".</td></tr>`;
+
+      tbody.querySelectorAll('[data-jump-layer]').forEach(row => {
+        row.addEventListener('click', () => {
+          state.selectedLayerId = row.dataset.jumpLayer;
+          state.inspectorView = 'with';
+          renderStackLadder();
+          renderLayerInspector();
+          switchTab('stack');
+        });
+      });
+
+      const dGrid = document.getElementById('distinctions-grid');
+      dGrid.innerHTML = DISTINCTIONS.map(d => `
+        <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-semibold text-[var(--foreground)]">${d.pair}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-lg bg-[var(--sidebar)] border border-[var(--border)] p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">${d.aLabel}</div>
+              <p class="text-[var(--muted-foreground)]">${d.aText}</p>
+            </div>
+            <div class="rounded-lg bg-[var(--sidebar)] border border-[var(--border)] p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">${d.bLabel}</div>
+              <p class="text-[var(--muted-foreground)]">${d.bText}</p>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--foreground)] pt-1 border-t border-[var(--border)]">
+            <strong class="text-[var(--primary)]">Rule of thumb:</strong> ${d.ruleOfThumb}
+          </p>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('cheat-search').addEventListener('input', e => {
+      renderCheatSheet(e.target.value);
+    });
+
+    // =========================================================================
+    // HELPERS & INIT
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, '&quot;');
+    }
+
+    // Boot
+    renderStackLadder();
+    renderLayerInspector();
+    initCompareDrawer();
+    updateMasteryIndicator();
+    // Pre-set simulator to show full trace on first open
+    state.simStep = SIM_SCENARIOS[0].steps.length;
+  </script>
+</body>
+</html>
