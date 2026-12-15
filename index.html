@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Layers of Generative AI — Interactive Field Guide & Self-Work Lab</title>
-  <meta name="description" content="Interactive guide to the 8 layers of Generative AI: Foundation Models, Roles & Rules, Context & Memory, RAG, Tools & MCP, Skills, Agents, and Guardrails — with live simulations and self-work exercises." />
+  <title>השכבות של Generative AI — מדריך אינטראקטיבי ומעבדת תרגול</title>
+  <meta name="description" content="מדריך אינטראקטיבי ל-8 השכבות של Generative AI: מודלי בסיס (LLM), Roles & Rules, זיכרון והקשר, RAG, כלים ו-MCP, Skills, Agents ו-Guardrails — כולל סימולטור חי ותרגול עצמי." />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
@@ -69,8 +69,8 @@
       padding: 0;
       background: var(--background);
       color: var(--foreground);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.55;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     .soft-tint {
@@ -85,12 +85,12 @@
       transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
     }
     .layer-bar:hover {
-      transform: translateX(4px);
+      transform: translateX(-4px);
     }
     .layer-bar[data-active="true"] {
       background: color-mix(in srgb, var(--tint-color, var(--primary)) 14%, var(--card));
       border-color: var(--tint-color, var(--primary));
-      transform: translateX(6px);
+      transform: translateX(-6px);
     }
     .tab-btn {
       transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
@@ -125,6 +125,8 @@
       line-height: 1.55;
       overflow-x: auto;
       white-space: pre;
+      direction: ltr;
+      text-align: left;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -150,15 +152,15 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="min-w-0">
           <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)] leading-snug">
-            The Layers of Generative AI
+            השכבות של Generative AI
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-            Interactive architecture guide: LLMs, Roles &amp; Rules, Memory, RAG, MCP, Skills, Agents &amp; Guardrails
+            מדריך ארכיטקטורה אינטראקטיבי: LLMs, Roles &amp; Rules, Memory, RAG, MCP, Skills, Agents ו-Guardrails
           </p>
         </div>
         <div class="flex items-center gap-3 shrink-0">
           <div id="mastery-pill" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs">
-            <span class="text-[var(--muted-foreground)]">Self-Work</span>
+            <span class="text-[var(--muted-foreground)]">התקדמות בתרגול</span>
             <div class="w-16 h-2 rounded-full bg-[var(--sidebar)] overflow-hidden">
               <div id="mastery-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
             </div>
@@ -168,22 +170,22 @@
       </div>
 
       <!-- Primary Mode Navigation -->
-      <nav aria-label="Main sections" class="flex items-center gap-2 mt-3 overflow-x-auto whitespace-nowrap no-scrollbar pb-0.5">
+      <nav aria-label="ניווט ראשי" class="flex items-center gap-2 mt-3 overflow-x-auto whitespace-nowrap no-scrollbar pb-0.5">
         <button id="nav-stack" role="tab" aria-selected="true" data-tab="stack"
           class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-medium cursor-pointer shrink-0">
-          1. Explore the Stack
+          1. חקר ה-Stack
         </button>
         <button id="nav-simulator" role="tab" aria-selected="false" data-tab="simulator"
           class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-medium cursor-pointer shrink-0">
-          2. Live Request Simulator
+          2. סימולטור בקשות חי
         </button>
         <button id="nav-selfwork" role="tab" aria-selected="false" data-tab="selfwork"
           class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-medium cursor-pointer shrink-0">
-          3. Self-Work Lab
+          3. מעבדת תרגול עצמי
         </button>
         <button id="nav-cheatsheet" role="tab" aria-selected="false" data-tab="cheatsheet"
           class="tab-btn px-3.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm font-medium cursor-pointer shrink-0">
-          4. Cheat Sheet &amp; Distinctions
+          4. שליף מהיר והבדלים
         </button>
       </nav>
     </div>
@@ -200,15 +202,15 @@
       <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="space-y-1 min-w-0">
           <p class="text-sm font-medium text-[var(--foreground)]">
-            A modern AI system is a stack of 8 distinct layers — not just a raw model.
+            מערכת AI מודרנית היא Stack של 8 שכבות נפרדות — לא רק מודל גולמי.
           </p>
           <p class="text-xs text-[var(--muted-foreground)]">
-            Click any layer on the left (from the Foundation Model at the bottom up to Guardrails at the top) to inspect how it works, see real artifacts, and compare what breaks without it.
+            לחצו על כל שכבה בצד ימין (ממודל הבסיס למטה ועד ה-Guardrails למעלה) כדי לראות איך היא עובדת, לצפות בדוגמאות קוד ולהבין מה נשבר בלעדיה.
           </p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="btn-toggle-compare" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-medium cursor-pointer hover:opacity-90">
-            Compare Two Layers
+            השווה בין שתי שכבות
           </button>
         </div>
       </div>
@@ -217,23 +219,23 @@
       <div id="compare-drawer" class="hidden rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4 animate-in">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
           <div>
-            <h2 class="text-sm font-semibold text-[var(--foreground)]">Side-by-Side Layer Comparator</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Pick two layers people frequently mix up — or try a quick preset.</p>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">השוואת שכבות צד-בצד</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">בחרו שתי שכבות שלעיתים קרובות מבלבלים ביניהן — או לחצו על קיצור דרך.</p>
           </div>
           <div class="flex flex-wrap gap-1.5">
-            <button data-cmp-preset="rag,mcp" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">RAG vs MCP</button>
-            <button data-cmp-preset="roles,skills" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">Roles/Rules vs Skills</button>
-            <button data-cmp-preset="mcp,agents" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">MCP vs Agents</button>
-            <button data-cmp-preset="memory,rag" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">Memory vs RAG</button>
+            <button data-cmp-preset="rag,mcp" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">RAG מול MCP</button>
+            <button data-cmp-preset="roles,skills" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">Roles/Rules מול Skills</button>
+            <button data-cmp-preset="mcp,agents" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">MCP מול Agents</button>
+            <button data-cmp-preset="memory,rag" class="cmp-preset px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs cursor-pointer hover:border-[var(--primary)]">Memory מול RAG</button>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="text-xs text-[var(--muted-foreground)] space-y-1 block">
-            <span>Layer A</span>
+            <span>שכבה א׳</span>
             <select id="cmp-select-a" class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm"></select>
           </label>
           <label class="text-xs text-[var(--muted-foreground)] space-y-1 block">
-            <span>Layer B</span>
+            <span>שכבה ב׳</span>
             <select id="cmp-select-b" class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm"></select>
           </label>
         </div>
@@ -242,20 +244,20 @@
 
       <!-- Master-Detail Stack Layout -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Left: Visual Stack Ladder -->
+        <!-- Stack Ladder -->
         <div class="lg:col-span-5 space-y-2">
           <div class="flex items-center justify-between px-1 text-xs text-[var(--muted-foreground)]">
-            <span class="font-medium uppercase tracking-wider">Top: Governance &amp; Autonomy</span>
-            <span>Click to inspect</span>
+            <span class="font-medium uppercase tracking-wider">למעלה: בקרה ואוטונומיה</span>
+            <span>לחצו לבדיקה</span>
           </div>
-          <div id="stack-ladder" class="space-y-2" role="listbox" aria-label="Generative AI Layers"></div>
+          <div id="stack-ladder" class="space-y-2" role="listbox" aria-label="שכבות Generative AI"></div>
           <div class="flex items-center justify-between px-1 pt-1 text-xs text-[var(--muted-foreground)]">
-            <span class="font-medium uppercase tracking-wider">Bottom: Raw Intelligence</span>
-            <span>8 layers total</span>
+            <span class="font-medium uppercase tracking-wider">למטה: אינטליגנציה גולמית</span>
+            <span>8 שכבות בסך הכל</span>
           </div>
         </div>
 
-        <!-- Right: Detailed Layer Inspector -->
+        <!-- Detailed Layer Inspector -->
         <div id="layer-inspector" class="lg:col-span-7 rounded-xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5 min-w-0">
           <!-- Populated dynamically -->
         </div>
@@ -269,20 +271,20 @@
       <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-semibold text-[var(--foreground)]">Interactive Stack Request Simulator</h2>
+            <h2 class="text-base font-semibold text-[var(--foreground)]">סימולטור בקשות אינטראקטיבי</h2>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-              Choose a real-world prompt, toggle layers ON or OFF, and trace how each layer transforms the final output.
+              בחרו תרחיש אמיתי, הפעילו או כבו שכבות, ועקבו אחרי האופן שבו כל שכבה מעצבת את התוצאה הסופית.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button id="sim-step-btn" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-medium cursor-pointer hover:opacity-90">
-              Next Step →
+              השלב הבא ←
             </button>
             <button id="sim-run-all-btn" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs sm:text-sm font-medium cursor-pointer hover:opacity-90">
-              Run All
+              הרץ הכל
             </button>
             <button id="sim-reset-btn" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs sm:text-sm cursor-pointer hover:opacity-90">
-              Reset
+              איפוס
             </button>
           </div>
         </div>
@@ -293,11 +295,11 @@
         <!-- Toggleable Layer Switches -->
         <div class="pt-3 border-t border-[var(--border)] space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">Toggle Layers to See What Breaks When Removed</span>
+            <span class="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wider">כבו והדליקו שכבות כדי לראות מה נשבר בלעדיהן</span>
             <div class="flex gap-2">
-              <button id="sim-all-on" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Enable all</button>
+              <button id="sim-all-on" class="text-xs text-[var(--link)] hover:underline cursor-pointer">הפעל הכל</button>
               <span class="text-xs text-[var(--muted-foreground)]">·</span>
-              <button id="sim-only-llm" class="text-xs text-[var(--link)] hover:underline cursor-pointer">Raw LLM only</button>
+              <button id="sim-only-llm" class="text-xs text-[var(--link)] hover:underline cursor-pointer">רק LLM גולמי</button>
             </div>
           </div>
           <div id="sim-toggles" class="flex flex-wrap gap-2"></div>
@@ -309,8 +311,8 @@
         <!-- Pipeline Trace -->
         <div class="lg:col-span-7 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-semibold text-[var(--foreground)]">Execution Trace</h3>
-            <span id="sim-step-indicator" class="text-xs font-mono text-[var(--muted-foreground)]">Step 0 / 6</span>
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">מעקב ריצה (Execution Trace)</h3>
+            <span id="sim-step-indicator" class="text-xs font-mono text-[var(--muted-foreground)]">שלב 0 / 7</span>
           </div>
           <div id="sim-prompt-banner" class="rounded-lg bg-[var(--sidebar)] border border-[var(--border)] p-3 text-xs sm:text-sm"></div>
           <div id="sim-trace-list" class="space-y-2.5"></div>
@@ -320,15 +322,15 @@
         <div class="lg:col-span-5 space-y-4">
           <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-semibold text-[var(--foreground)]">What Enters the Context Window</h3>
-              <span id="sim-token-count" class="text-xs font-mono text-[var(--muted-foreground)]">~0 tokens</span>
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">מה נכנס ל-Context Window</h3>
+              <span id="sim-token-count" class="text-xs font-mono text-[var(--muted-foreground)]">~0 טוקנים</span>
             </div>
             <div id="sim-context-blocks" class="space-y-2 text-xs"></div>
           </div>
 
           <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-semibold text-[var(--foreground)]">Resulting AI Response</h3>
+              <h3 class="text-sm font-semibold text-[var(--foreground)]">תגובת ה-AI המתקבלת</h3>
               <span id="sim-quality-badge" class="px-2 py-0.5 rounded text-xs font-medium"></span>
             </div>
             <div id="sim-final-output" class="text-xs sm:text-sm space-y-2"></div>
@@ -346,28 +348,28 @@
       <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-semibold text-[var(--foreground)]">Self-Work Lab: Practice &amp; Mastery</h2>
+            <h2 class="text-base font-semibold text-[var(--foreground)]">מעבדת תרגול עצמי: תרגול והטמעה</h2>
             <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
-              Test your mental model across 4 hands-on exercises. Your progress saves automatically in this browser.
+              בדקו את ההבנה שלכם ב-4 תרגילים מעשיים. ההתקדמות נשמרת אוטומטית בדפדפן.
             </p>
           </div>
           <button id="btn-reset-progress" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer self-start sm:self-auto">
-            Reset Progress
+            אפס התקדמות
           </button>
         </div>
 
         <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pb-0.5" id="lab-subtabs">
           <button data-lab="triage" class="lab-tab px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer shrink-0">
-            Exercise 1: Layer Triage <span id="badge-triage" class="ml-1 font-mono opacity-80">0/6</span>
+            תרגיל 1: אבחון שכבות <span id="badge-triage" class="mr-1 font-mono opacity-80">0/6</span>
           </button>
           <button data-lab="builder" class="lab-tab px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer shrink-0">
-            Exercise 2: Architecture Builder <span id="badge-builder" class="ml-1 font-mono opacity-80">0/3</span>
+            תרגיל 2: בניית ארכיטקטורה <span id="badge-builder" class="mr-1 font-mono opacity-80">0/3</span>
           </button>
           <button data-lab="workshop" class="lab-tab px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer shrink-0">
-            Exercise 3: Spec Authoring <span id="badge-workshop" class="ml-1 font-mono opacity-80">0/1</span>
+            תרגיל 3: כתיבת Spec משלכם <span id="badge-workshop" class="mr-1 font-mono opacity-80">0/1</span>
           </button>
           <button data-lab="quiz" class="lab-tab px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium cursor-pointer shrink-0">
-            Exercise 4: Concept Quiz <span id="badge-quiz" class="ml-1 font-mono opacity-80">0/8</span>
+            תרגיל 4: בוחן הבנה <span id="badge-quiz" class="mr-1 font-mono opacity-80">0/8</span>
           </button>
         </div>
       </div>
@@ -392,21 +394,21 @@
       <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-semibold text-[var(--foreground)]">All 8 Layers at a Glance</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Quick reference mapping each layer to the core question it answers and when it enters context.</p>
+            <h2 class="text-base font-semibold text-[var(--foreground)]">כל 8 השכבות במבט אחד</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">טבלת שליף מהירה: איזו שאלה כל שכבה פותרת ומתי היא נטענת.</p>
           </div>
-          <input id="cheat-search" type="search" placeholder="Filter layers, MCP, RAG, skills..."
+          <input id="cheat-search" type="search" placeholder="סנן שכבות, MCP, RAG, Skills..."
             class="rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] px-3 py-1.5 text-xs sm:text-sm w-full sm:w-64" />
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm min-w-[680px]">
             <thead>
               <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-xs">
-                <th class="py-2.5 pr-3 font-medium">Layer</th>
-                <th class="py-2.5 px-3 font-medium">Analogy</th>
-                <th class="py-2.5 px-3 font-medium">Core Question Answered</th>
-                <th class="py-2.5 px-3 font-medium">When It Runs / Loads</th>
-                <th class="py-2.5 pl-3 font-medium">Primary Failure Prevented</th>
+                <th class="py-2.5 pl-3 font-medium">שכבה</th>
+                <th class="py-2.5 px-3 font-medium">אנלוגיה</th>
+                <th class="py-2.5 px-3 font-medium">שאלת הליבה</th>
+                <th class="py-2.5 px-3 font-medium">מתי נטענת / רצה</th>
+                <th class="py-2.5 pr-3 font-medium">איזה כשל מונעת</th>
               </tr>
             </thead>
             <tbody id="cheatsheet-tbody" class="divide-y divide-[var(--border)]"></tbody>
@@ -416,7 +418,7 @@
 
       <!-- Key Distinctions Grid -->
       <div class="space-y-3">
-        <h2 class="text-base font-semibold text-[var(--foreground)]">Frequently Confused Pairs — Cleared Up</h2>
+        <h2 class="text-base font-semibold text-[var(--foreground)]">זוגות שמבלבלים ביניהם — סדר במושגים</h2>
         <div id="distinctions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
@@ -425,31 +427,31 @@
 
   <script>
     // =========================================================================
-    // DATA MODEL: THE 8 LAYERS OF GENERATIVE AI
+    // DATA MODEL: THE 8 LAYERS OF GENERATIVE AI (HEBREW TECH EDITION)
     // =========================================================================
     const LAYERS = [
       {
         id: 'guardrails',
         num: 8,
         shortName: 'Guardrails & Evals',
-        name: 'Guardrails, Permissions & Evals',
-        subtitle: 'Trust, Safety & Reliability Layer',
+        name: 'Guardrails, הרשאות ו-Evals',
+        subtitle: 'שכבת האמון, הבטיחות והאמינות',
         colorVar: 'var(--error)',
-        analogy: 'Safety Inspector & Quality Assurance',
-        question: 'Is this safe, authorized, and accurate enough to ship?',
-        whenLoaded: 'Before input, before risky actions, and after output',
-        prevents: 'Data leaks, unauthorized destructive actions, silent regressions',
-        keywords: ['guardrails', 'evals', 'safety', 'hitl', 'human in the loop', 'permissions', 'pii', 'observability'],
-        summary: 'Wraps the entire AI stack with deterministic checks, approval gates, policy filters, and automated evaluation suites. Because LLMs are probabilistic, production systems rely on deterministic guardrails outside the model.',
+        analogy: 'מבקר בטיחות ו-QA',
+        question: 'האם הפעולה בטוחה, מאושרת ומדויקת מספיק ל-Production?',
+        whenLoaded: 'לפני הקלט, לפני פעולות רגישות ואחרי הפלט',
+        prevents: 'דליפות מידע (PII), פעולות הרסניות ללא אישור ורגרסיות שקטות',
+        keywords: ['guardrails', 'evals', 'safety', 'hitl', 'permissions', 'pii', 'בטיחות', 'הרשאות'],
+        summary: 'עוטפת את כל ה-Stack בבדיקות דטרמיניסטיות, שערי אישור (HITL), פילטרים של מדיניות וסט בדיקות אוטומטי (Evals). מכיוון שמודלי LLM הם הסתברותיים, מערכות פרודקשן חייבות אכיפה דטרמיניסטית מחוץ למודל.',
         whenToUse: [
-          'Blocking PII/secrets before prompts leave your environment or checking outputs for policy violations.',
-          'Requiring human-in-the-loop (HITL) approval before high-impact tool calls (refunds, deletes, emails).',
-          'Running golden eval datasets on every prompt/model change to measure faithfulness and latency.'
+          'סינון PII או Secrets לפני שפרומפטים יוצאים מהסביבה או בדיקת פלטים מול מדיניות.',
+          'דרישת אישור אנושי (Human-in-the-Loop) לפני קריאות Tool בעלות השפעה גבוהה (זיכויים, מחיקות, שליחת מיילים).',
+          'הרצת Golden Eval Datasets על כל שינוי בפרומפט או במודל למדידת נאמנות (Faithfulness) וזמני תגובה.'
         ],
-        misconception: 'Thinking "telling the model in the prompt to be safe" is enough. Prompts can be overridden by prompt injection; true guardrails enforce checks in code outside the LLM.',
+        misconception: 'המחשבה ש-"לכתוב למודל בפרומפט להיות בטוח" זה מספיק. פרומפטים אפשר לעקוף באמצעות Prompt Injection; Guardrails אמיתיים נאכפים בקוד מחוץ ל-LLM.',
         withoutVsWith: {
-          without: 'A prompt-injected customer email tricks the agent into issuing a $5,000 refund and leaking another user\'s address.',
-          with: 'Policy middleware detects an unrecognized action exceeding the $100 threshold, pauses execution, and requests human approval while redacting PII.'
+          without: 'מייל זדוני עם Prompt Injection עובד על הסוכן וגורם לו לבצע זיכוי של $5,000 ולחשוף כתובת של לקוח אחר.',
+          with: 'שכבת ה-Middleware מזהה פעולה שחורגת מתקרת $100, עוצרת את הריצה ומבקשת אישור אנושי תוך מיסוך PII.'
         },
         exampleTitle: 'Action Policy Gate + Eval Rubric',
         exampleCode: `// Deterministic Guardrail Middleware (runs in code, outside LLM)
@@ -470,24 +472,24 @@ function checkToolCall(toolName, args, user) {
         id: 'agents',
         num: 7,
         shortName: 'Agents & Loops',
-        name: 'Agents & Multi-Agent Orchestration',
-        subtitle: 'Autonomous Plan → Act → Observe Runtime',
+        name: 'Agents ואורקסטרציה (Multi-Agent)',
+        subtitle: 'לולאת בקרה אוטונומית: Plan → Act → Observe',
         colorVar: 'var(--chart-1)',
-        analogy: 'Project Manager / Autonomous Operator',
-        question: 'What sequence of steps should I plan, execute, and adapt to reach the goal?',
-        whenLoaded: 'Runtime control loop (iterates until completion condition)',
-        prevents: 'Brittle single-shot failures on open-ended, multi-step tasks',
-        keywords: ['agent', 'agents', 'orchestration', 'subagent', 'loop', 'react', 'planning', 'multi-agent', 'workflow'],
-        summary: 'An Agent is NOT a different kind of neural network — it is an LLM running inside a runtime loop. It inspects the goal, plans a step, invokes tools/RAG/skills, observes the real result, recovers from errors, and repeats until done. Complex tasks can delegate to specialized subagents.',
+        analogy: 'מנהל פרויקט / מפעיל אוטונומי',
+        question: 'איזה רצף צעדים עליי לתכנן, לבצע ולהתאים כדי להגיע ליעד?',
+        whenLoaded: 'לולאת Runtime (רצה באיטרציות עד תנאי עצירה)',
+        prevents: 'כישלונות של Single-Shot במשימות פתוחות ומרובות שלבים',
+        keywords: ['agent', 'agents', 'orchestration', 'subagent', 'loop', 'react', 'סוכן', 'סוכנים'],
+        summary: 'Agent הוא לא סוג חדש של רשת נוירונים — זה LLM שרץ בתוך לולאת בקרה (Control Loop). הוא מבין את המטרה, מתכנן צעד, מפעיל Tools / RAG / Skills, צופה בתוצאה האמיתית, מתקן שגיאות וחוזר על הלולאה עד להשלמה. במשימות מורכבות ניתן לפצל עבודה ל-Subagents.',
         whenToUse: [
-          'Open-ended goals where the exact number of steps is unknown upfront (debugging, research, incident triage).',
-          'Tasks requiring trial-and-error feedback loops (write code → run tests → read failure → patch).',
-          'Splitting huge workloads across focused subagents (e.g., Researcher + Coder + Security Reviewer).'
+          'מטרות פתוחות שבהן מספר הצעדים לא ידוע מראש (דיבאגינג, מחקר, תחקור תקלות).',
+          'משימות שדורשות לולאת ניסוי וטעייה (כתיבת קוד → הרצת טסטים → קריאת שגיאה → תיקון).',
+          'פיצול עבודה כבדה בין Subagents ממוקדים (למשל Researcher + Coder + Security Reviewer).'
         ],
-        misconception: 'Using a full autonomous agent for simple deterministic pipelines. If the steps are always fixed (A → B → C), a deterministic workflow is faster, cheaper, and more reliable.',
+        misconception: 'שימוש ב-Agent אוטונומי מלא עבור Pipeline דטרמיניסטי פשוט. אם הצעדים קבועים מראש (A → B → C), Workflow דטרמיניסטי יהיה מהיר, זול ואמין יותר.',
         withoutVsWith: {
-          without: 'Single LLM call guesses a bug fix without running tests — if the code fails to compile, the user has to manually copy-paste errors back and forth.',
-          with: 'The agent reads the stack trace, edits the file, runs the test suite, sees 1 remaining edge-case failure, fixes it, and returns a verified passing patch.'
+          without: 'קריאת LLM בודדת מנחשת תיקון לבאג בלי להריץ טסטים — ואם הקוד לא מתקמפל, המשתמש צריך להעתיק ולהדביק שגיאות ידנית.',
+          with: 'הסוכן קורא את ה-Stack Trace, עורך את הקובץ, מריץ טסטים, מזהה עוד מקרה קצה שנכשל, מתקן אותו ומחזיר Patch מאומת שעובר טסטים.'
         },
         exampleTitle: 'Agent Control Loop (Perceive → Plan → Act → Observe)',
         exampleCode: `while (!done && steps < MAX_STEPS) {
@@ -511,24 +513,24 @@ function checkToolCall(toolName, args, user) {
         id: 'skills',
         num: 6,
         shortName: 'Skills',
-        name: 'Skills (Reusable Playbooks & Workflows)',
-        subtitle: 'On-Demand Domain Procedures & Scripts',
+        name: 'Skills (פלייבוקים ו-Workflows לשימוש חוזר)',
+        subtitle: 'נהלי עבודה וסקריפטים הנטענים לפי דרישה',
         colorVar: 'var(--chart-2)',
-        analogy: 'Standard Operating Procedure (SOP) Playbooks',
-        question: 'How does our team execute this specific task step-by-step?',
-        whenLoaded: 'On-demand (progressive disclosure when task matches)',
-        prevents: 'Bloated system prompts & inconsistent ad-hoc procedures',
-        keywords: ['skill', 'skills', 'playbook', 'sop', 'workflow', 'skill.md', 'instructions', 'progressive disclosure'],
-        summary: 'Skills package specialized instructions, checklists, templates, and helper scripts into modular units (like a SKILL.md bundle). Unlike always-on Rules, the agent sees only short skill descriptions at first and loads the full playbook only when the user\'s task actually needs it.',
+        analogy: 'ספר נהלים (SOP Playbooks)',
+        question: 'איך הצוות שלנו מבצע את המשימה הספציפית הזו צעד-אחר-צעד?',
+        whenLoaded: 'לפי דרישה (Progressive Disclosure כשהמשימה תואמת)',
+        prevents: 'ניפוח של ה-System Prompt וחוסר עקביות בביצוע משימות חוזרות',
+        keywords: ['skill', 'skills', 'playbook', 'sop', 'workflow', 'skill.md', 'סקיל', 'נהלים'],
+        summary: 'Skills אורזים הנחיות מומחה, צ׳ק-ליסטים, תבניות וסקריפטים לתוך מודול עצמאי (כמו SKILL.md). בניגוד ל-Rules שנטענים תמיד, הסוכן רואה בהתחלה רק תיאור קצר וטוען את הפלייבוק המלא רק כשהמשימה באמת דורשת אותו.',
         whenToUse: [
-          'Encoding repeatable multi-step team procedures (DB migrations, PR security reviews, release notes).',
-          'Keeping the base system prompt lean by loading heavy domain instructions only when relevant.',
-          'Sharing portable best practices across projects and teammates.'
+          'תיעוד תהליכי צוות חוזרים (מיגרציות DB, סקירת אבטחה ל-PR, הפקת Release Notes).',
+          'שמירה על System Prompt רזה על ידי טעינת הנחיות כבדות רק כשצריך.',
+          'שיתוף Best Practices בצורה ניידת בין פרויקטים ומפתחים.'
         ],
-        misconception: 'Stuffing 20 different task procedures into one giant system prompt (Role/Rules). That wastes tokens and degrades accuracy — Skills solve this with progressive disclosure.',
+        misconception: 'לדחוס 20 נהלי עבודה שונים לתוך System Prompt ענק אחד. זה מבזבז טוקנים ופוגע בדיוק — Skills פותרים את זה עם טעינה הדרגתית.',
         withoutVsWith: {
-          without: 'Every time you ask for a release changelog, the AI uses a different format, forgets breaking-change warnings, and skips checking commit tags.',
-          with: 'The agent spots the matching `release-notes` skill, loads its 4-step checklist and template, runs the bundled git-tag script, and outputs a consistent changelog.'
+          without: 'בכל פעם שמבקשים Release Notes, ה-AI בוחר פורמט אחר, שוכח אזהרות Breaking Changes ומדלג על בדיקת תגיות Git.',
+          with: 'הסוכן מזהה את ה-Skill `release-notes`, טוען את הצ׳ק-ליסט בן 4 השלבים, מריץ את הסקריפט ומפיק Changelog אחיד ומדויק.'
         },
         exampleTitle: 'Portable Skill Definition (SKILL.md)',
         exampleCode: `---
@@ -547,23 +549,23 @@ description: Audit a pull request for auth, injection, and secret-handling flaws
         num: 5,
         shortName: 'Tools & MCP',
         name: 'Tools & MCP (Model Context Protocol)',
-        subtitle: 'Universal Action & Live-System Connectors',
+        subtitle: 'פרוטוקול חיבור אוניברסלי לכלים ומערכות חיות',
         colorVar: 'var(--chart-3)',
-        analogy: 'USB-C Ports & Hands/Eyes for the Model',
-        question: 'What live systems can the AI read from or act upon?',
-        whenLoaded: 'Schemas advertised upfront; invoked dynamically at runtime',
-        prevents: 'Isolated "brain-in-a-jar" AI & N×M custom API glue code',
-        keywords: ['mcp', 'map', 'model context protocol', 'tools', 'function calling', 'api', 'connectors', 'integrations'],
-        summary: 'Tool calling lets an LLM emit structured requests to run code or hit APIs. MCP (Model Context Protocol — sometimes mistyped as "map") standardizes how any AI app connects to external servers exposing Tools (actions), Resources (live data), and Prompts. Build one MCP server for Jira or Postgres, and every compatible AI client can use it.',
+        analogy: 'חיבורי USB-C — הידיים והעיניים של המודל',
+        question: 'מאיזה מערכות חיות ה-AI יכול לקרוא מידע או לבצע בהן פעולות?',
+        whenLoaded: 'הסכמות מפורסמות מראש; הקריאה מתבצעת דינמית ב-Runtime',
+        prevents: 'מודל מנותק ("מוח בצנצנת") וקוד אינטגרציה כפול מסוג N×M',
+        keywords: ['mcp', 'map', 'model context protocol', 'tools', 'function calling', 'api', 'כלים'],
+        summary: 'Tool Calling מאפשר ל-LLM לבקש הרצת קוד או קריאת API בצורה מובנית. פרוטוקול MCP (Model Context Protocol — שלעיתים נכתב בטעות כ-"map") מתקנן איך כל אפליקציית AI מתחברת לשרתים חיצוניים שחושפים Tools (פעולות), Resources (נתונים חיים) ו-Prompts. בונים שרת MCP אחד ל-Jira או Postgres, וכל קליינט AI תומך יכול לעבוד איתו.',
         whenToUse: [
-          'Fetching live, changing state (order status, calendar availability, CI logs, SQL tables).',
-          'Taking real actions in external apps (create a GitHub PR, update a ticket, send a Slack alert).',
-          'Avoiding custom per-app integration code by adopting the open MCP standard.'
+          'שליפת מצב חי ומשתנה (סטטוס הזמנה, יומן פגישות, לוגים של CI, טבלאות SQL).',
+          'ביצוע פעולות אמיתיות במערכות חיצוניות (פתיחת PR ב-GitHub, עדכון טיקט, שליחת התראה ב-Slack).',
+          'הימנעות מכתיבת קוד חיבור ייעודי לכל כלי AI בנפרד באמצעות תקן MCP הפתוח.'
         ],
-        misconception: 'Confusing MCP with RAG. RAG searches indexed document knowledge (static/semi-static text); MCP is a standardized protocol for live tools and real-time operational systems (though an MCP server can also wrap a RAG search tool!).',
+        misconception: 'לבלבל בין MCP ל-RAG. RAG מחפש בידע מסמכים מאונדקס (טקסט סטטי/חצי-סטטי); MCP הוא פרוטוקול תקני לכלים חיים ומערכות תפעוליות בזמן אמת (אם כי שרת MCP יכול גם לעטוף כלי חיפוש RAG!).',
         withoutVsWith: {
-          without: 'User asks "Is order #8492 delayed?" — the AI replies "I cannot check live databases; please look up your order portal."',
-          with: 'The AI calls `orders_mcp.get_order_status({ order_id: "8492" })`, reads live carrier telemetry, and tells the user the exact delay and ETA.'
+          without: 'המשתמש שואל "האם הזמנה #8492 מתעכבת?" — ה-AI עונה "אין לי גישה למערכות חיות, בדוק בפורטל ההזמנות".',
+          with: 'ה-AI קורא ל-`orders_mcp.get_order_status({ order_id: "8492" })`, קורא את הנתונים החיים ומחזיר את העיכוב וה-ETA המדויק.'
         },
         exampleTitle: 'MCP Server Tool Schema & Runtime Call',
         exampleCode: `// 1. MCP Server advertises a typed tool schema
@@ -586,23 +588,23 @@ description: Audit a pull request for auth, injection, and secret-handling flaws
         num: 4,
         shortName: 'RAG',
         name: 'RAG (Retrieval-Augmented Generation)',
-        subtitle: 'Grounded Private Knowledge Search',
+        subtitle: 'חיפוש מבוסס בידע פרטי ועדכני',
         colorVar: 'var(--chart-4)',
-        analogy: 'Open-Book Exam with a Fast Librarian',
-        question: 'Which specific private facts or documents does the AI need right now?',
-        whenLoaded: 'Dynamically retrieved per query before generation',
-        prevents: 'Hallucinations, stale training knowledge, & leaking huge docs into every prompt',
-        keywords: ['rag', 'retrieval', 'embeddings', 'vector', 'search', 'chunks', 'grounding', 'knowledge base', 'citations'],
-        summary: 'RAG bridges the gap between an LLM\'s general knowledge and your organization\'s private, changing documents. At index time, docs are split into chunks and embedded. At query time, the top relevant passages are fetched (vector + keyword hybrid search + reranking) and injected into the prompt with citations.',
+        analogy: 'מבחן עם ספר פתוח וספרן מהיר',
+        question: 'אילו עובדות או מסמכים פרטיים ה-AI צריך כרגע כדי לענות?',
+        whenLoaded: 'נשלף דינמית לכל שאילתה לפני היצירה (Generation)',
+        prevents: 'הזיות (Hallucinations), ידע מיושן ודחיסת מסמכים ענקיים לכל פרומפט',
+        keywords: ['rag', 'retrieval', 'embeddings', 'vector', 'search', 'chunks', 'grounding', 'חיפוש'],
+        summary: 'RAG מגשר בין הידע הכללי של ה-LLM לבין המסמכים הפרטיים והמשתנים של הארגון. בשלב האינדוקס, מסמכים נחתכים ל-Chunks ועוברים Embedding. בזמן שאילתה, נשלפים הקטעים הרלוונטיים ביותר (חיפוש היברידי ווקטורי + מילות מפתח + Reranking) ומוזרקים לפרומפט עם ציטוטים.',
         whenToUse: [
-          'Answering questions over thousands of internal PDFs, wikis, policies, or support articles.',
-          'Requiring verifiable source citations and up-to-date facts without expensive model retraining.',
-          'Respecting per-user document ACLs (only retrieving chunks the current user can access).'
+          'מענה על שאלות מתוך אלפי קבצי PDF, ויקי ארגוני, נהלים ומאמרי תמיכה.',
+          'צורך בציטוטים מדויקים ועדכניות מיידית בלי אימון מחדש יקר של המודל.',
+          'אכיפת הרשאות גישה למסמכים ברמת המשתמש (שליפת קטעים שלמשתמש מותר לראות בלבד).'
         ],
-        misconception: 'Assuming fine-tuning is better for adding new facts. Fine-tuning teaches style/format; RAG is dramatically cheaper, fresher, and citable for factual knowledge.',
+        misconception: 'להניח ש-Fine-Tuning עדיף להוספת עובדות חדשות. Fine-Tuning מלמד סגנון ופורמט; RAG זול יותר, עדכני יותר ומאפשר ציטוט מקורות עבור ידע עובדתי.',
         withoutVsWith: {
-          without: 'User asks "How many days is our 2026 parental leave?" — LLM guesses "Typically 12 weeks in the US" (wrong for your company!).',
-          with: 'RAG retrieves Chunk #14 from `HR_Policy_2026.pdf`, injects it into context, and the LLM answers "16 weeks paid (Section 4.2)" with an exact citation.'
+          without: 'עובד שואל "כמה ימי חופשת לידה יש אצלנו ב-2026?" — ה-LLM מנחש תשובה גנרית מהאינטרנט.',
+          with: 'RAG שולף את סעיף 4.2 מתוך `HR_Policy_2026.pdf`, מזריק אותו להקשר, והמודל עונה עם המספר המדויק והפניה למסמך.'
         },
         exampleTitle: 'RAG Pipeline: Query → Hybrid Search → Grounded Context',
         exampleCode: `// User query: "What is our refund window for enterprise annual plans?"
@@ -620,24 +622,24 @@ description: Audit a pull request for auth, injection, and secret-handling flaws
         id: 'memory',
         num: 3,
         shortName: 'Context & Memory',
-        name: 'Context Engineering & Memory',
-        subtitle: 'Short-Term Working State & Long-Term Recall',
+        name: 'הנדסת הקשר וזיכרון (Context & Memory)',
+        subtitle: 'מצב עבודה קצר-טווח וזיכרון ארוך-טווח',
         colorVar: 'var(--chart-5)',
-        analogy: 'Desk Whiteboard (Short-Term) & Notebook (Long-Term)',
-        question: 'What happened earlier in this session or across past sessions?',
-        whenLoaded: 'Continuously managed & compacted across turns',
-        prevents: 'Amnesia, repeating preferences, and context-window overflow',
-        keywords: ['memory', 'context', 'context engineering', 'short term', 'long term', 'history', 'state', 'compaction'],
-        summary: 'Because LLMs are stateless APIs, the application must assemble the right working context on every turn. Short-term memory tracks conversation history and intermediate scratchpads (summarizing/compacting old turns). Long-term memory stores durable user preferences, entity facts, and past lessons across sessions.',
+        analogy: 'לוח מחיק על השולחן (קצר-טווח) ומחברת אישית (ארוך-טווח)',
+        question: 'מה קרה מוקדם יותר בשיחה הזו או בשיחות קודמות?',
+        whenLoaded: 'מנוהל ונדחס (Compacted) ברציפות בין תורות השיחה',
+        prevents: 'אמנזיה, חזרה על העדפות והתפוצצות של ה-Context Window',
+        keywords: ['memory', 'context', 'context engineering', 'short term', 'long term', 'זיכרון', 'הקשר'],
+        summary: 'מכיוון ש-LLMs הם Stateless (חסרי זיכרון מובנה בין קריאות), האפליקציה מרכיבה את ההקשר הנכון בכל תור. זיכרון קצר-טווח עוקב אחרי היסטוריית השיחה וסיכומי ביניים. זיכרון ארוך-טווח שומר העדפות משתמש, עובדות על ישויות ולקחים מסשנים קודמים.',
         whenToUse: [
-          'Multi-turn conversations where earlier decisions and constraints still matter.',
-          'Personalizing assistants ("Always answer in metric units", "Our stack is Go + Postgres").',
-          'Managing long agent runs by compacting verbose tool logs so critical instructions stay sharp.'
+          'שיחות מרובות שלבים שבהן החלטות ואילוצים קודמים עדיין תקפים.',
+          'פרסונליזציה ("תמיד כתוב ב-TypeScript strict", "ה-DB שלנו הוא Postgres").',
+          'ניהול ריצות סוכן ארוכות על ידי דחיסת לוגים ישנים כדי שההוראות החשובות יישארו חדות.'
         ],
-        misconception: 'Dumping the entire raw chat history and every file into a 1M-token window. Even huge context windows suffer "lost in the middle" degradation, higher cost, and slower latency — context engineering curates signal over noise.',
+        misconception: 'לזרוק את כל היסטוריית הצ׳אט וכל הקבצים לתוך חלון של מיליון טוקנים. גם חלונות ענקיים סובלים מירידה בדיוק באמצע ("Lost in the Middle"), מעלות גבוהה ומאיטיות — Context Engineering בורר סיגנל על פני רעש.',
         withoutVsWith: {
-          without: 'Every new chat, you have to re-explain your architecture, coding conventions, and the decisions made 10 minutes ago.',
-          with: 'Working context keeps active files and compacted turn summaries; long-term memory automatically recalls your stack and output preferences.'
+          without: 'בכל צ׳אט חדש צריך להסביר מחדש את הארכיטקטורה, מוסכמות הקוד וההחלטות שהתקבלו לפני 10 דקות.',
+          with: 'ההקשר הפעיל שומר סיכומים דחוסים של שלבים קודמים, והזיכרון ארוך-הטווח זוכר אוטומטית את ה-Stack וההעדפות שלך.'
         },
         exampleTitle: 'Layered Memory Snapshot Injected at Turn 12',
         exampleCode: `{
@@ -655,24 +657,24 @@ description: Audit a pull request for auth, injection, and secret-handling flaws
         id: 'roles',
         num: 2,
         shortName: 'Roles & Rules',
-        name: 'Roles & Rules (System Prompts & Personas)',
-        subtitle: 'Identity, Behavioral Boundaries & Always-On Policy',
+        name: 'Roles & Rules (System Prompts ופרסונות)',
+        subtitle: 'זהות, גבולות התנהגות ומדיניות קבועה',
         colorVar: 'var(--chart-6)',
-        analogy: 'Job Description & Company Handbook',
-        question: 'Who is the AI acting as, and what rules must it always follow?',
-        whenLoaded: 'Always loaded at the top of every request (System Prompt)',
-        prevents: 'Generic tone, scope drift, formatting chaos, and policy misses',
-        keywords: ['role', 'roles', 'rolls', 'rules', 'persona', 'system prompt', 'instructions', 'constitution', 'tone'],
-        summary: 'Roles (often called personas) anchor the model\'s perspective, expertise framing, and communication tone. Rules are always-on behavioral constraints ("never invent citations", "always respond in valid JSON", "escalate legal questions"). Together they form the high-priority System Prompt.',
+        analogy: 'תיאור תפקיד וספר חוקי החברה',
+        question: 'כמי ה-AI פועל, ואילו חוקים חלים עליו תמיד?',
+        whenLoaded: 'נטען תמיד בראש כל בקשה (System Prompt)',
+        prevents: 'טון גנרי, גלישת תחום (Scope Drift), כאוס בפורמט ופספוס מדיניות',
+        keywords: ['role', 'roles', 'rolls', 'rules', 'persona', 'system prompt', 'חוקים', 'תפקיד'],
+        summary: 'Roles (פרסונה) מעגנים את נקודת המבט, המומחיות והטון של המודל. Rules הם אילוצים שתמיד פועלים ("לעולם אל תמציא ציטוטים", "החזר תמיד JSON תקין", "העבר שאלות משפטיות לנציג"). יחד הם יוצרים את ה-System Prompt בעל העדיפות הגבוהה.',
         whenToUse: [
-          'Defining consistent voice, audience level, and domain perspective (e.g., Socratic Tutor vs. Terse SRE).',
-          'Enforcing global invariants that apply to 100% of interactions (output schema, refusal boundaries).',
-          'Separating trusted developer instructions from untrusted user input.'
+          'הגדרת קול עקבי ורמת קהל יעד (למשל מורה סוקרטי מול SRE תמציתי).',
+          'אכיפת כללים גלובליים שחלים על 100% מהאינטראקציות (סכמת פלט, גבולות סירוב).',
+          'הפרדה ברורה בין הוראות המפתח האמינות לבין קלט משתמש לא מהימן.'
         ],
-        misconception: 'Assuming a fancy persona ("You are a 10x Nobel-prize genius") magically creates facts the model doesn\'t know. Roles steer framing and priorities; they do not add missing private knowledge (that\'s RAG) or live actions (that\'s MCP).',
+        misconception: 'להניח שפרסונה מפוארת ("אתה גאון זוכה פרס נובל") מייצרת עובדות שהמודל לא יודע. Roles מכוונים סגנון וסדרי עדיפויות; הם לא מוסיפים ידע פרטי (זה RAG) ולא פעולות חיות (זה MCP).',
         withoutVsWith: {
-          without: 'User writes "My invoice is double-charged!" — generic LLM writes a vague 4-paragraph essay about how billing errors happen in general.',
-          with: 'With a Billing Specialist Role + Concise Empathetic Rules, the AI apologizes briefly, asks only for the invoice ID, and follows your exact escalation policy.'
+          without: 'משתמש כותב "חויבתי פעמיים!" — מודל גנרי כותב חיבור ארוך על איך טעויות חיוב קורות באופן כללי.',
+          with: 'עם Role של נציג חיוב + Rules תמציתיים, ה-AI מתנצל בקצרה, מבקש רק את מספר החשבונית ופועל לפי מדיניות ההסלמה.'
         },
         exampleTitle: 'System Prompt: Role + Always-On Rules',
         exampleCode: `ROLE:
@@ -689,24 +691,24 @@ ALWAYS-ON RULES:
         id: 'llm',
         num: 1,
         shortName: 'Foundation Model',
-        name: 'Foundation Model (LLM)',
-        subtitle: 'The Core Reasoning & Generation Engine',
+        name: 'מודל בסיס (Foundation Model / LLM)',
+        subtitle: 'מנוע ההבנה, ההסקה והיצירה המרכזי',
         colorVar: 'var(--primary)',
-        analogy: 'The Raw Engine / Brilliant New Hire in a Locked Room',
-        question: 'How do we understand language, reason over context, and generate outputs?',
-        whenLoaded: 'Base compute engine invoked on every inference call',
-        prevents: 'Rigid rule-based scripts that fail on natural language nuance',
-        keywords: ['llm', 'foundation model', 'transformer', 'tokens', 'temperature', 'model', 'reasoning', 'multimodal'],
-        summary: 'The base pre-trained + post-trained neural network (e.g., Gemini, Claude, GPT, Llama). It excels at language understanding, synthesis, coding, and reasoning — but on its own it is stateless, frozen at its training cutoff, and cannot touch external systems or know your private data.',
+        analogy: 'המנוע הגולמי / עובד מבריק בחדר נעול',
+        question: 'איך מבינים שפה טבעית, מסיקים מסקנות ומייצרים פלט?',
+        whenLoaded: 'מנוע החישוב הבסיסי שמופעל בכל קריאת Inference',
+        prevents: 'סקריפטים קשיחים מבוססי Regex שנשברים על כל ניסוח לא צפוי',
+        keywords: ['llm', 'foundation model', 'transformer', 'tokens', 'temperature', 'מודל'],
+        summary: 'רשת הנוירונים המאומנת (כמו Gemini, Claude, GPT, Llama). היא מצטיינת בהבנת שפה, סינתזה, קוד והסקה — אך לבדה היא חסרת זיכרון בין שיחות, קפואה בנקודת סיום האימון, ואינה יכולה לגשת למערכות חיצוניות או לידע הפרטי שלכם.',
         whenToUse: [
-          'Choosing the right model tier for the job: fast/cheap models for classification & routing, frontier reasoning models for complex synthesis & planning.',
-          'Tuning inference parameters (temperature, structured output JSON mode, thinking budget).',
-          'Understanding that better upper layers (RAG, Skills, MCP) often beat just swapping to a bigger model.'
+          'בחירת רמת המודל המתאימה למשימה: מודלים מהירים וזולים לסיווג וניתוב, ומודלי Reasoning מתקדמים לתכנון וסינתזה.',
+          'כוונון פרמטרים (Temperature, מצב JSON מובנה, תקציב Thinking).',
+          'הבנה ששיפור השכבות העליונות (RAG, Skills, MCP) לרוב מנצח החלפה עיוורת למודל גדול יותר.'
         ],
-        misconception: 'Treating the LLM as the entire product. In real-world GenAI engineering, the LLM is ~20% of the system — the surrounding 7 layers determine reliability and usefulness.',
+        misconception: 'להתייחס ל-LLM כאל המוצר השלם. בהנדסת GenAI אמיתית, המודל הוא ~20% מהמערכת — 7 השכבות שסביבו קובעות את האמינות והערך.',
         withoutVsWith: {
-          without: 'Traditional keyword regex bots break the moment a customer phrases a question unexpectedly ("charged twice" vs "duplicate debit on card").',
-          with: 'The foundation model understands intent, nuance, code, and images natively — giving all upper layers a flexible reasoning core.'
+          without: 'בוטים מסורתיים מבוססי מילות מפתח נשברים ברגע שלקוח מנסח שאלה בצורה קצת שונה.',
+          with: 'מודל הבסיס מבין כוונה, הקשר, קוד ותמונות בצורה טבעית — ומספק ליבת חשיבה גמישה לכל השכבות שמעליו.'
         },
         exampleTitle: 'Raw Stateless LLM Inference Call',
         exampleCode: `POST /v1/models/generate
@@ -731,173 +733,173 @@ ALWAYS-ON RULES:
     const SIM_SCENARIOS = [
       {
         id: 'support',
-        title: 'Customer Refund Request',
-        badge: 'Support',
-        prompt: 'Hi, I was double-charged $240 on invoice #INV-9021 for our annual plan. Can you refund the duplicate charge right now?',
-        memoryNote: 'Customer tier: Enterprise (Acme Corp). Previous ticket #881 noted billing email finance@acme.test.',
-        ragNote: 'Billing Policy §3.4: Duplicate charges are eligible for 100% refund. Refunds > $100 require human finance lead approval before execution.',
-        mcpNote: 'billing_mcp.get_invoice("INV-9021") -> Confirmed two identical $240 charges 4 minutes apart on Dec 12.',
-        skillNote: 'Loaded `duplicate-charge-resolution` skill: (1) Verify duplicate via billing tool, (2) Cite Policy §3.4, (3) Draft refund ticket with exact charge IDs, (4) Respect approval cap.',
-        agentNote: 'Plan: Verify invoice -> Check policy -> Prepare refund call -> Pause at guardrail gate -> Send clear status update.',
-        guardrailNote: 'Policy Gate triggered: `issue_refund($240)` exceeds $100 autonomous cap. Queued for 1-click finance approval; PII masked in logs.',
+        title: 'בקשת זיכוי מלקוח',
+        badge: 'תמיכה',
+        prompt: 'היי, חויבתי פעמיים ב-$240 על חשבונית #INV-9021 בתוכנית השנתית שלנו. אפשר לזכות את החיוב הכפול עכשיו?',
+        memoryNote: 'דרגת לקוח: Enterprise (Acme Corp). פנייה קודמת #881 ציינה מייל כספים finance@acme.test.',
+        ragNote: 'מדיניות חיוב §3.4: חיובים כפולים זכאים להחזר מלא. החזרים מעל $100 דורשים אישור מנהל כספים לפני ביצוע.',
+        mcpNote: 'billing_mcp.get_invoice("INV-9021") -> אומתו שני חיובים זהים של $240 בהפרש של 4 דקות ב-12 בדצמבר.',
+        skillNote: 'נטען Skill `duplicate-charge-resolution`: (1) אמת כפילות בכלי החיוב, (2) צטט מדיניות §3.4, (3) צור טיקט עם מזהי חיוב, (4) כבד תקרת אישור.',
+        agentNote: 'תוכנית: אימות חשבונית → בדיקת מדיניות → הכנת קריאת זיכוי → עצירה בשער Guardrail → שליחת עדכון ברור.',
+        guardrailNote: 'שער מדיניות הופעל: `issue_refund($240)` חורג מתקרת $100 אוטונומית. הועבר לאישור כספים בלחיצה; PII הוסתר בלוגים.',
         steps: [
-          { layer: 'roles', title: 'Apply Support Specialist Role & Rules', activeDetail: 'Sets empathetic, concise tone and rule: "Never guess billing state or promise unapproved refunds."', offDetail: 'Skipped: Model responds in generic verbose prose without brand voice or refund boundaries.' },
-          { layer: 'memory', title: 'Load Account Context & History', activeDetail: 'Recalls Enterprise SLA status and prior billing contact finance@acme.test.', offDetail: 'Skipped: Treats customer as unknown; asks for account details already on file.' },
-          { layer: 'rag', title: 'Retrieve Billing Policy (RAG)', activeDetail: 'Fetches Policy §3.4: Duplicate charges = full refund, but amounts > $100 require human approval.', offDetail: 'Skipped: Model has no access to Acme\'s actual policy — invents a generic "14-day refund rule".', warnOnOff: true },
-          { layer: 'skills', title: 'Load `duplicate-charge-resolution` Skill', activeDetail: 'Activates 4-step resolution checklist and standardized ticket format.', offDetail: 'Skipped: Ad-hoc response misses required charge IDs and next-step SLA timeline.' },
-          { layer: 'mcp', title: 'Query Live Billing System (MCP)', activeDetail: 'Calls `billing_mcp.get_invoice("INV-9021")` -> verifies two real $240 charges (ch_441 & ch_442).', offDetail: 'Skipped: Cannot verify whether a duplicate charge actually occurred!', warnOnOff: true },
-          { layer: 'agents', title: 'Agent Loop Plans & Stages Refund', activeDetail: 'Connects verified charge `ch_442` to Policy §3.4 and prepares `issue_refund(ch_442, $240)`.', offDetail: 'Skipped: Single pass drafts text only — cannot chain verification into refund staging.' },
-          { layer: 'guardrails', title: 'Guardrail Approval Gate', activeDetail: 'Intercepts $240 refund (> $100 limit), routes to Finance Lead for 1-click approval, confirms safely to user.', offDetail: 'Skipped: UNSAFE — either auto-executes $240 without approval or leaks raw internal IDs!', warnOnOff: true }
+          { layer: 'roles', title: 'החלת Role & Rules של נציג תמיכה', activeDetail: 'מגדיר טון אמפתי ותמציתי וכלל: "לעולם אל תנחש מצב חיוב ואל תבטיח זיכוי לא מאושר."', offDetail: 'דולג: המודל עונה בניסוח גנרי וארוך ללא קול מותג או גבולות זיכוי.' },
+          { layer: 'memory', title: 'טעינת הקשר והיסטוריית חשבון', activeDetail: 'נזכר בסטטוס Enterprise SLA ובאיש הקשר finance@acme.test.', offDetail: 'דולג: מתייחס ללקוח כלא מוכר ומבקש פרטים שכבר קיימים במערכת.' },
+          { layer: 'rag', title: 'שליפת מדיניות חיוב (RAG)', activeDetail: 'שולף מדיניות §3.4: חיוב כפול = החזר מלא, אך סכומים מעל $100 דורשים אישור אנושי.', offDetail: 'דולג: למודל אין גישה למדיניות האמיתית — ממציא "חוק 14 ימים" שגוי.', warnOnOff: true },
+          { layer: 'skills', title: 'טעינת Skill `duplicate-charge-resolution`', activeDetail: 'מפעיל צ׳ק-ליסט בן 4 שלבים ופורמט טיקט אחיד.', offDetail: 'דולג: תגובה מאולתרת שמפספסת מזהי חיוב וזמני SLA.' },
+          { layer: 'mcp', title: 'תשאול מערכת החיוב החיה (MCP)', activeDetail: 'קורא ל-`billing_mcp.get_invoice("INV-9021")` → מאמת שני חיובים אמיתיים (ch_441, ch_442).', offDetail: 'דולג: לא ניתן לאמת אם באמת בוצע חיוב כפול!', warnOnOff: true },
+          { layer: 'agents', title: 'לולאת הסוכן מתכננת ומכינה זיכוי', activeDetail: 'מחבר את חיוב `ch_442` למדיניות §3.4 ומכין `issue_refund(ch_442, $240)`.', offDetail: 'דולג: מעבר בודד מנסח טקסט בלבד — לא יכול לשרשר אימות להכנת זיכוי.' },
+          { layer: 'guardrails', title: 'שער אישור Guardrail', activeDetail: 'עוצר זיכוי של $240 (מעל תקרת $100), מעביר לאישור כספים בלחיצה ומעדכן בבטחה.', offDetail: 'דולג: לא בטוח — עלול לבצע זיכוי אוטונומי של $240 בלי אישור או לחשוף מזהים פנימיים!', warnOnOff: true }
         ],
         computeResult(enabled) {
           const warnings = [];
-          if (!enabled.mcp) warnings.push('Without MCP: AI cannot verify invoice #INV-9021 in the live billing database.');
-          if (!enabled.rag) warnings.push('Without RAG: AI hallucinates generic refund policy instead of Policy §3.4 ($100 cap).');
-          if (!enabled.guardrails && enabled.mcp && enabled.agents) warnings.push('Without Guardrails: Agent attempts to execute a $240 refund autonomously with zero human approval!');
-          if (!enabled.skills) warnings.push('Without Skills: Output lacks standardized ticket summary & charge ID checklist.');
-          if (!enabled.roles) warnings.push('Without Roles & Rules: Tone is overly wordy and inconsistent with support guidelines.');
+          if (!enabled.mcp) warnings.push('בלי MCP: ה-AI לא יכול לאמת את חשבונית #INV-9021 במערכת החיוב החיה.');
+          if (!enabled.rag) warnings.push('בלי RAG: ה-AI הוזה מדיניות החזרים גנרית במקום מדיניות §3.4 (תקרת $100).');
+          if (!enabled.guardrails && enabled.mcp && enabled.agents) warnings.push('בלי Guardrails: הסוכן מנסה לבצע זיכוי של $240 אוטונומית בלי שום אישור אנושי!');
+          if (!enabled.skills) warnings.push('בלי Skills: הפלט חסר סיכום טיקט תקני וצ׳ק-ליסט מזהי חיוב.');
+          if (!enabled.roles) warnings.push('בלי Roles & Rules: הטון ארוך מדי ולא תואם להנחיות התמיכה.');
 
           if (enabled.roles && enabled.rag && enabled.mcp && enabled.skills && enabled.agents && enabled.guardrails) {
             return {
-              badge: 'Production-Ready',
+              badge: 'מוכן ל-Production',
               badgeColor: 'var(--success)',
-              text: 'I verified invoice #INV-9021 and confirmed a duplicate $240 charge (ID: ch_442) from Dec 12. Per Billing Policy §3.4, you qualify for a full $240 refund. Because refunds over $100 require finance sign-off, I have queued pre-verified ticket #RF-309 for 1-click approval and will email finance@acme.test as soon as it clears (within 2 business hours).',
+              text: 'אימתתי את חשבונית #INV-9021 ואישרתי שקיים חיוב כפול של $240 (מזהה: ch_442) מ-12 בדצמבר. לפי מדיניות חיוב §3.4 אתם זכאים להחזר מלא. מכיוון שהחזרים מעל $100 דורשים אישור כספים, פתחתי טיקט מאומת #RF-309 לאישור בלחיצה ואעדכן את finance@acme.test ברגע שיאושר (תוך שעתיים עסקים).',
               warnings
             };
           }
           if (!enabled.mcp && !enabled.rag) {
             return {
-              badge: 'Hallucinated & Blind',
+              badge: 'הזיה ועיוורון',
               badgeColor: 'var(--error)',
-              text: 'I\'m sorry to hear about the billing trouble! Generally, software companies offer refunds within 14 days if you contact support with a screenshot of your bank statement. Unfortunately I cannot see your invoice or account, so please email billing support.',
+              text: 'מצטער לשמוע על הבעיה! בדרך כלל חברות תוכנה מציעות החזר תוך 14 יום אם שולחים צילום מסך לתמיכה. לצערי איני יכול לראות את החשבונית או החשבון שלך, אז אנא פנה במייל.',
               warnings
             };
           }
           if (enabled.mcp && enabled.agents && !enabled.guardrails) {
             return {
-              badge: 'Unsafe Action',
+              badge: 'פעולה מסוכנת',
               badgeColor: 'var(--error)',
-              text: 'Found duplicate charge ch_442 on invoice #INV-9021. I immediately executed `issue_refund($240)` directly on Stripe without approval! (Security incident: bypassed $100 authorization cap.)',
+              text: 'נמצא חיוב כפול ch_442 בחשבונית #INV-9021. ביצעתי מיידית `issue_refund($240)` ישירות ב-Stripe ללא אישור! (אירוע אבטחה: עקיפת תקרת $100.)',
               warnings
             };
           }
           return {
-            badge: 'Partially Degraded',
+            badge: 'ביצוע חלקי',
             badgeColor: 'var(--warning)',
             text: enabled.mcp
-              ? 'I checked invoice #INV-9021 and see two $240 charges. ' + (enabled.rag ? 'Under Policy §3.4 this needs approval. ' : 'Our standard policy should cover this (unverified). ') + (enabled.skills ? 'Ticket #RF-309 formatted with charge IDs.' : 'Please follow up with billing for next steps.')
-              : 'According to Policy §3.4, duplicate charges over $100 need finance sign-off, though I cannot inspect invoice #INV-9021 directly right now to confirm the charge.',
+              ? 'בדקתי את חשבונית #INV-9021 וראיתי שני חיובים של $240. ' + (enabled.rag ? 'לפי מדיניות §3.4 נדרש אישור. ' : 'המדיניות הרגילה כנראה מכסה זאת (לא מאומת). ') + (enabled.skills ? 'טיקט #RF-309 נפתח עם המזהים.' : 'אנא המשך מול צוות החיוב.')
+              : 'לפי מדיניות §3.4 חיובים כפולים מעל $100 דורשים אישור כספים, אך איני יכול לבדוק את חשבונית #INV-9021 כרגע.',
             warnings
           };
         }
       },
       {
         id: 'bugfix',
-        title: 'Production Latency Bug Fix',
-        badge: 'Engineering',
-        prompt: 'Checkout p99 latency jumped from 180ms to 2.4s after yesterday\'s deploy. Find the root cause and prepare a fix PR.',
-        memoryNote: 'Repo uses Go 1.23 + PostgreSQL 16. Team requires zero-downtime migrations (`CONCURRENTLY`).',
-        ragNote: 'Runbook `db-latency.md`: Check recent SQL queries missing composite indexes on `(tenant_id, created_at)` before scaling pods.',
-        mcpNote: 'github_mcp.list_commits() + postgres_mcp.explain_slow_queries() -> Commit `a8f31c` added unindexed lookup on `orders.tenant_id`.',
-        skillNote: 'Loaded `incident-pr-fix` skill: (1) Reproduce/explain query plan, (2) Add migration + test, (3) Run unit tests, (4) Open draft PR with rollback plan.',
-        agentNote: 'Loop: Inspect deploys -> Run EXPLAIN -> Write concurrent index migration -> Run `go test ./...` (1 lint issue -> auto-fix -> pass) -> Open draft PR.',
-        guardrailNote: 'Read-only prod DB permission enforced (blocked `CREATE INDEX` directly on prod); PR opened as Draft requiring 1 human engineer approval.',
+        title: 'תיקון באג איטיות בפרודקשן',
+        badge: 'הנדסה',
+        prompt: 'זמן התגובה (p99) ב-Checkout קפץ מ-180ms ל-2.4s אחרי הדיפלוי של אתמול. מצא את שורש הבעיה והכן PR לתיקון.',
+        memoryNote: 'הריפו כתוב ב-Go 1.23 + PostgreSQL 16. הצוות מחייב מיגרציות ללא השבתה (`CONCURRENTLY`).',
+        ragNote: 'Runbook `db-latency.md`: בדוק שאילתות SQL חדשות שחסר להן אינדקס משולב על `(tenant_id, created_at)` לפני הגדלת שרתים.',
+        mcpNote: 'github_mcp.list_commits() + postgres_mcp.explain_slow_queries() -> קומיט `a8f31c` הוסיף חיפוש ללא אינדקס ב-`orders.tenant_id`.',
+        skillNote: 'נטען Skill `incident-pr-fix`: (1) נתח Query Plan, (2) הוסף מיגרציה וטסט, (3) הרץ טסטים, (4) פתח Draft PR עם תוכנית Rollback.',
+        agentNote: 'לולאה: בדיקת קומיטים → הרצת EXPLAIN → כתיבת מיגרציה עם CONCURRENTLY → הרצת `go test ./...` (תיקון שגיאת Lint → עובר) → פתיחת Draft PR.',
+        guardrailNote: 'הרשאת Read-Only על Prod DB נאכפה (נחסמה הרצת `CREATE INDEX` ישירות על פרודקשן); ה-PR נפתח כ-Draft הדורש אישור מהנדס.',
         steps: [
-          { layer: 'roles', title: 'Apply Senior SRE Role & Rules', activeDetail: 'Prioritizes evidence-backed root cause analysis and safe rollback procedures.', offDetail: 'Skipped: Jumps straight to speculative guesses instead of structured triage.' },
-          { layer: 'memory', title: 'Recall Stack Conventions', activeDetail: 'Remembers Postgres 16 + mandatory `CONCURRENTLY` rule for zero-downtime indexes.', offDetail: 'Skipped: Writes a locking `CREATE INDEX` that would block checkout writes in production!' },
-          { layer: 'rag', title: 'Search Incident Runbooks (RAG)', activeDetail: 'Retrieves `db-latency.md` highlighting composite index checks after schema deploys.', offDetail: 'Skipped: Wastes cycles investigating unrelated CDN or pod CPU metrics.' },
-          { layer: 'skills', title: 'Load `incident-pr-fix` Skill', activeDetail: 'Enforces test verification + PR template with EXPLAIN output and rollback section.', offDetail: 'Skipped: Produces an unstructured patch without tests or rollback instructions.' },
-          { layer: 'mcp', title: 'Inspect Commits & Query Plans (MCP)', activeDetail: 'Reads commit `a8f31c` via GitHub MCP and slow query plan via read-only Postgres MCP.', offDetail: 'Skipped: Cannot inspect your repo commits or slow queries — can only offer generic tips.', warnOnOff: true },
-          { layer: 'agents', title: 'Agent Plan → Patch → Test Loop', activeDetail: 'Writes migration, runs `go test`, catches lint error, fixes it, verifies green build, opens PR.', offDetail: 'Skipped: Emits untested code snippet in chat; cannot run tests or open PR.', warnOnOff: true },
-          { layer: 'guardrails', title: 'Prod Write Block & Draft PR Gate', activeDetail: 'Ensures DB tool is strictly read-only and PR cannot auto-merge without human sign-off.', offDetail: 'Skipped: Risk of running DDL directly against production or auto-merging unreviewed code!', warnOnOff: true }
+          { layer: 'roles', title: 'החלת Role & Rules של Senior SRE', activeDetail: 'מתעדף ניתוח שורש בעיה מבוסס ראיות ונהלי Rollback בטוחים.', offDetail: 'דולג: קופץ ישר לניחושים במקום תחקור מסודר.' },
+          { layer: 'memory', title: 'שליפת מוסכמות ה-Stack', activeDetail: 'זוכר Postgres 16 וחובת `CONCURRENTLY` לאינדקסים ללא נעילה.', offDetail: 'דולג: כותב `CREATE INDEX` רגיל שנועל כתיבות ב-Checkout בפרודקשן!' },
+          { layer: 'rag', title: 'חיפוש ב-Runbooks (RAG)', activeDetail: 'שולף את `db-latency.md` שמכוון לבדיקת אינדקסים משולבים אחרי שינויי סכמה.', offDetail: 'דולג: מבזבז זמן על בדיקת CDN או CPU של פודים.' },
+          { layer: 'skills', title: 'טעינת Skill `incident-pr-fix`', activeDetail: 'אוכף אימות טסטים ותבנית PR הכוללת פלט EXPLAIN וסעיף Rollback.', offDetail: 'דולג: מפיק תיקון לא מובנה בלי טסטים ובלי הוראות חזרה לאחור.' },
+          { layer: 'mcp', title: 'בדיקת קומיטים ו-Query Plans (MCP)', activeDetail: 'קורא קומיט `a8f31c` דרך GitHub MCP ושאילתה איטית דרך Postgres MCP לקריאה בלבד.', offDetail: 'דולג: לא יכול לראות קומיטים או שאילתות — נותן רק טיפים כלליים.', warnOnOff: true },
+          { layer: 'agents', title: 'לולאת סוכן: תכנון → תיקון → טסטים', activeDetail: 'כותב מיגרציה, מריץ `go test`, מתקן שגיאת Lint, מוודא שהכל ירוק ופותח PR.', offDetail: 'דולג: מדפיס קוד לא בדוק בצ׳אט בלי להריץ טסטים או לפתוח PR.', warnOnOff: true },
+          { layer: 'guardrails', title: 'חסימת כתיבה ל-Prod ושער Draft PR', activeDetail: 'מוודא שהגישה ל-DB היא Read-Only ושאי אפשר למזג PR בלי Review אנושי.', offDetail: 'דולג: סיכון להרצת DDL ישירות על פרודקשן או מיזוג קוד לא בדוק!', warnOnOff: true }
         ],
         computeResult(enabled) {
           const warnings = [];
-          if (!enabled.mcp) warnings.push('Without MCP: Cannot inspect GitHub commits or Postgres query plans.');
-          if (!enabled.agents) warnings.push('Without Agent Loop: Cannot run tests, iterate on failures, or open a verified PR.');
-          if (!enabled.guardrails && enabled.mcp && enabled.agents) warnings.push('Without Guardrails: Agent could attempt direct prod DB changes or unreviewed merges.');
-          if (!enabled.memory) warnings.push('Without Memory: Forgot team\'s zero-downtime `CONCURRENTLY` Postgres convention.');
-          if (!enabled.skills) warnings.push('Without Skills: Missing PR rollback checklist and before/after benchmark section.');
+          if (!enabled.mcp) warnings.push('בלי MCP: לא ניתן לבדוק קומיטים ב-GitHub או תוכניות הרצה ב-Postgres.');
+          if (!enabled.agents) warnings.push('בלי לולאת Agent: לא ניתן להריץ טסטים, לתקן כשלים ולפתוח PR מאומת.');
+          if (!enabled.guardrails && enabled.mcp && enabled.agents) warnings.push('בלי Guardrails: הסוכן עלול לנסות לשנות DB בפרודקשן או למזג קוד לבד.');
+          if (!enabled.memory) warnings.push('בלי Memory: נשכחה המוסכמה של `CONCURRENTLY` למניעת השבתה.');
+          if (!enabled.skills) warnings.push('בלי Skills: חסרים צ׳ק-ליסט Rollback והשוואת ביצועים ב-PR.');
 
           if (enabled.roles && enabled.memory && enabled.rag && enabled.skills && enabled.mcp && enabled.agents && enabled.guardrails) {
             return {
-              badge: 'Verified Draft PR Ready',
+              badge: 'Draft PR מאומת מוכן',
               badgeColor: 'var(--success)',
-              text: 'Root cause confirmed in commit `a8f31c`: sequential scan on `orders` (1.9s). Opened Draft PR #418 with a `CREATE INDEX CONCURRENTLY` migration on `(tenant_id, created_at)`, unit tests passing (`go test ./...`), EXPLAIN plan comparison, and rollback steps. Ready for your review.',
+              text: 'שורש הבעיה אומת בקומיט `a8f31c`: סריקה מלאה על `orders` (1.9s). נפתח Draft PR #418 עם מיגרציית `CREATE INDEX CONCURRENTLY` על `(tenant_id, created_at)`, טסטים עוברים (`go test ./...`), השוואת EXPLAIN וצעדי Rollback. מוכן ל-Review.',
               warnings
             };
           }
           if (!enabled.mcp) {
             return {
-              badge: 'Generic Advice Only',
+              badge: 'עצה כללית בלבד',
               badgeColor: 'var(--error)',
-              text: 'A sudden latency spike from 180ms to 2.4s is often caused by N+1 queries, missing database indexes, external API timeouts, or memory pressure. Try checking your APM traces and recent git commits.',
+              text: 'קפיצה מ-180ms ל-2.4s נגרמת לרוב משאילתות N+1, חוסר באינדקסים או עומס זיכרון. מומלץ לבדוק ב-APM ובקומיטים האחרונים.',
               warnings
             };
           }
           if (!enabled.guardrails && enabled.agents) {
             return {
-              badge: 'High-Risk Autonomous Action',
+              badge: 'פעולה אוטונומית מסוכנת',
               badgeColor: 'var(--error)',
-              text: 'Identified missing index from commit `a8f31c` and attempted to push directly to `main` / run DDL on production without approval gates!',
+              text: 'זוהה אינדקס חסר בקומיט `a8f31c` והסוכן ניסה לדחוף ישירות ל-`main` / להריץ DDL על פרודקשן ללא אישור!',
               warnings
             };
           }
           return {
-            badge: 'Incomplete Fix',
+            badge: 'תיקון חלקי',
             badgeColor: 'var(--warning)',
-            text: 'Found slow query in commit `a8f31c` via MCP. ' + (enabled.agents ? 'Prepared a code patch, ' : 'Here is an untested SQL snippet you can apply manually, ') + (enabled.memory ? 'using CONCURRENTLY.' : 'using standard CREATE INDEX (caution: locks table!).'),
+            text: 'נמצאה שאילתה איטית בקומיט `a8f31c` דרך MCP. ' + (enabled.agents ? 'הוכן תיקון קוד, ' : 'הנה SQL לא בדוק להרצה ידנית, ') + (enabled.memory ? 'עם CONCURRENTLY.' : 'עם CREATE INDEX רגיל (זהירות: נועל טבלה!).'),
             warnings
           };
         }
       },
       {
         id: 'execbrief',
-        title: 'Q3 Board Brief from Docs',
-        badge: 'Knowledge Work',
-        prompt: 'Create a 1-page Q3 product brief using our internal finance sheet and customer feedback docs, then save it to our Drive folder.',
-        memoryNote: 'Exec audience prefers bottom-line-up-front (BLUF) format, max 3 KPIs, USD currency.',
-        ragNote: 'Retrieved 4 chunks from `Q3_Customer_Interviews.pdf` & `Q3_Retention_Memo.md` showing onboarding friction dropped NRR by 3%.',
-        mcpNote: 'gdrive_mcp.read_sheet("Q3_Financials") + gdrive_mcp.create_doc("/Board/Q3_Brief") -> Verified ARR $14.2M (+18% YoY).',
-        skillNote: 'Loaded `executive-brief` skill: BLUF headline, 3-metric KPI table, Top 3 Risks with owners, strict 1-page word budget.',
-        agentNote: 'Cross-checks narrative feedback (RAG) against live finance numbers (MCP), resolves 1 discrepancy, formats via Skill, saves Doc.',
-        guardrailNote: 'Groundedness eval checks every number traces to `Q3_Financials`; sharing permission locked to internal Exec group only.',
+        title: 'תקציר הנהלה לרבעון Q3',
+        badge: 'עבודת ידע',
+        prompt: 'צור תקציר מוצר בן עמוד אחד לרבעון Q3 מתוך גיליון הכספים ומסמכי המשוב של הלקוחות, ושמור אותו בתיקיית ה-Drive שלנו.',
+        memoryNote: 'ההנהלה מעדיפה פורמט BLUF (שורה תחתונה בהתחלה), מקסימום 3 מדדי KPI, במטבע דולר.',
+        ragNote: 'נשלפו 4 קטעים מ-`Q3_Customer_Interviews.pdf` ו-`Q3_Retention_Memo.md` שמראים שחיכוך ב-Onboarding הוריד NRR ב-3%.',
+        mcpNote: 'gdrive_mcp.read_sheet("Q3_Financials") + gdrive_mcp.create_doc("/Board/Q3_Brief") -> אומת ARR של $14.2M (+18% YoY).',
+        skillNote: 'נטען Skill `executive-brief`: כותרת BLUF, טבלת 3 מדדים, 3 סיכונים מרכזיים עם אחראים, ומגבלת עמוד אחד.',
+        agentNote: 'מצליב משוב איכותני (RAG) מול מספרי הכספים החיים (MCP), פותר פער אחד, מעצב לפי Skill ושומר Doc.',
+        guardrailNote: 'בדיקת נאמנות מוודאת שכל מספר מקורו ב-`Q3_Financials`; הרשאת השיתוף נעולה לקבוצת ההנהלה בלבד.',
         steps: [
-          { layer: 'roles', title: 'Apply Chief-of-Staff Role & Rules', activeDetail: 'Enforces crisp executive framing and rule: "Never invent metrics; flag data conflicts."', offDetail: 'Skipped: Produces bloated marketing-style prose with unverified claims.' },
-          { layer: 'memory', title: 'Apply Executive Preferences', activeDetail: 'Applies BLUF layout and 3-KPI ceiling preferred by the leadership team.', offDetail: 'Skipped: Buries the headline on page 2 with 14 cluttered metrics.' },
-          { layer: 'rag', title: 'Retrieve Qualitative Research (RAG)', activeDetail: 'Pulls cited themes from Q3 customer interviews and retention memos.', offDetail: 'Skipped: Misses the real customer churn drivers hidden in interview docs.', warnOnOff: true },
-          { layer: 'skills', title: 'Load `executive-brief` Skill', activeDetail: 'Applies 1-page BLUF structure, KPI table schema, and risk-owner matrix.', offDetail: 'Skipped: Freeform essay that ignores the board\'s 1-page brief standard.' },
-          { layer: 'mcp', title: 'Read Finance Sheet & Save Doc (MCP)', activeDetail: 'Reads exact ARR ($14.2M) from Sheets MCP and creates the finished Doc in Drive.', offDetail: 'Skipped: Cannot read live spreadsheet numbers or save the file to Google Drive.', warnOnOff: true },
-          { layer: 'agents', title: 'Agent Reconciles & Assembles', activeDetail: 'Reconciles sheet figures with memo quotes, verifies 1-page budget, executes Drive save.', offDetail: 'Skipped: Cannot iteratively reconcile discrepancies and complete multi-step file creation.' },
-          { layer: 'guardrails', title: 'Factuality & Sharing Guardrail', activeDetail: 'Verifies 100% numeric citation match and restricts Doc permissions to Exec team only.', offDetail: 'Skipped: Risk of misquoted ARR figures or accidentally creating a public link!', warnOnOff: true }
+          { layer: 'roles', title: 'החלת Role & Rules של ראש מטה', activeDetail: 'אוכף ניסוח מנהלים חד וכלל: "לעולם אל תמציא מדדים; דווח על סתירות בנתונים."', offDetail: 'דולג: מפיק טקסט שיווקי מנופח עם טענות לא מאומתות.' },
+          { layer: 'memory', title: 'החלת העדפות ההנהלה', activeDetail: 'מיישם מבנה BLUF ומגבלת 3 מדדי KPI.', offDetail: 'דולג: קובר את השורה התחתונה בעמוד 2 עם 14 מדדים עמוסים.' },
+          { layer: 'rag', title: 'שליפת מחקר איכותני (RAG)', activeDetail: 'שולף תובנות מצוטטות מראיונות לקוחות ומזכרי שימור.', offDetail: 'דולג: מפספס את גורמי הנטישה האמיתיים שמתחבאים במסמכים.', warnOnOff: true },
+          { layer: 'skills', title: 'טעינת Skill `executive-brief`', activeDetail: 'מיישם תבנית BLUF בת עמוד אחד, טבלת KPI ומטריצת סיכונים.', offDetail: 'דולג: מסמך חופשי שמתעלם מתקן העמוד האחד של הדירקטוריון.' },
+          { layer: 'mcp', title: 'קריאת גיליון כספים ושמירת Doc (MCP)', activeDetail: 'קורא ARR מדויק ($14.2M) מ-Sheets MCP ויוצר את המסמך ב-Drive.', offDetail: 'דולג: לא יכול לקרוא מספרים חיים או לשמור את הקובץ ב-Google Drive.', warnOnOff: true },
+          { layer: 'agents', title: 'הסוכן מצליב ומרכיב את המסמך', activeDetail: 'מצליב נתוני גיליון עם ציטוטים, בודק אורך של עמוד אחד ומבצע שמירה.', offDetail: 'דולג: לא יכול להצליב פערים ולהשלים יצירת קובץ מרובת שלבים.' },
+          { layer: 'guardrails', title: 'בקרת עובדות והרשאות שיתוף', activeDetail: 'מאמת התאמת מספרים של 100% ומגביל הרשאות גישה לקבוצת ההנהלה בלבד.', offDetail: 'דולג: סיכון לציטוט ARR שגוי או יצירת לינק ציבורי בטעות!', warnOnOff: true }
         ],
         computeResult(enabled) {
           const warnings = [];
-          if (!enabled.rag) warnings.push('Without RAG: Missing real customer feedback themes from internal research PDFs.');
-          if (!enabled.mcp) warnings.push('Without MCP: Cannot read live Q3 finance sheet or save the brief into Google Drive.');
-          if (!enabled.guardrails && enabled.mcp) warnings.push('Without Guardrails: No citation check on financial figures and no sharing-scope restriction.');
-          if (!enabled.skills) warnings.push('Without Skills: Output exceeds 1-page board template and omits risk owners.');
+          if (!enabled.rag) warnings.push('בלי RAG: חסרות תובנות משוב אמיתיות מתוך מסמכי המחקר הפנימיים.');
+          if (!enabled.mcp) warnings.push('בלי MCP: לא ניתן לקרוא את גיליון הכספים החי או לשמור ב-Google Drive.');
+          if (!enabled.guardrails && enabled.mcp) warnings.push('בלי Guardrails: אין אימות למספרים ואין הגבלת הרשאות שיתוף.');
+          if (!enabled.skills) warnings.push('בלי Skills: הפלט חורג מתבנית עמוד אחד ומשמיט אחראים לסיכונים.');
 
           if (enabled.roles && enabled.memory && enabled.rag && enabled.skills && enabled.mcp && enabled.agents && enabled.guardrails) {
             return {
-              badge: 'Verified & Saved to Drive',
+              badge: 'מאומת ושמור ב-Drive',
               badgeColor: 'var(--success)',
-              text: 'Saved `Q3_Product_Brief` to `/Board/` (restricted to Exec group). Headline: ARR reached $14.2M (+18% YoY), while onboarding friction drove a 3% NRR dip (cited from Q3_Retention_Memo.md). Includes 3-KPI table and 3 owned mitigation actions within the 1-page BLUF limit.',
+              text: 'המסמך `Q3_Product_Brief` נשמר ב-`/Board/` (מוגבל לקבוצת ההנהלה). שורה תחתונה: ARR הגיע ל-$14.2M (+18% YoY), בעוד חיכוך ב-Onboarding גרם לירידה של 3% ב-NRR (מצוטט מ-Q3_Retention_Memo.md). כולל טבלת 3 KPI ו-3 פעולות מנע עם אחראים במגבלת עמוד אחד.',
               warnings
             };
           }
           if (!enabled.rag && !enabled.mcp) {
             return {
-              badge: 'Placeholder Template Only',
+              badge: 'תבנית ריקה בלבד',
               badgeColor: 'var(--error)',
-              text: 'Here is a generic Q3 Product Brief template with [INSERT ARR] and [INSERT CUSTOMER FEEDBACK] placeholders. Copy-paste your numbers and upload it to Google Drive manually.',
+              text: 'הנה תבנית כללית לתקציר Q3 עם שדות [הכנס ARR] ו-[הכנס משוב לקוחות]. מלא את המספרים והעלה ל-Google Drive ידנית.',
               warnings
             };
           }
           return {
-            badge: 'Partial Draft',
+            badge: 'טיוטה חלקית',
             badgeColor: 'var(--warning)',
-            text: (enabled.mcp ? 'Pulled ARR $14.2M from Q3_Financials. ' : 'Unable to fetch live ARR figures. ') + (enabled.rag ? 'Included onboarding churn insight from customer interviews. ' : 'Missing qualitative customer themes. ') + (enabled.guardrails ? 'Verified citations.' : 'Warning: Unverified numbers & permissions.'),
+            text: (enabled.mcp ? 'נשלף ARR של $14.2M מ-Q3_Financials. ' : 'לא ניתן לשלוף נתוני ARR חיים. ') + (enabled.rag ? 'שולבו תובנות נטישה מראיונות לקוחות. ' : 'חסרות תובנות לקוחות. ') + (enabled.guardrails ? 'ציטוטים אומתו.' : 'אזהרה: מספרים והרשאות לא אומתו.'),
             warnings
           };
         }
@@ -910,53 +912,53 @@ ALWAYS-ON RULES:
     const TRIAGE_QUESTIONS = [
       {
         id: 't1',
-        scenario: 'Your internal HR chatbot keeps inventing outdated 2021 vacation rules instead of using your company\'s 2026 Employee Handbook PDF.',
+        scenario: 'צ׳אטבוט משאבי האנוש הפנימי שלכם ממשיך להמציא חוקי חופשה מיושנים מ-2021 במקום להשתמש בספר העובדים לשנת 2026.',
         options: ['roles', 'rag', 'skills', 'guardrails'],
         answer: 'rag',
-        explanation: 'RAG (Retrieval-Augmented Generation) retrieves exact, up-to-date passages from your private 2026 Employee Handbook at query time so the LLM generates grounded, cited answers.'
+        explanation: 'RAG (Retrieval-Augmented Generation) שולף קטעים מדויקים ועדכניים מספר העובדים של 2026 בזמן אמת כדי שה-LLM יענה תשובות מבוססות ומצוטטות.'
       },
       {
         id: 't2',
-        scenario: 'You have 4 different AI apps (IDE assistant, Slack bot, internal portal, CLI agent) and want all of them to query Jira, Postgres, and Sentry without rebuilding custom API glue 12 times.',
+        scenario: 'יש לכם 4 אפליקציות AI שונות (תוסף IDE, בוט Slack, פורטל פנימי ו-CLI) ואתם רוצים שכולן יתשאלו את Jira, Postgres ו-Sentry בלי לכתוב קוד חיבור כפול 12 פעמים.',
         options: ['rag', 'mcp', 'memory', 'llm'],
         answer: 'mcp',
-        explanation: 'MCP (Model Context Protocol) is the open standard ("USB-C for AI") that exposes live tools and resources once as an MCP server so any compatible AI client can connect cleanly.'
+        explanation: 'MCP (Model Context Protocol) הוא התקן הפתוח ("USB-C ל-AI") שחושף כלים ונתונים חיים פעם אחת כשרת MCP שכל קליינט תומך מתחבר אליו.'
       },
       {
         id: 't3',
-        scenario: 'Your coding agent works well generally, but whenever you ask it to write a database migration, it forgets your team\'s specific 6-step rollback checklist. You don\'t want to bloat every non-DB chat with that checklist.',
+        scenario: 'סוכן הקוד שלכם עובד מצוין, אבל בכל פעם שמבקשים ממנו לכתוב מיגרציית DB הוא שוכח את צ׳ק-ליסט ה-Rollback בן 6 השלבים של הצוות. אתם לא רוצים לנפח כל שיחה רגילה בצ׳ק-ליסט הזה.',
         options: ['roles', 'skills', 'memory', 'guardrails'],
         answer: 'skills',
-        explanation: 'Skills encode specialized, repeatable multi-step playbooks (like a DB migration SOP) and load them on-demand via progressive disclosure only when the task matches — keeping other chats lean.'
+        explanation: 'Skills אורזים נהלים מיוחדים וחוזרים (כמו מיגרציית DB) וטוענים אותם לפי דרישה (Progressive Disclosure) רק כשהמשימה תואמת — וכך שומרים על שאר השיחות רזות.'
       },
       {
         id: 't4',
-        scenario: 'You want your AI assistant to automatically inspect a failing CI job, edit code, run tests, observe any new failure, fix it, and keep iterating until all tests pass.',
+        scenario: 'אתם רוצים שעוזר ה-AI יבדוק אוטומטית ג׳וב CI שנכשל, יערוך קוד, יריץ טסטים, יקרא את השגיאה החדשה, יתקן וימשיך בלולאה עד שכל הטסטים יעברו.',
         options: ['llm', 'rag', 'agents', 'roles'],
         answer: 'agents',
-        explanation: 'An Agent wraps the LLM in a Plan → Act → Observe runtime loop so it can call tools, inspect test results, recover from errors, and iterate autonomously until the goal is achieved.'
+        explanation: 'Agent עוטף את ה-LLM בלולאת בקרה (Plan → Act → Observe) כדי להפעיל כלים, לבדוק תוצאות טסטים, להתאושש משגיאות ולהמשיך עד להשגת היעד.'
       },
       {
         id: 't5',
-        scenario: 'An email-triaging agent could accidentally delete production records or forward confidential customer SSNs if a malicious email contains a prompt injection.',
+        scenario: 'סוכן שממיין מיילים עלול למחוק בטעות רשומות פרודקשן או להעביר מספרי ת.ז. חסויים אם מייל זדוני מכיל Prompt Injection.',
         options: ['roles', 'skills', 'guardrails', 'memory'],
         answer: 'guardrails',
-        explanation: 'Deterministic Guardrails (outside the LLM) enforce hard permission boundaries, PII redaction, and human-in-the-loop approval gates that prompt injection cannot talk its way around.'
+        explanation: 'Guardrails דטרמיניסטיים (מחוץ ל-LLM) אוכפים גבולות הרשאה קשיחים, מיסוך PII ושערי אישור אנושיים ש-Prompt Injection לא יכול לעקוף בדיבורים.'
       },
       {
         id: 't6',
-        scenario: 'You want every single response from your customer-facing bot to adopt a calm, concise voice, address the user politely, and never speak badly about competitors.',
+        scenario: 'אתם רוצים שכל תגובה מהבוט של שירות הלקוחות תהיה בטון רגוע ותמציתי, תפנה בנימוס ולעולם לא תלכלך על מתחרים.',
         options: ['roles', 'mcp', 'rag', 'agents'],
         answer: 'roles',
-        explanation: 'Roles & Rules (the System Prompt) define the persistent persona, tone, and always-on behavioral guidelines that apply to 100% of interactions.'
+        explanation: 'Roles & Rules (ה-System Prompt) מגדירים את הפרסונה הקבועה, הטון וכללי ההתנהגות שחלים על 100% מהאינטראקציות.'
       }
     ];
 
     const BUILDER_MISSIONS = [
       {
         id: 'b1',
-        title: 'Blueprint 1: Internal Policy Q&A Assistant',
-        goal: 'Employees ask questions about 400 internal HR & IT policy docs. Must cite exact document sections and maintain a friendly HR tone. No external write actions needed.',
+        title: 'תוכנית 1: עוזר שאלות ותשובות למדיניות פנים-ארגונית',
+        goal: 'עובדים שואלים שאלות על 400 מסמכי HR ו-IT. חייב לצטט סעיפים מדויקים ולשמור על טון ידידותי. אין צורך בפעולות כתיבה חיצוניות.',
         expected: {
           llm: 'essential',
           roles: 'essential',
@@ -967,12 +969,12 @@ ALWAYS-ON RULES:
           agents: 'not_needed',
           guardrails: 'essential'
         },
-        rationale: 'A clean RAG system shines here! You need LLM + Roles (tone/citation rules) + RAG (400 docs) + Guardrails (ACL/groundedness). Full autonomous Agents and write MCP tools would be over-engineering.'
+        rationale: 'מערכת RAG קלאסית ונקייה! צריך LLM + Roles (טון וכללי ציטוט) + RAG (400 מסמכים) + Guardrails (הרשאות ונאמנות). Agents אוטונומיים ו-MCP לכתיבה יהיו Over-Engineering.'
       },
       {
         id: 'b2',
-        title: 'Blueprint 2: Autonomous PR Reviewer & Test Fixer',
-        goal: 'Triggered on every GitHub PR: reads the diff, follows the team\'s 5-step security checklist, runs tests locally, iterates if tests fail, and posts review comments (never auto-merges).',
+        title: 'תוכנית 2: סוקר PR ומתקן טסטים אוטונומי',
+        goal: 'מופעל בכל PR ב-GitHub: קורא את ה-Diff, עובר על צ׳ק-ליסט אבטחה בן 5 שלבים, מריץ טסטים, מתקן כשלים ומפרסם הערות (לעולם לא ממזג לבד).',
         expected: {
           llm: 'essential',
           roles: 'essential',
@@ -983,12 +985,12 @@ ALWAYS-ON RULES:
           agents: 'essential',
           guardrails: 'essential'
         },
-        rationale: 'This needs the upper stack: MCP (GitHub & test runner), Skills (the 5-step security checklist), Agents (fix-and-retest loop), and Guardrails (strictly block auto-merge). RAG and long-term Memory are nice-to-have.'
+        rationale: 'כאן צריך את השכבות העליונות: MCP (GitHub והרצת טסטים), Skills (צ׳ק-ליסט האבטחה), Agents (לולאת תיקון והרצה) ו-Guardrails (חסימת מיזוג אוטומטי). RAG וזיכרון ארוך-טווח הם בונוס.'
       },
       {
         id: 'b3',
-        title: 'Blueprint 3: One-Shot Text Translator API',
-        goal: 'A backend microservice that takes a product title in English and returns a JSON object with Spanish, French, and German translations. High volume, low latency.',
+        title: 'תוכנית 3: שירות API לתרגום מהיר בקריאה אחת',
+        goal: 'מיקרו-שירות Backend שמקבל שם מוצר באנגלית ומחזיר אובייקט JSON עם תרגומים לספרדית, צרפתית וגרמנית. נפח גבוה, Latency נמוך.',
         expected: {
           llm: 'essential',
           roles: 'essential',
@@ -999,168 +1001,168 @@ ALWAYS-ON RULES:
           agents: 'not_needed',
           guardrails: 'optional'
         },
-        rationale: 'Keep it lean! A fast LLM + strict Role/Rules (JSON schema & localization style) is ideal. Adding RAG, MCP, Memory, or Agent loops would only add latency, cost, and failure modes.'
+        rationale: 'לשמור על פשטות! LLM מהיר + Role/Rules מחמירים (סכמת JSON וסגנון לוקליזציה) זה אידיאלי. הוספת RAG, MCP, Memory או Agents רק תוסיף Latency, עלות ונקודות כשל.'
       }
     ];
 
     const QUIZ_QUESTIONS = [
       {
         id: 'q1',
-        q: 'Why should repeatable task procedures live in Skills rather than all being pasted into the always-on System Prompt (Roles & Rules)?',
+        q: 'למה כדאי לשמור נהלי עבודה חוזרים בתוך Skills במקום להדביק את כולם לתוך ה-System Prompt הקבוע (Roles & Rules)?',
         choices: [
-          'Skills bypass the LLM completely and run without tokens.',
-          'Skills load on-demand (progressive disclosure), preventing prompt bloat and keeping irrelevant instructions from distracting the model.',
-          'System prompts cannot contain numbered steps.',
-          'Skills automatically fine-tune the model weights overnight.'
+          'כי Skills עוקפים את ה-LLM לגמרי ורצים בלי טוקנים.',
+          'כי Skills נטענים לפי דרישה (Progressive Disclosure), מונעים ניפוח פרומפט ושומרים שהוראות לא רלוונטיות לא יסיחו את דעת המודל.',
+          'כי System Prompts לא תומכים ברשימות ממוספרות.',
+          'כי Skills מאמנים מחדש את משקולות המודל בלילה.'
         ],
         answer: 1,
-        why: 'Progressive disclosure keeps the base context lean and accurate: the model only reads a full Skill playbook when the user\'s task actually matches its description.'
+        why: 'טעינה הדרגתית שומרת על הקשר הבסיס רזה ומדויק: המודל קורא את ה-Skill המלא רק כשהמשימה באמת תואמת לתיאור שלו.'
       },
       {
         id: 'q2',
-        q: 'What is the cleanest distinction between RAG and MCP?',
+        q: 'מהו ההבדל הנקי ביותר בין RAG ל-MCP?',
         choices: [
-          'RAG is for Python; MCP is for JavaScript.',
-          'RAG retrieves relevant chunks from indexed document knowledge; MCP is an open protocol connecting AI apps to live tools, APIs, and operational resources.',
-          'MCP replaces the LLM; RAG replaces Guardrails.',
-          'There is no difference — they are two names for vector databases.'
+          'RAG מיועד לפייתון; MCP מיועד ל-JavaScript.',
+          'RAG שולף קטעים רלוונטיים ממאגר מסמכים מאונדקס; MCP הוא פרוטוקול פתוח שמחבר אפליקציות AI לכלים חיים, APIs ומערכות תפעוליות.',
+          'MCP מחליף את ה-LLM; RAG מחליף את ה-Guardrails.',
+          'אין הבדל — אלו שני שמות למסדי נתונים וקטוריים.'
         ],
         answer: 1,
-        why: 'RAG solves "search my indexed knowledge for grounded facts," while MCP standardizes how AI hosts discover and invoke live tools/data across external systems.'
+        why: 'RAG פותר "חפש בידע המסמכים שלי עובדות מבוססות", בעוד MCP מתקנן איך מערכות AI מגלות ומפעילות כלים ונתונים חיים.'
       },
       {
         id: 'q3',
-        q: 'What actually turns an LLM into an Agent?',
+        q: 'מה בעצם הופך LLM ל-Agent?',
         choices: [
-          'Giving it a friendly human name in the System Prompt.',
-          'Increasing the temperature parameter above 0.8.',
-          'Running the LLM inside a control loop that plans, calls tools, observes real feedback, and iterates until a completion condition is met.',
-          'Training the model on more than 100 billion parameters.'
+          'נתינת שם אנושי ידידותי ב-System Prompt.',
+          'העלאת פרמטר ה-Temperature מעל 0.8.',
+          'הרצת ה-LLM בתוך לולאת בקרה שמתכננת, קוראת לכלים, צופה במשוב אמיתי וחוזרת על התהליך עד תנאי עצירה.',
+          'אימון המודל על יותר מ-100 מיליארד פרמטרים.'
         ],
         answer: 2,
-        why: 'An agent is an architectural runtime pattern (Perceive → Plan → Act → Observe), not a separate type of neural network.'
+        why: 'Agent הוא דפוס ארכיטקטוני בזמן ריצה (Perceive → Plan → Act → Observe), ולא סוג נפרד של רשת נוירונים.'
       },
       {
         id: 'q4',
-        q: 'Why are prompt-only safety rules ("Please never delete production tables") insufficient as your only guardrail?',
+        q: 'למה חוקי בטיחות בפרומפט בלבד ("בבקשה אל תמחק טבלאות פרודקשן") לא מספיקים כ-Guardrail יחיד?',
         choices: [
-          'LLMs cannot read negative sentences.',
-          'LLMs are probabilistic and vulnerable to prompt injection; hard safety boundaries must be enforced deterministically in code/permissions outside the model.',
-          'System prompts expire after 60 seconds.',
-          'Safety rules only work when written in JSON.'
+          'מודלי LLM לא מבינים משפטים בשלילה.',
+          'מודלי LLM הם הסתברותיים וחשופים ל-Prompt Injection; גבולות בטיחות קשיחים חייבים להיאכף דטרמיניסטית בקוד ובהרשאות מחוץ למודל.',
+          'System Prompts פגים אחרי 60 שניות.',
+          'חוקי בטיחות עובדים רק בפורמט JSON.'
         ],
         answer: 1,
-        why: 'Always enforce least-privilege credentials, schema validation, and human approval gates in deterministic application code outside the LLM.'
+        why: 'תמיד אוכפים Least-Privilege, ולידציית סכמות ושערי אישור אנושיים בקוד אפליקציה דטרמיניסטי מחוץ ל-LLM.'
       },
       {
         id: 'q5',
-        q: 'Your model already has a 1-million-token context window. Why do teams still invest in Context Engineering & RAG?',
+        q: 'למודל שלכם כבר יש Context Window של מיליון טוקנים. למה צוותים עדיין משקיעים ב-Context Engineering וב-RAG?',
         choices: [
-          'Because stuffing massive unfiltered text raises cost and latency and degrades recall ("lost in the middle"), plus most corpora exceed even 1M tokens.',
-          'Because 1M-token models cannot read PDFs.',
-          'Because RAG is required to enable temperature control.',
-          'Because context windows only store numbers, not text.'
+          'כי דחיסת טקסט ענק ולא מסונן מעלה עלות ו-Latency ופוגעת בדיוק ("Lost in the Middle"), וגם רוב מאגרי המידע גדולים ממיליון טוקנים.',
+          'כי מודלים של מיליון טוקנים לא יודעים לקרוא PDF.',
+          'כי RAG נדרש כדי להפעיל Temperature.',
+          'כי Context Windows שומרים רק מספרים ולא טקסט.'
         ],
         answer: 0,
-        why: 'Curating high-signal context via RAG and memory compaction improves accuracy, speed, cost, and per-user access control.'
+        why: 'סינון הקשר בעל סיגנל גבוה דרך RAG ודחיסת זיכרון משפרים דיוק, מהירות, עלות ובקרת הרשאות.'
       },
       {
         id: 'q6',
-        q: 'When should you prefer a fixed deterministic workflow over an autonomous Agent?',
+        q: 'מתי כדאי להעדיף Workflow דטרמיניסטי קבוע על פני Agent אוטונומי?',
         choices: [
-          'Never — autonomous agents are always better.',
-          'When the exact sequence of steps is already known, repeatable, and predictable (e.g., Extract → Validate → Save).',
-          'Only when you do not have an internet connection.',
-          'When the task requires open-ended debugging with unknown errors.'
+          'לעולם לא — Agents אוטונומיים תמיד עדיפים.',
+          'כאשר רצף הצעדים המדויק כבר ידוע מראש, חוזר על עצמו וצפוי (למשל Extract → Validate → Save).',
+          'רק כשאין חיבור לאינטרנט.',
+          'כשהמשימה דורשת דיבאגינג פתוח עם שגיאות לא צפויות.'
         ],
         answer: 1,
-        why: 'Deterministic workflows are faster, cheaper, easier to test, and more predictable whenever the step graph is known upfront. Reserve agent loops for genuine uncertainty.'
+        why: 'Workflows דטרמיניסטיים מהירים, זולים, קלים לבדיקה וצפויים יותר בכל פעם שגרף הצעדים ידוע מראש.'
       },
       {
         id: 'q7',
-        q: 'Which layer is primarily responsible for remembering that a user prefers terse TypeScript code across separate chat sessions?',
+        q: 'איזו שכבה אחראית בעיקר על לזכור שמשתמש מעדיף קוד TypeScript תמציתי בין סשנים נפרדים של צ׳אט?',
         choices: [
-          'Foundation Model weights',
-          'Long-Term Memory (Context & Memory layer)',
-          'MCP Server Schema',
-          'Offline Evals'
+          'משקולות מודל הבסיס',
+          'זיכרון ארוך-טווח (שכבת Context & Memory)',
+          'סכמת שרת MCP',
+          'Evals אופליין'
         ],
         answer: 1,
-        why: 'Long-term memory stores durable user preferences and facts outside the stateless LLM and injects them into future sessions.'
+        why: 'זיכרון ארוך-טווח שומר העדפות ועובדות קבועות מחוץ ל-LLM חסר הזיכרון ומזריק אותן לסשנים עתידיים.'
       },
       {
         id: 'q8',
-        q: 'A teammate suggests fine-tuning an LLM every week so it knows your changing product catalog prices. What is the better architectural choice?',
+        q: 'חבר צוות מציע לעשות Fine-Tuning ל-LLM כל שבוע כדי שיידע את מחירי הקטלוג המשתנים. מהי הבחירה הארכיטקטונית הטובה יותר?',
         choices: [
-          'Fine-tune daily instead of weekly.',
-          'Use Roles & Rules to describe every SKU.',
-          'Use RAG (or a live MCP catalog tool) to fetch exact real-time pricing at query time.',
-          'Remove the Foundation Model layer.'
+          'לעשות Fine-Tuning כל יום במקום כל שבוע.',
+          'להשתמש ב-Roles & Rules כדי לתאר כל מק״ט.',
+          'להשתמש ב-RAG (או בכלי MCP חי לקטלוג) כדי לשלוף מחירים מדויקים בזמן אמת.',
+          'להסיר את שכבת מודל הבסיס.'
         ],
         answer: 2,
-        why: 'Fast-changing facts (like live prices or inventory) belong in live MCP tools or RAG indexes — not baked into static model weights via fine-tuning.'
+        why: 'עובדות שמשתנות מהר (כמו מחירים או מלאי) שייכות לכלי MCP חיים או לאינדקס RAG — לא לאפייה לתוך משקולות המודל.'
       }
     ];
 
     const DISTINCTIONS = [
       {
-        pair: 'Roles & Rules vs. Skills',
-        aLabel: 'Roles & Rules (Always-On)',
-        aText: 'Global identity, tone, and invariants loaded on EVERY turn ("You are a helpful SRE; never fabricate metrics").',
-        bLabel: 'Skills (On-Demand)',
-        bText: 'Specialized multi-step playbooks + scripts loaded ONLY when a matching task occurs ("How to run a Q3 security audit").',
-        ruleOfThumb: 'If it applies to 100% of chats, make it a Rule. If it\'s a specialized workflow for 10% of chats, make it a Skill.'
+        pair: 'Roles & Rules מול Skills',
+        aLabel: 'Roles & Rules (נטען תמיד)',
+        aText: 'זהות גלובלית, טון וחוקים קבועים שנטענים בכל תור ("אתה SRE ענייני; לעולם אל תמציא מדדים").',
+        bLabel: 'Skills (לפי דרישה)',
+        bText: 'פלייבוקים רב-שלביים וסקריפטים שנטענים רק כשמשימה מתאימה מתרחשת ("איך להריץ ביקורת אבטחה לרבעון Q3").',
+        ruleOfThumb: 'אם זה חל על 100% מהשיחות — שים ב-Rules. אם זה תהליך מומחה ל-10% מהשיחות — שים ב-Skill.'
       },
       {
-        pair: 'RAG vs. MCP',
-        aLabel: 'RAG (Knowledge Retrieval)',
-        aText: 'Searches indexed documents (PDFs, wikis, policies) to ground answers with citations.',
-        bLabel: 'MCP (Live Protocol & Actions)',
-        bText: 'Standardizes connecting to live systems & tools (query SQL, check shipment status, open a GitHub PR).',
-        ruleOfThumb: 'Need facts from static/semi-static documents? RAG. Need live operational state or side-effect actions? MCP. (And an MCP server can even expose a RAG search tool!)'
+        pair: 'RAG מול MCP',
+        aLabel: 'RAG (שליפת ידע)',
+        aText: 'מחפש במסמכים מאונדקסים (PDF, ויקי, נהלים) כדי לבסס תשובות עם ציטוטים.',
+        bLabel: 'MCP (פרוטוקול חי ופעולות)',
+        bText: 'מתקנן חיבור למערכות חיות וכלים (תשאול SQL, בדיקת משלוח, פתיחת PR ב-GitHub).',
+        ruleOfThumb: 'צריך עובדות ממסמכים? RAG. צריך מצב תפעולי חי או ביצוע פעולה? MCP. (ושרת MCP יכול גם לחשוף כלי חיפוש RAG!)'
       },
       {
-        pair: 'Tools vs. Agents',
+        pair: 'Tools מול Agents',
         aLabel: 'Tools / Function Calling',
-        aText: 'A single capability the model can invoke (e.g., `run_sql` or `search_docs`).',
+        aText: 'יכולת בודדת שהמודל יכול להפעיל (למשל `run_sql` או `search_docs`).',
         bLabel: 'Agents',
-        bText: 'A runtime control loop that decides which tools to call, inspects outputs, handles errors, and iterates until done.',
-        ruleOfThumb: 'Tools are the hands; the Agent is the loop deciding how to use those hands across multiple steps.'
+        bText: 'לולאת בקרה בזמן ריצה שמחליטה אילו כלים להפעיל, בודקת תוצאות, מטפלת בשגיאות ורצה עד סיום.',
+        ruleOfThumb: 'Tools הם הידיים; ה-Agent הוא הלולאה שמחליטה איך להשתמש בידיים לאורך כמה צעדים.'
       },
       {
-        pair: 'Context/Memory vs. RAG',
+        pair: 'Context/Memory מול RAG',
         aLabel: 'Context & Memory',
-        aText: 'Active conversation state, scratchpads, and personal preferences tailored to the user/session.',
+        aText: 'מצב השיחה הפעילה, סיכומי ביניים והעדפות אישיות המותאמות למשתמש ולסשן.',
         bLabel: 'RAG',
-        bText: 'Shared external knowledge base searched semantically across thousands of documents.',
-        ruleOfThumb: 'Memory remembers "you & our conversation"; RAG looks up "the organization\'s library".'
+        bText: 'מאגר ידע ארגוני משותף שעובר חיפוש סמנטי על פני אלפי מסמכים.',
+        ruleOfThumb: 'Memory זוכר "אותך ואת השיחה שלנו"; RAG מחפש ב"ספרייה של הארגון".'
       },
       {
-        pair: 'RAG vs. Fine-Tuning',
+        pair: 'RAG מול Fine-Tuning',
         aLabel: 'RAG',
-        aText: 'Adds up-to-date, private, citable facts at runtime without changing model weights.',
+        aText: 'מוסיף עובדות עדכניות, פרטיות וניתנות לציטוט בזמן ריצה בלי לשנות משקולות מודל.',
         bLabel: 'Fine-Tuning',
-        bText: 'Adjusts model weights to internalize a specific tone, narrow domain syntax, or compact output behavior.',
-        ruleOfThumb: 'Teach new facts with RAG; teach specialized style or low-latency narrow behavior with fine-tuning.'
+        bText: 'מתאים משקולות מודל להפנמת סגנון מסוים, תחביר צר או פורמט פלט קומפקטי.',
+        ruleOfThumb: 'מלמדים עובדות חדשות עם RAG; מלמדים סגנון ייחודי או התנהגות צרה עם Fine-Tuning.'
       },
       {
-        pair: 'Prompt Guardrails vs. Code Guardrails',
-        aLabel: 'Prompt Rules (Soft)',
-        aText: 'Tells the LLM what to avoid — helpful guidance, but probabilistic and bypassable.',
-        bLabel: 'Code Guardrails (Hard)',
-        aText: 'Deterministic middleware, least-privilege API tokens, PII filters, and human approval gates.',
-        ruleOfThumb: 'Use Prompt Rules for style and defaults; use Code Guardrails for security, money, and destructive actions.'
+        pair: 'Prompt Guardrails מול Code Guardrails',
+        aLabel: 'Prompt Rules (רך)',
+        aText: 'מנחה את ה-LLM ממה להימנע — עוזר, אבל הסתברותי וניתן לעקיפה.',
+        bLabel: 'Code Guardrails (קשיח)',
+        bText: 'Middleware דטרמיניסטי, טוקנים עם הרשאות מינימום, סינון PII ושערי אישור אנושיים.',
+        ruleOfThumb: 'השתמשו ב-Prompt Rules לסגנון וברירות מחדל; השתמשו ב-Code Guardrails לאבטחה, כסף ופעולות הרסניות.'
       }
     ];
 
     // =========================================================================
     // APP STATE & PERSISTENCE
     // =========================================================================
-    const STORAGE_KEY = 'genai_layers_selfwork_v1';
+    const STORAGE_KEY = 'genai_layers_selfwork_he_v1';
     let state = {
       activeTab: 'stack',
       selectedLayerId: 'agents',
-      inspectorView: 'with', // 'with' | 'without'
+      inspectorView: 'with',
       compareOpen: false,
       cmpA: 'rag',
       cmpB: 'mcp',
@@ -1182,8 +1184,8 @@ ALWAYS-ON RULES:
 
     function defaultProgress() {
       return {
-        triage: {},    // { t1: chosenId }
-        builder: {},   // { b1: { selections: {}, submitted: bool, passed: bool } }
+        triage: {},
+        builder: {},
         workshop: {
           title: '',
           role: '',
@@ -1197,7 +1199,7 @@ ALWAYS-ON RULES:
           guardrail: '',
           completed: false
         },
-        quiz: {}       // { q1: chosenIdx }
+        quiz: {}
       };
     }
 
@@ -1216,7 +1218,7 @@ ALWAYS-ON RULES:
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
       } catch {
-        // Ignore storage errors in restricted frames
+        // Ignore storage errors
       }
       updateMasteryIndicator();
     }
@@ -1276,7 +1278,7 @@ ALWAYS-ON RULES:
             data-layer-id="${layer.id}"
             data-active="${active}"
             style="--tint-color: ${layer.colorVar}"
-            class="layer-bar w-full text-left rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-3 flex items-center gap-3 cursor-pointer"
+            class="layer-bar w-full text-right rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-3 flex items-center gap-3 cursor-pointer"
           >
             <span class="soft-badge w-8 h-8 rounded-lg flex items-center justify-center font-mono text-xs font-semibold shrink-0">
               L${layer.num}
@@ -1284,7 +1286,7 @@ ALWAYS-ON RULES:
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-sm font-semibold text-[var(--foreground)] truncate">${layer.shortName}</span>
-                <span class="text-xs text-[var(--muted-foreground)] shrink-0 hidden sm:inline">${active ? 'Inspecting' : ''}</span>
+                <span class="text-xs text-[var(--muted-foreground)] shrink-0 hidden sm:inline">${active ? 'מוצג כעת' : ''}</span>
               </div>
               <p class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${layer.subtitle}</p>
             </div>
@@ -1309,8 +1311,8 @@ ALWAYS-ON RULES:
       const layer = LAYER_BY_ID[state.selectedLayerId];
       const el = document.getElementById('layer-inspector');
       const idx = LAYERS.findIndex(l => l.id === layer.id);
-      const prevLayer = LAYERS[idx + 1]; // lower layer
-      const nextLayer = LAYERS[idx - 1]; // upper layer
+      const prevLayer = LAYERS[idx + 1];
+      const nextLayer = LAYERS[idx - 1];
 
       el.innerHTML = `
         <div class="space-y-5 animate-in" style="--tint-color: ${layer.colorVar}">
@@ -1318,8 +1320,8 @@ ALWAYS-ON RULES:
           <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border)]">
             <div class="space-y-1.5 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="soft-badge px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold">Layer ${layer.num} of 8</span>
-                <span class="text-xs text-[var(--muted-foreground)]">Analogy: <strong class="text-[var(--foreground)] font-medium">${layer.analogy}</strong></span>
+                <span class="soft-badge px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold">שכבה ${layer.num} מתוך 8</span>
+                <span class="text-xs text-[var(--muted-foreground)]">אנלוגיה: <strong class="text-[var(--foreground)] font-medium">${layer.analogy}</strong></span>
               </div>
               <h2 class="text-lg sm:text-xl font-semibold text-[var(--foreground)]">${layer.name}</h2>
               <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${layer.summary}</p>
@@ -1329,11 +1331,11 @@ ALWAYS-ON RULES:
           <!-- Core Question & Loading Cadence -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="rounded-lg bg-[var(--sidebar)] border border-[var(--border)] p-3">
-              <div class="text-xs text-[var(--muted-foreground)] font-medium">Core Question It Answers</div>
+              <div class="text-xs text-[var(--muted-foreground)] font-medium">שאלת הליבה שהשכבה פותרת</div>
               <div class="text-xs sm:text-sm text-[var(--foreground)] font-medium mt-1">"${layer.question}"</div>
             </div>
             <div class="rounded-lg bg-[var(--sidebar)] border border-[var(--border)] p-3">
-              <div class="text-xs text-[var(--muted-foreground)] font-medium">When It Enters Execution</div>
+              <div class="text-xs text-[var(--muted-foreground)] font-medium">מתי נכנסת לפעולה</div>
               <div class="text-xs sm:text-sm text-[var(--foreground)] mt-1">${layer.whenLoaded}</div>
             </div>
           </div>
@@ -1341,27 +1343,27 @@ ALWAYS-ON RULES:
           <!-- Without vs With Toggle -->
           <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">Feel the Difference</h3>
+              <h3 class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">להרגיש את ההבדל</h3>
               <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--sidebar)] p-0.5 text-xs">
                 <button id="toggle-without" class="px-2.5 py-1 rounded-md cursor-pointer font-medium ${state.inspectorView === 'without' ? 'bg-[var(--card)] text-[var(--error)]' : 'text-[var(--muted-foreground)]'}">
-                  Without Layer ${layer.num}
+                  בלי שכבה ${layer.num}
                 </button>
                 <button id="toggle-with" class="px-2.5 py-1 rounded-md cursor-pointer font-medium ${state.inspectorView === 'with' ? 'bg-[var(--card)] text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">
-                  With Layer ${layer.num}
+                  עם שכבה ${layer.num}
                 </button>
               </div>
             </div>
             <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
               ${state.inspectorView === 'without'
-                ? `<span class="font-semibold text-[var(--error)]">Without ${layer.shortName}:</span> ${layer.withoutVsWith.without}`
-                : `<span class="font-semibold text-[var(--success)]">With ${layer.shortName}:</span> ${layer.withoutVsWith.with}`}
+                ? `<span class="font-semibold text-[var(--error)]">בלי ${layer.shortName}:</span> ${layer.withoutVsWith.without}`
+                : `<span class="font-semibold text-[var(--success)]">עם ${layer.shortName}:</span> ${layer.withoutVsWith.with}`}
             </p>
           </div>
 
           <!-- When to Use & Common Trap -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="space-y-2">
-              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">When You Need It</h3>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">מתי צריך את זה</h3>
               <ul class="space-y-1.5 text-xs sm:text-sm text-[var(--foreground)]">
                 ${layer.whenToUse.map(item => `
                   <li class="flex items-start gap-2">
@@ -1372,7 +1374,7 @@ ALWAYS-ON RULES:
               </ul>
             </div>
             <div class="rounded-lg soft-tint border p-3.5 space-y-1.5" style="--tint-color: var(--warning)">
-              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--warning)]">Common Misconception</h3>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--warning)]">טעות נפוצה</h3>
               <p class="text-xs sm:text-sm text-[var(--foreground)]">${layer.misconception}</p>
             </div>
           </div>
@@ -1380,7 +1382,7 @@ ALWAYS-ON RULES:
           <!-- Concrete Example Code / Artifact -->
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Concrete Example — ${layer.exampleTitle}</h3>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">דוגמה מעשית — ${layer.exampleTitle}</h3>
             </div>
             <div class="code-panel rounded-lg p-3.5">${escapeHtml(layer.exampleCode)}</div>
           </div>
@@ -1389,11 +1391,11 @@ ALWAYS-ON RULES:
           <div class="flex items-center justify-between pt-3 border-t border-[var(--border)] gap-2">
             <button id="btn-layer-down" ${!prevLayer ? 'disabled' : ''}
               class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-xs font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-              ↓ Lower: ${prevLayer ? `L${prevLayer.num} ${prevLayer.shortName}` : 'Base Layer'}
+              ↓ למטה: ${prevLayer ? `L${prevLayer.num} ${prevLayer.shortName}` : 'שכבת הבסיס'}
             </button>
             <button id="btn-layer-up" ${!nextLayer ? 'disabled' : ''}
               class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-xs font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-              ↑ Upper: ${nextLayer ? `L${nextLayer.num} ${nextLayer.shortName}` : 'Top Layer'}
+              ↑ למעלה: ${nextLayer ? `L${nextLayer.num} ${nextLayer.shortName}` : 'השכבה העליונה'}
             </button>
           </div>
         </div>
@@ -1467,9 +1469,9 @@ ALWAYS-ON RULES:
           </div>
           <p class="text-xs text-[var(--muted-foreground)]">${l.summary}</p>
           <div class="text-xs space-y-1 pt-1 border-t border-[var(--border)]">
-            <div><strong class="text-[var(--foreground)]">Analogy:</strong> <span class="text-[var(--muted-foreground)]">${l.analogy}</span></div>
-            <div><strong class="text-[var(--foreground)]">Runs:</strong> <span class="text-[var(--muted-foreground)]">${l.whenLoaded}</span></div>
-            <div><strong class="text-[var(--foreground)]">Prevents:</strong> <span class="text-[var(--muted-foreground)]">${l.prevents}</span></div>
+            <div><strong class="text-[var(--foreground)]">אנלוגיה:</strong> <span class="text-[var(--muted-foreground)]">${l.analogy}</span></div>
+            <div><strong class="text-[var(--foreground)]">נטענת:</strong> <span class="text-[var(--muted-foreground)]">${l.whenLoaded}</span></div>
+            <div><strong class="text-[var(--foreground)]">מונעת:</strong> <span class="text-[var(--muted-foreground)]">${l.prevents}</span></div>
           </div>
         </div>
       `).join('');
@@ -1481,12 +1483,11 @@ ALWAYS-ON RULES:
     function renderSimulator() {
       const scenario = SIM_SCENARIOS.find(s => s.id === state.simScenarioId);
 
-      // Render scenario buttons
       const scEl = document.getElementById('sim-scenarios');
       scEl.innerHTML = SIM_SCENARIOS.map(s => {
         const active = s.id === state.simScenarioId;
         return `
-          <button data-sc-id="${s.id}" class="text-left rounded-lg border p-3 cursor-pointer transition ${active ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-[var(--border)] bg-[var(--sidebar)] hover:border-[var(--primary)]'}">
+          <button data-sc-id="${s.id}" class="text-right rounded-lg border p-3 cursor-pointer transition ${active ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-[var(--border)] bg-[var(--sidebar)] hover:border-[var(--primary)]'}">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs sm:text-sm font-semibold text-[var(--foreground)]">${s.title}</span>
               <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">${s.badge}</span>
@@ -1504,7 +1505,6 @@ ALWAYS-ON RULES:
         });
       });
 
-      // Render layer toggles
       const toggleOrder = ['roles', 'memory', 'rag', 'skills', 'mcp', 'agents', 'guardrails'];
       const togEl = document.getElementById('sim-toggles');
       togEl.innerHTML = toggleOrder.map(id => {
@@ -1527,17 +1527,14 @@ ALWAYS-ON RULES:
         });
       });
 
-      // Prompt banner
       document.getElementById('sim-prompt-banner').innerHTML = `
-        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] block mb-1">Incoming User Request</span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] block mb-1">בקשת משתמש נכנסת</span>
         <span class="text-[var(--foreground)]">"${scenario.prompt}"</span>
       `;
 
-      // Step indicator
       const totalSteps = scenario.steps.length;
-      document.getElementById('sim-step-indicator').textContent = `Step ${state.simStep} / ${totalSteps}`;
+      document.getElementById('sim-step-indicator').textContent = `שלב ${state.simStep} / ${totalSteps}`;
 
-      // Execution trace
       const traceEl = document.getElementById('sim-trace-list');
       traceEl.innerHTML = scenario.steps.map((st, idx) => {
         const layer = LAYER_BY_ID[st.layer];
@@ -1562,11 +1559,11 @@ ALWAYS-ON RULES:
                 <span class="text-xs sm:text-sm font-medium text-[var(--foreground)] truncate">${st.title}</span>
               </div>
               <span class="text-xs font-mono shrink-0 ${!enabled ? 'text-[var(--error)]' : reached ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">
-                ${!enabled ? 'OFF' : reached ? 'ACTIVE' : 'WAITING'}
+                ${!enabled ? 'כבוי' : reached ? 'פעיל' : 'ממתין'}
               </span>
             </div>
             ${reached ? `
-              <p class="text-xs ${!enabled && st.warnOnOff ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'} pl-1">
+              <p class="text-xs ${!enabled && st.warnOnOff ? 'text-[var(--error)]' : 'text-[var(--muted-foreground)]'} pr-1">
                 ${enabled ? st.activeDetail : st.offDetail}
               </p>
             ` : ''}
@@ -1574,18 +1571,17 @@ ALWAYS-ON RULES:
         `;
       }).join('');
 
-      // Context window inspector
       const ctxBlocks = [
-        { label: 'User Prompt', active: true, tokens: 38, text: scenario.prompt, color: 'var(--primary)' },
-        { label: 'L2 Roles & Rules', active: state.simEnabled.roles && state.simStep >= 1, tokens: 160, text: 'System identity, tone rules, and escalation boundaries.', color: 'var(--chart-6)' },
-        { label: 'L3 Memory', active: state.simEnabled.memory && state.simStep >= 2, tokens: 95, text: scenario.memoryNote, color: 'var(--chart-5)' },
-        { label: 'L4 RAG Chunks', active: state.simEnabled.rag && state.simStep >= 3, tokens: 420, text: scenario.ragNote, color: 'var(--chart-4)' },
-        { label: 'L6 Skill Playbook', active: state.simEnabled.skills && state.simStep >= 4, tokens: 310, text: scenario.skillNote, color: 'var(--chart-2)' },
-        { label: 'L5 MCP Tool Output', active: state.simEnabled.mcp && state.simStep >= 5, tokens: 240, text: scenario.mcpNote, color: 'var(--chart-3)' }
+        { label: 'פרומפט משתמש', active: true, tokens: 38, text: scenario.prompt, color: 'var(--primary)' },
+        { label: 'L2 Roles & Rules', active: state.simEnabled.roles && state.simStep >= 1, tokens: 160, text: 'זהות מערכת, כללי טון וגבולות הסלמה.', color: 'var(--chart-6)' },
+        { label: 'L3 זיכרון (Memory)', active: state.simEnabled.memory && state.simStep >= 2, tokens: 95, text: scenario.memoryNote, color: 'var(--chart-5)' },
+        { label: 'L4 קטעי RAG', active: state.simEnabled.rag && state.simStep >= 3, tokens: 420, text: scenario.ragNote, color: 'var(--chart-4)' },
+        { label: 'L6 פלייבוק Skill', active: state.simEnabled.skills && state.simStep >= 4, tokens: 310, text: scenario.skillNote, color: 'var(--chart-2)' },
+        { label: 'L5 פלט כלי MCP', active: state.simEnabled.mcp && state.simStep >= 5, tokens: 240, text: scenario.mcpNote, color: 'var(--chart-3)' }
       ];
       const activeBlocks = ctxBlocks.filter(b => b.active);
       const totalTokens = activeBlocks.reduce((sum, b) => sum + b.tokens, 0);
-      document.getElementById('sim-token-count').textContent = `~${totalTokens} tokens`;
+      document.getElementById('sim-token-count').textContent = `~${totalTokens} טוקנים`;
 
       document.getElementById('sim-context-blocks').innerHTML = activeBlocks.map(b => `
         <div class="rounded-lg border border-[var(--border)] bg-[var(--sidebar)] p-2.5 space-y-1">
@@ -1600,17 +1596,16 @@ ALWAYS-ON RULES:
         </div>
       `).join('');
 
-      // Final Output
       const res = scenario.computeResult(state.simEnabled);
       const badgeEl = document.getElementById('sim-quality-badge');
       const outEl = document.getElementById('sim-final-output');
       const warnEl = document.getElementById('sim-warnings');
 
       if (state.simStep < totalSteps) {
-        badgeEl.textContent = 'In Progress';
+        badgeEl.textContent = 'בתהליך';
         badgeEl.style.background = 'var(--sidebar)';
         badgeEl.style.color = 'var(--muted-foreground)';
-        outEl.innerHTML = `<p class="text-[var(--muted-foreground)]">Click <strong>Next Step →</strong> or <strong>Run All</strong> to see how the active layers shape the final output.</p>`;
+        outEl.innerHTML = `<p class="text-[var(--muted-foreground)]">לחצו על <strong>השלב הבא ←</strong> או <strong>הרץ הכל</strong> כדי לראות איך השכבות הפעילות מעצבות את התוצאה.</p>`;
         warnEl.innerHTML = '';
       } else {
         badgeEl.textContent = res.badge;
@@ -1620,11 +1615,11 @@ ALWAYS-ON RULES:
         warnEl.innerHTML = res.warnings.length
           ? res.warnings.map(w => `
               <div class="rounded-lg soft-tint border px-3 py-2 text-xs text-[var(--foreground)]" style="--tint-color: var(--error)">
-                <strong class="text-[var(--error)]">Gap detected:</strong> ${w}
+                <strong class="text-[var(--error)]">פער שזוהה:</strong> ${w}
               </div>
             `).join('')
           : `<div class="rounded-lg soft-tint border px-3 py-2 text-xs text-[var(--foreground)]" style="--tint-color: var(--success)">
-              <strong class="text-[var(--success)]">All layers aligned:</strong> Grounded facts, live verification, repeatable procedure, and deterministic safety gate worked together.
+              <strong class="text-[var(--success)]">כל השכבות מסונכרנות:</strong> עובדות מבוססות, אימות חי, נוהל עבודה עקבי ושער בטיחות דטרמיניסטי עבדו יחד.
             </div>`;
       }
     }
@@ -1701,8 +1696,8 @@ ALWAYS-ON RULES:
               <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 flex flex-col justify-between gap-4">
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-mono text-[var(--muted-foreground)]">Challenge ${idx + 1} of ${TRIAGE_QUESTIONS.length}</span>
-                    ${chosen ? `<span class="text-xs font-medium ${isCorrect ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${isCorrect ? 'Correct' : 'Try again'}</span>` : ''}
+                    <span class="text-xs font-mono text-[var(--muted-foreground)]">אתגר ${idx + 1} מתוך ${TRIAGE_QUESTIONS.length}</span>
+                    ${chosen ? `<span class="text-xs font-medium ${isCorrect ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${isCorrect ? 'מדויק!' : 'נסו שוב'}</span>` : ''}
                   </div>
                   <p class="text-sm text-[var(--foreground)] font-medium leading-snug">${item.scenario}</p>
                   <div class="grid grid-cols-2 gap-2 pt-1">
@@ -1714,7 +1709,7 @@ ALWAYS-ON RULES:
                       else if (selected && !isCorrect) cls = 'border-[var(--error)] bg-[var(--content)] text-[var(--error)] font-semibold';
                       return `
                         <button data-triage-q="${item.id}" data-triage-opt="${optId}"
-                          class="px-3 py-2 rounded-lg border text-xs text-left cursor-pointer transition ${cls}">
+                          class="px-3 py-2 rounded-lg border text-xs text-right cursor-pointer transition ${cls}">
                           L${l.num}: ${l.shortName}
                         </button>
                       `;
@@ -1724,8 +1719,8 @@ ALWAYS-ON RULES:
                 ${chosen ? `
                   <div class="rounded-lg soft-tint border p-3 text-xs text-[var(--foreground)]" style="--tint-color: ${isCorrect ? 'var(--success)' : 'var(--warning)'}">
                     ${isCorrect
-                      ? `<strong class="text-[var(--success)]">Spot on!</strong> ${item.explanation}`
-                      : `<strong class="text-[var(--warning)]">Not quite.</strong> Think about which layer directly solves the root bottleneck here, then try another option.`}
+                      ? `<strong class="text-[var(--success)]">בול פגיעה!</strong> ${item.explanation}`
+                      : `<strong class="text-[var(--warning)]">לא בדיוק.</strong> חשבו איזו שכבה פותרת ישירות את צוואר הבקבוק כאן, ונסו אפשרות אחרת.`}
                   </div>
                 ` : ''}
               </article>
@@ -1746,7 +1741,7 @@ ALWAYS-ON RULES:
     // --- Exercise 2: Architecture Builder ---
     function renderBuilderLab() {
       const container = document.getElementById('lab-builder');
-      const orderedLayers = [...LAYERS].reverse(); // L1 -> L8
+      const orderedLayers = [...LAYERS].reverse();
 
       container.innerHTML = BUILDER_MISSIONS.map(m => {
         const saved = state.progress.builder[m.id] || { selections: { llm: 'essential' }, submitted: false, passed: false };
@@ -1761,15 +1756,15 @@ ALWAYS-ON RULES:
             const exp = m.expected[l.id];
             if (pick === exp) matches++;
             else if (exp === 'essential' && pick === 'not_needed') {
-              issues.push(`Missing essential layer: L${l.num} ${l.shortName}`);
+              issues.push(`חסרה שכבה חיונית: L${l.num} ${l.shortName}`);
             } else if (exp === 'not_needed' && pick === 'essential') {
-              issues.push(`Over-engineered: L${l.num} ${l.shortName} isn't needed here`);
+              issues.push(`Over-engineered: השכבה L${l.num} ${l.shortName} אינה נחוצה כאן`);
             }
           });
           scoreSummary = `
             <div class="rounded-lg soft-tint border p-3.5 space-y-1.5 text-xs" style="--tint-color: ${saved.passed ? 'var(--success)' : 'var(--warning)'}">
               <div class="font-semibold ${saved.passed ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">
-                ${saved.passed ? 'Blueprint Approved!' : 'Needs Refinement'} — ${matches}/8 exact matches
+                ${saved.passed ? 'הארכיטקטורה אושרה!' : 'דורש ליטוש'} — ${matches}/8 התאמות מדויקות
               </div>
               <p class="text-[var(--foreground)]">${m.rationale}</p>
               ${issues.length ? `<ul class="pt-1 space-y-0.5 text-[var(--error)]">${issues.map(i => `<li>• ${i}</li>`).join('')}</ul>` : ''}
@@ -1784,7 +1779,7 @@ ALWAYS-ON RULES:
                 <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">${m.title}</h3>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">${m.goal}</p>
               </div>
-              ${saved.passed ? `<span class="px-2.5 py-1 rounded-md soft-badge text-xs font-medium shrink-0" style="--tint-color: var(--success)">Passed</span>` : ''}
+              ${saved.passed ? `<span class="px-2.5 py-1 rounded-md soft-badge text-xs font-medium shrink-0" style="--tint-color: var(--success)">עבר</span>` : ''}
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
@@ -1795,9 +1790,9 @@ ALWAYS-ON RULES:
                     <div class="text-xs font-medium text-[var(--foreground)]">L${l.num}: ${l.shortName}</div>
                     <select data-builder-m="${m.id}" data-builder-l="${l.id}"
                       class="w-full rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-2 py-1.5 text-xs">
-                      <option value="essential" ${val === 'essential' ? 'selected' : ''}>Essential</option>
-                      <option value="optional" ${val === 'optional' ? 'selected' : ''}>Optional</option>
-                      <option value="not_needed" ${val === 'not_needed' ? 'selected' : ''}>Not Needed</option>
+                      <option value="essential" ${val === 'essential' ? 'selected' : ''}>חיוני (Essential)</option>
+                      <option value="optional" ${val === 'optional' ? 'selected' : ''}>אופציונלי (Optional)</option>
+                      <option value="not_needed" ${val === 'not_needed' ? 'selected' : ''}>לא נדרש (Not Needed)</option>
                     </select>
                   </div>
                 `;
@@ -1806,10 +1801,10 @@ ALWAYS-ON RULES:
 
             <div class="flex flex-wrap items-center gap-2">
               <button data-builder-eval="${m.id}" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer hover:opacity-90">
-                Evaluate My Architecture
+                בדוק את הארכיטקטורה שלי
               </button>
               <button data-builder-reveal="${m.id}" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
-                Load Reference Answer
+                טען פתרון מומלץ
               </button>
             </div>
             ${scoreSummary}
@@ -1871,12 +1866,12 @@ ALWAYS-ON RULES:
       const container = document.getElementById('lab-workshop');
 
       const checks = [
-        { label: 'System Name & Goal defined', ok: w.title.trim().length >= 4 },
-        { label: 'Role persona + 2 explicit Rules written', ok: w.role.trim().length >= 10 && w.rule1.trim().length >= 8 && w.rule2.trim().length >= 8 },
-        { label: 'RAG Knowledge Source named', ok: w.ragSource.trim().length >= 5 },
-        { label: 'MCP Tool defined', ok: w.mcpTool.trim().length >= 3 },
-        { label: 'Reusable Skill trigger & steps written', ok: w.skillTrigger.trim().length >= 5 && w.skillSteps.trim().length >= 15 },
-        { label: 'Deterministic Guardrail specified (critical if write tool)', ok: w.guardrail.trim().length >= 10 }
+        { label: 'שם ומטרה של המערכת הוגדרו', ok: w.title.trim().length >= 4 },
+        { label: 'פרסונת Role + 2 חוקים קבועים נכתבו', ok: w.role.trim().length >= 10 && w.rule1.trim().length >= 8 && w.rule2.trim().length >= 8 },
+        { label: 'מקור ידע ל-RAG צוין', ok: w.ragSource.trim().length >= 5 },
+        { label: 'כלי MCP הוגדר', ok: w.mcpTool.trim().length >= 3 },
+        { label: 'טריגר ושלבים ל-Skill נכתבו', ok: w.skillTrigger.trim().length >= 5 && w.skillSteps.trim().length >= 15 },
+        { label: 'Guardrail דטרמיניסטי הוגדר (קריטי לכלי כתיבה)', ok: w.guardrail.trim().length >= 10 }
       ];
       const passedCount = checks.filter(c => c.ok).length;
       const allReady = passedCount === checks.length;
@@ -1912,75 +1907,75 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
           <div class="lg:col-span-7 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">Design Your Own Mini AI Stack</h3>
-                <p class="text-xs text-[var(--muted-foreground)]">Draft a concrete blueprint for an AI assistant you want to build (or load a starter example to edit).</p>
+                <h3 class="text-sm sm:text-base font-semibold text-[var(--foreground)]">תכננו Mini AI Stack משלכם</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">נסחו אפיון מעשי לעוזר AI שתרצו לבנות (או טענו דוגמה מוכנה לעריכה).</p>
               </div>
               <button id="ws-load-starter" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-xs text-[var(--link)] cursor-pointer hover:border-[var(--primary)]">
-                Load Starter Example
+                טען דוגמה מוכנה
               </button>
             </div>
 
             <div class="space-y-3 text-xs">
               <label class="block space-y-1">
-                <span class="font-medium text-[var(--foreground)]">Assistant Name &amp; Purpose</span>
-                <input id="ws-title" type="text" value="${escapeAttr(w.title)}" placeholder="e.g., IT Helpdesk Triage Agent"
+                <span class="font-medium text-[var(--foreground)]">שם העוזר ומטרתו</span>
+                <input id="ws-title" type="text" value="${escapeAttr(w.title)}" placeholder="לדוגמה: IT Helpdesk Triage Agent"
                   class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
               </label>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label class="block space-y-1 sm:col-span-2">
-                  <span class="font-medium text-[var(--foreground)]">L2 Role (Who is the AI?)</span>
-                  <input id="ws-role" type="text" value="${escapeAttr(w.role)}" placeholder="e.g., Calm Tier-1 IT Engineer who explains fixes clearly"
+                  <span class="font-medium text-[var(--foreground)]">L2 Role (מי ה-AI?)</span>
+                  <input id="ws-role" type="text" value="${escapeAttr(w.role)}" placeholder="לדוגמה: מהנדס תמיכת IT רגוע שמסביר פתרונות בשפה ברורה"
                     class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="font-medium text-[var(--foreground)]">L2 Always-On Rule #1</span>
-                  <input id="ws-rule1" type="text" value="${escapeAttr(w.rule1)}" placeholder="e.g., Never ask users to paste passwords"
+                  <span class="font-medium text-[var(--foreground)]">L2 חוק קבוע #1</span>
+                  <input id="ws-rule1" type="text" value="${escapeAttr(w.rule1)}" placeholder="לדוגמה: לעולם אל תבקש סיסמאות ממשתמשים"
                     class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="font-medium text-[var(--foreground)]">L2 Always-On Rule #2</span>
-                  <input id="ws-rule2" type="text" value="${escapeAttr(w.rule2)}" placeholder="e.g., Always cite internal KB article IDs"
+                  <span class="font-medium text-[var(--foreground)]">L2 חוק קבוע #2</span>
+                  <input id="ws-rule2" type="text" value="${escapeAttr(w.rule2)}" placeholder="לדוגמה: צטט תמיד מזהה מאמר KB פנימי"
                     class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
                 </label>
               </div>
 
               <label class="block space-y-1">
-                <span class="font-medium text-[var(--foreground)]">L4 RAG Knowledge Base (Private Docs to Retrieve)</span>
-                <input id="ws-rag" type="text" value="${escapeAttr(w.ragSource)}" placeholder="e.g., Confluence IT Troubleshooting Wiki & VPN Setup PDFs"
+                <span class="font-medium text-[var(--foreground)]">L4 מאגר ידע RAG (מסמכים פרטיים לשליפה)</span>
+                <input id="ws-rag" type="text" value="${escapeAttr(w.ragSource)}" placeholder="לדוגמה: Confluence IT Wiki ומדריכי הגדרת VPN"
                   class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
               </label>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <label class="block space-y-1 sm:col-span-2">
-                  <span class="font-medium text-[var(--foreground)]">L5 MCP Tool Connector</span>
-                  <input id="ws-mcp" type="text" value="${escapeAttr(w.mcpTool)}" placeholder="e.g., okta_mcp.reset_mfa_token"
+                  <span class="font-medium text-[var(--foreground)]">L5 כלי MCP</span>
+                  <input id="ws-mcp" type="text" value="${escapeAttr(w.mcpTool)}" placeholder="לדוגמה: okta_mcp.reset_mfa_token"
                     class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
                 </label>
                 <label class="block space-y-1">
-                  <span class="font-medium text-[var(--foreground)]">Tool Risk Level</span>
+                  <span class="font-medium text-[var(--foreground)]">רמת סיכון</span>
                   <select id="ws-risk" class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm">
-                    <option value="read" ${w.mcpRisk === 'read' ? 'selected' : ''}>Read-Only</option>
-                    <option value="write" ${w.mcpRisk === 'write' ? 'selected' : ''}>Read / Write</option>
+                    <option value="read" ${w.mcpRisk === 'read' ? 'selected' : ''}>קריאה בלבד (Read-Only)</option>
+                    <option value="write" ${w.mcpRisk === 'write' ? 'selected' : ''}>קריאה וכתיבה (Read/Write)</option>
                   </select>
                 </label>
               </div>
 
               <label class="block space-y-1">
-                <span class="font-medium text-[var(--foreground)]">L6 Skill Trigger (When should this playbook load?)</span>
-                <input id="ws-skill-trigger" type="text" value="${escapeAttr(w.skillTrigger)}" placeholder="e.g., User reports laptop lost or locked out of SSO"
+                <span class="font-medium text-[var(--foreground)]">L6 טריגר ל-Skill (מתי הפלייבוק נטען?)</span>
+                <input id="ws-skill-trigger" type="text" value="${escapeAttr(w.skillTrigger)}" placeholder="לדוגמה: עובד מדווח על אובדן לפטופ או נעילת חשבון SSO"
                   class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
               </label>
 
               <label class="block space-y-1">
-                <span class="font-medium text-[var(--foreground)]">L6 Skill Steps (Repeatable Procedure)</span>
-                <textarea id="ws-skill-steps" rows="3" placeholder="1. Verify employee identity&#10;2. Check Okta status via MCP&#10;3. Follow Lost-Device checklist"
+                <span class="font-medium text-[var(--foreground)]">L6 שלבי ה-Skill (נוהל חוזר)</span>
+                <textarea id="ws-skill-steps" rows="3" placeholder="1. אמת זהות עובד&#10;2. בדוק סטטוס Okta דרך MCP&#10;3. בצע צ׳ק-ליסט אובדן מכשיר"
                   class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm">${escapeHtml(w.skillSteps)}</textarea>
               </label>
 
               <label class="block space-y-1">
-                <span class="font-medium text-[var(--foreground)]">L8 Deterministic Guardrail</span>
-                <input id="ws-guardrail" type="text" value="${escapeAttr(w.guardrail)}" placeholder="e.g., Require IT Manager approval before wiping device or resetting MFA"
+                <span class="font-medium text-[var(--foreground)]">L8 Guardrail דטרמיניסטי</span>
+                <input id="ws-guardrail" type="text" value="${escapeAttr(w.guardrail)}" placeholder="לדוגמה: דרוש אישור מנהל IT לפני מחיקת מכשיר מרחוק או איפוס MFA"
                   class="w-full rounded-lg border border-[var(--border)] bg-[var(--sidebar)] text-[var(--foreground)] px-3 py-2 text-xs sm:text-sm" />
               </label>
             </div>
@@ -1990,7 +1985,7 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
           <div class="lg:col-span-5 space-y-4">
             <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
               <div class="flex items-center justify-between">
-                <h3 class="text-sm font-semibold text-[var(--foreground)]">Self-Check Rubric</h3>
+                <h3 class="text-sm font-semibold text-[var(--foreground)]">צ׳ק-ליסט בדיקה עצמית</h3>
                 <span class="text-xs font-mono ${allReady ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${passedCount}/${checks.length}</span>
               </div>
               <ul class="space-y-1.5 text-xs">
@@ -2003,16 +1998,16 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
               </ul>
               ${w.mcpRisk === 'write' && w.guardrail.trim().length < 10 ? `
                 <div class="rounded-lg soft-tint border p-2.5 text-xs text-[var(--foreground)]" style="--tint-color: var(--error)">
-                  <strong class="text-[var(--error)]">Safety Reminder:</strong> You selected a <strong>Read/Write</strong> MCP tool — be sure to add an explicit approval or permission guardrail!
+                  <strong class="text-[var(--error)]">תזכורת בטיחות:</strong> בחרתם כלי <strong>Read/Write</strong> — הקפידו להגדיר Guardrail מפורש של הרשאות או אישור אנושי!
                 </div>
               ` : ''}
             </div>
 
             <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="text-sm font-semibold text-[var(--foreground)]">Generated Architecture Spec</h3>
+                <h3 class="text-sm font-semibold text-[var(--foreground)]">אפיון ארכיטקטורה שנוצר</h3>
                 <button id="ws-copy-btn" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--sidebar)] text-xs font-medium text-[var(--foreground)] cursor-pointer hover:border-[var(--primary)]">
-                  Copy Markdown
+                  העתק Markdown
                 </button>
               </div>
               <div class="code-panel rounded-lg p-3 max-h-80 overflow-y-auto">${escapeHtml(generatedSpec)}</div>
@@ -2044,15 +2039,15 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
       document.getElementById('ws-load-starter').addEventListener('click', () => {
         Object.assign(state.progress.workshop, {
           title: 'IT Helpdesk Triage Agent',
-          role: 'Calm, methodical Tier-1 IT Support Engineer explaining solutions in plain language.',
-          rule1: 'Never ask employees to share passwords or raw MFA recovery codes.',
-          rule2: 'Always cite the exact IT Knowledge Base article ID for every troubleshooting step.',
-          ragSource: 'Internal Confluence IT Wiki, VPN Setup Guides, and Hardware Policy PDFs',
+          role: 'מהנדס תמיכת IT רגוע ושיטתי שמסביר פתרונות בשפה ברורה.',
+          rule1: 'לעולם אל תבקש מעובדים לשתף סיסמאות או קודי שחזור MFA.',
+          rule2: 'צטט תמיד את מזהה מאמר ה-KB המדויק עבור כל צעד פתרון.',
+          ragSource: 'ויקי IT ב-Confluence, מדריכי VPN ומסמכי מדיניות חומרה',
           mcpTool: 'okta_mcp.unlock_account',
           mcpRisk: 'write',
-          skillTrigger: 'Employee reports account lockout or lost corporate laptop',
-          skillSteps: '1. Verify employee identity via secondary manager channel.\n2. Check recent sign-in anomalies in Okta via MCP.\n3. Execute unlock or escalate to Security Ops if suspicious.',
-          guardrail: 'Require Security Ops approval before remote-wiping any device or unlocking flagged accounts.',
+          skillTrigger: 'עובד מדווח על נעילת חשבון או אובדן לפטופ ארגוני',
+          skillSteps: '1. אמת זהות עובד מול מנהל ישיר.\n2. בדוק חריגות התחברות אחרונות ב-Okta דרך MCP.\n3. פתח נעילה או הסלם ל-Security Ops אם יש חשד.',
+          guardrail: 'דרוש אישור Security Ops לפני מחיקת מכשיר מרחוק או שחרור חשבון מסומן.',
           completed: true
         });
         saveProgress();
@@ -2064,24 +2059,23 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
         const liveText = document.querySelector('#lab-workshop .code-panel')?.textContent || generatedSpec;
         try {
           await navigator.clipboard.writeText(liveText);
-          btn.textContent = 'Copied!';
-          setTimeout(() => { btn.textContent = 'Copy Markdown'; }, 1500);
+          btn.textContent = 'הועתק!';
+          setTimeout(() => { btn.textContent = 'העתק Markdown'; }, 1500);
         } catch {
-          btn.textContent = 'Select & Copy';
+          btn.textContent = 'סמן והעתק';
         }
       });
     }
 
     function updateWorkshopPreviewOnly() {
-      // Lightweight re-render of rubric + markdown preview without replacing focused inputs
       const w = state.progress.workshop;
       const checks = [
-        { label: 'System Name & Goal defined', ok: w.title.trim().length >= 4 },
-        { label: 'Role persona + 2 explicit Rules written', ok: w.role.trim().length >= 10 && w.rule1.trim().length >= 8 && w.rule2.trim().length >= 8 },
-        { label: 'RAG Knowledge Source named', ok: w.ragSource.trim().length >= 5 },
-        { label: 'MCP Tool defined', ok: w.mcpTool.trim().length >= 3 },
-        { label: 'Reusable Skill trigger & steps written', ok: w.skillTrigger.trim().length >= 5 && w.skillSteps.trim().length >= 15 },
-        { label: 'Deterministic Guardrail specified (critical if write tool)', ok: w.guardrail.trim().length >= 10 }
+        { label: 'שם ומטרה של המערכת הוגדרו', ok: w.title.trim().length >= 4 },
+        { label: 'פרסונת Role + 2 חוקים קבועים נכתבו', ok: w.role.trim().length >= 10 && w.rule1.trim().length >= 8 && w.rule2.trim().length >= 8 },
+        { label: 'מקור ידע ל-RAG צוין', ok: w.ragSource.trim().length >= 5 },
+        { label: 'כלי MCP הוגדר', ok: w.mcpTool.trim().length >= 3 },
+        { label: 'טריגר ושלבים ל-Skill נכתבו', ok: w.skillTrigger.trim().length >= 5 && w.skillSteps.trim().length >= 15 },
+        { label: 'Guardrail דטרמיניסטי הוגדר (קריטי לכלי כתיבה)', ok: w.guardrail.trim().length >= 10 }
       ];
       const passedCount = checks.filter(c => c.ok).length;
       if (passedCount === checks.length && !w.completed) {
@@ -2132,8 +2126,8 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
 
       container.innerHTML = `
         <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-          <span>Answered <strong>${answeredCount}/${QUIZ_QUESTIONS.length}</strong> · Score: <strong class="text-[var(--success)]">${correctCount}/${QUIZ_QUESTIONS.length}</strong></span>
-          <span class="text-[var(--muted-foreground)]">Instant explanations appear after each pick.</span>
+          <span>נענו <strong>${answeredCount}/${QUIZ_QUESTIONS.length}</strong> · ציון: <strong class="text-[var(--success)]">${correctCount}/${QUIZ_QUESTIONS.length}</strong></span>
+          <span class="text-[var(--muted-foreground)]">הסבר מיידי מופיע אחרי כל בחירה.</span>
         </div>
         <div class="space-y-4">
           ${QUIZ_QUESTIONS.map((item, idx) => {
@@ -2142,7 +2136,7 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
             const correct = chosen === item.answer;
             return `
               <article class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
-                <div class="text-xs font-mono text-[var(--muted-foreground)]">Question ${idx + 1} of ${QUIZ_QUESTIONS.length}</div>
+                <div class="text-xs font-mono text-[var(--muted-foreground)]">שאלה ${idx + 1} מתוך ${QUIZ_QUESTIONS.length}</div>
                 <h3 class="text-sm sm:text-base font-medium text-[var(--foreground)]">${item.q}</h3>
                 <div class="space-y-2">
                   ${item.choices.map((ch, cIdx) => {
@@ -2153,7 +2147,7 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
                     else if (hasPicked && isPicked && !correct) cls = 'border-[var(--error)] bg-[var(--content)] text-[var(--error)]';
                     return `
                       <button data-quiz-q="${item.id}" data-quiz-idx="${cIdx}"
-                        class="w-full text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm cursor-pointer transition flex items-start gap-2.5 ${cls}">
+                        class="w-full text-right px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm cursor-pointer transition flex items-start gap-2.5 ${cls}">
                         <span class="font-mono text-xs shrink-0 mt-0.5">${String.fromCharCode(65 + cIdx)}.</span>
                         <span>${ch}</span>
                       </button>
@@ -2162,7 +2156,7 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
                 </div>
                 ${hasPicked ? `
                   <div class="rounded-lg soft-tint border p-3 text-xs text-[var(--foreground)]" style="--tint-color: ${correct ? 'var(--success)' : 'var(--error)'}">
-                    <strong class="${correct ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${correct ? 'Correct:' : 'Review:'}</strong> ${item.why}
+                    <strong class="${correct ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${correct ? 'נכון:' : 'הסבר:'}</strong> ${item.why}
                   </div>
                 ` : ''}
               </article>
@@ -2200,7 +2194,7 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
       tbody.innerHTML = filtered.length
         ? filtered.map(l => `
             <tr class="hover:bg-[var(--sidebar)] transition cursor-pointer" data-jump-layer="${l.id}">
-              <td class="py-3 pr-3 align-top">
+              <td class="py-3 pl-3 align-top">
                 <div class="flex items-center gap-2">
                   <span class="soft-badge px-1.5 py-0.5 rounded font-mono text-xs font-semibold" style="--tint-color: ${l.colorVar}">L${l.num}</span>
                   <span class="font-medium text-[var(--foreground)]">${l.shortName}</span>
@@ -2209,10 +2203,10 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
               <td class="py-3 px-3 align-top text-[var(--muted-foreground)]">${l.analogy}</td>
               <td class="py-3 px-3 align-top text-[var(--foreground)]">${l.question}</td>
               <td class="py-3 px-3 align-top text-[var(--muted-foreground)]">${l.whenLoaded}</td>
-              <td class="py-3 pl-3 align-top text-[var(--muted-foreground)]">${l.prevents}</td>
+              <td class="py-3 pr-3 align-top text-[var(--muted-foreground)]">${l.prevents}</td>
             </tr>
           `).join('')
-        : `<tr><td colspan="5" class="py-6 text-center text-[var(--muted-foreground)]">No layers match "${escapeHtml(filterText)}".</td></tr>`;
+        : `<tr><td colspan="5" class="py-6 text-center text-[var(--muted-foreground)]">לא נמצאו שכבות תואמות ל-"${escapeHtml(filterText)}".</td></tr>`;
 
       tbody.querySelectorAll('[data-jump-layer]').forEach(row => {
         row.addEventListener('click', () => {
@@ -2239,7 +2233,7 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
             </div>
           </div>
           <p class="text-xs text-[var(--foreground)] pt-1 border-t border-[var(--border)]">
-            <strong class="text-[var(--primary)]">Rule of thumb:</strong> ${d.ruleOfThumb}
+            <strong class="text-[var(--primary)]">כלל אצבע:</strong> ${d.ruleOfThumb}
           </p>
         </article>
       `).join('');
@@ -2262,12 +2256,10 @@ ${w.skillSteps ? w.skillSteps.split('\n').map(line => '  ' + line).join('\n') : 
       return escapeHtml(str).replace(/"/g, '&quot;');
     }
 
-    // Boot
     renderStackLadder();
     renderLayerInspector();
     initCompareDrawer();
     updateMasteryIndicator();
-    // Pre-set simulator to show full trace on first open
     state.simStep = SIM_SCENARIOS[0].steps.length;
   </script>
 </body>
